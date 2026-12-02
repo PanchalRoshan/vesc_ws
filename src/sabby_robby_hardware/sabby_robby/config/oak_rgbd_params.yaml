@@ -1,0 +1,32 @@
+/oak:
+  ros__parameters:
+    camera:
+      i_nn_type: none
+
+    rgb:
+      i_resolution: "720P"             # 720p is the sweet spot for RTAB-Map feature extraction
+      i_fps: 20.0
+
+    stereo:
+      i_fps: 20.0
+      i_align_depth: true              # Ensures depth map aligns with RGB camera
+      i_subpixel: true                 # High precision depth
+      i_lr_check: true                 # Eliminates invalid depth points at object boundaries
+      # --- 2026-11-28 "V3": stricter matching + glare filter (camera A/B test at the glass doors:
+      #     false STOPs 10/min -> 0, person and a plain white board still seen; direction_test/camera_test/)
+      i_stereo_conf_threshold: 200          # stricter matching (camera default 240; lower = stricter)
+      i_enable_brightness_filter: true      # ignore glare from lights on glass / shiny floor
+      i_brightness_filter_min_brightness: 0
+      i_brightness_filter_max_brightness: 250
+      i_publish_topic: true
+      i_enable_lazy_publisher: false
+      i_enable_decimation_filter: false
+      i_decimation_filter_decimation_factor: 2
+      
+      # --- On-chip Depth Post-Processing Filters ---
+      i_enable_spatial_filter: false   # off: camera 2.7 -> 8.9 fps (test 2026-11-21); was true (fills small holes)
+      i_enable_temporal_filter: false   # Reduces frame-to-frame depth jitter
+      i_enable_speckle_filter: false
+      i_enable_threshold_filter: true
+      i_threshold_filter_min_range: 300
+      i_threshold_filter_max_range: 4000

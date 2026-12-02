@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:property name="radar_length" value="0.034" />
+    <xacro:property name="radar_width" value="0.097" />
+    <xacro:property name="radar_height" value="0.080" />
+
+    <xacro:macro name="box_inertia" params="m x y z o_xyz o_rpy">
+        <inertial>
+            <mass value="${m}" />
+            <origin xyz="${o_xyz}" rpy="${o_rpy}" />
+            <inertia ixx="${(m/12) * (y*y + z*z)}" ixy="0" ixz="0"
+                     iyy="${(m/12) * (x*x + z*z)}" iyz="0"
+                     izz="${(m/12) * (x*x + y*y)}" />
+        </inertial>
+    </xacro:macro>
+
+    <link name="radar">
+        <visual>
+            <geometry>
+                <box size="${radar_length} ${radar_width} ${radar_height}"/> 
+            </geometry>
+        <material name="greenblue"/>
+        </visual>
+        <collision>
+            <geometry>
+                <box size="${radar_length} ${radar_width} ${radar_height}"/> 
+            </geometry>
+        </collision>
+        <xacro:box_inertia m="0.1" x="${radar_length}" y="${radar_width}" z="${radar_height}"
+                           o_xyz="0 0 0" o_rpy="0 0 0" />
+    </link>
+
+    <joint name="radar_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="radar"/>
+        <origin xyz="0.32 0 0.060" rpy="0 0.436 0"/> 
+    </joint>
+
+
+    <gazebo reference="radar">
+        <sensor name="rms2000" type="gpu_lidar">
+            <pose>0 0 0 0 0 0</pose>
+            <visualize>true</visualize>
+            <update_rate>15</update_rate>
+            <topic>radar/scan</topic>
+            <lidar>
+                <scan>
+                    <horizontal>
+                    <samples>32</samples> <resolution>1</resolution>
+                    <min_angle>-0.785</min_angle> <max_angle>0.785</max_angle>  </horizontal>
+                </scan>
+                <range>
+                    <min>0.2</min>
+                    <max>40.0</max> <resolution>0.05</resolution>
+                </range>
+            </lidar>
+        </sensor>
+    </gazebo>
+
+
+</robot>

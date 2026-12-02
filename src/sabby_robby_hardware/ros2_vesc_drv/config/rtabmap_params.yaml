@@ -1,0 +1,49 @@
+# RTAB-Map internal parameter overrides for OAK-D RGB-D SLAM.
+# Keys/values are strings — rtabmap_ros declares every RTAB-Map parameter
+# as a ROS string parameter regardless of its semantic type.
+# Load with: args:='--ros-args --params-file <this file>' on rtab_mapping.launch.py
+/**:
+  ros__parameters:
+    # --- 2D occupancy grid generation (targets corridor-wall speckle) ---
+    "Grid/RangeMax": "4.0"                 # cut the far, noisiest oblique-angle returns
+    "Grid/RangeMin": "0.3"
+    "Grid/CellSize": "0.05"
+    "Grid/NoiseFilteringRadius": "0.05"
+    "Grid/NoiseFilteringMinNeighbors": "0"
+    "Grid/DepthDecimation": "2"
+    "Grid/MaxObstacleHeight": "1.0"
+    "Grid/ClusterRadius": "0.1"
+    "Grid/MinClusterSize": "10"
+    "Grid/RayTracing": "true"
+    "Grid/NormalsSegmentation": "true"
+    "Grid/MaxGroundAngle": "30.0"
+    "Grid/FootprintRadius": "0.3"
+    "Grid/MaxGroundHeight": "0.05"
+    "Grid/MinGroundHeight": "-0.05"
+    "Grid/FromDepth": "true"
+
+    # --- Registration / drift along long corridors ---
+    "RGBD/NeighborLinkRefining": "true"    # ICP-refine consecutive poses, reduces wall smearing
+    "RGBD/ProximityBySpace": "true"
+    "RGBD/ProximityMaxGraphDepth": "50"
+    "RGBD/LinearUpdate": "0.1"
+    "RGBD/AngularUpdate": "0.05"
+
+    # --- Loop closure acceptance ---
+    "Rtabmap/DetectionRate": "1.0"
+    "Rtabmap/LoopThr": "0.15"
+    "Vis/MinInliers": "20"
+
+  # --- 3D Point Cloud Cleanup (For Crystal-Clear 3D Mapping) ---
+    "Cloud/NoiseFilteringRadius": "0.05"
+    "Cloud/NoiseFilteringMinNeighbors": "5"
+    "Cloud/VoxelSize": "0.03"
+    "Cloud/MaxDepth": "4.0"
+    "Cloud/FootprintRadius": "0.3"
+    "Mem/IncrementalMemory": "true"          # Keep all nodes in memory for loop closure detection
+
+    # --- Additional additions (verified via `rtabmap --params`) ---
+    "Reg/Strategy": "2"                      # VisIcp — use point-cloud ICP too, not just visual features, for pose refinement
+    "GridGlobal/ProbHit": "0.6"              # lower than default 0.7 — needs more consistent hits before a cell is marked occupied
+    "Optimizer/Robust": "true"               # down-weight outlier links in the pose graph instead of trusting them fully
+    "Grid/Sensor": "1"                       # explicit: build the grid from depth image(s), not laser scan
