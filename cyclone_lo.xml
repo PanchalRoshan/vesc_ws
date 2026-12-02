@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ACTIVE since 2026-11-28 (set in ~/.bashrc via CYCLONEDDS_URI; to undo, remove that line): all ROS traffic of this laptop over the internal loopback only,
+     so a loose radar cable (enp2s0) or WiFi drop can no longer cut the nodes off from each other.
+     Also raises the per-computer participant limit 32 -> 100. -->
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain id="any">
+    <General>
+      <Interfaces><NetworkInterface name="lo"/></Interfaces>
+      <AllowMulticast>false</AllowMulticast>
+    </General>
+    <Discovery>
+      <ParticipantIndex>auto</ParticipantIndex>
+      <MaxAutoParticipantIndex>100</MaxAutoParticipantIndex>
+      <Peers><Peer address="localhost"/></Peers>
+    </Discovery>
+  </Domain>
+</CycloneDDS>

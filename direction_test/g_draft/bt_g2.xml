@@ -1,0 +1,60 @@
+<!--
+  Sabby Robby: Nav2 Jazzy navigate_to_pose tree, adapted.
+  - No Spin recovery (the robot does not turn on the spot, 2026-11-18).
+  - G (2026-11-24): replan only when the path becomes invalid or a new goal arrives (1 Hz replanning made
+    the car-like Smac planner loop just before the goal).
+  - G2 (2026-11-26): a blocked path never makes the goal fail. After every failure: force a fresh plan,
+    clear both costmaps, back up 0.3 m slowly ONCE per goal (room to steer around; there is no rear sensor),
+    otherwise wait 5 s; then try again, practically forever (until the goal is cancelled or replaced).
+-->
+<root BTCPP_format="4" main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="Navigate">
+      <Script code="force_replan := true; backed_up := false"/>
+      <RecoveryNode number_of_retries="100000" name="NavigateRecovery">
+        <PipelineSequence name="NavigateWithReplanning">
+          <ControllerSelector selected_controller="{selected_controller}" default_controller="FollowPath" topic_name="controller_selector"/>
+          <PlannerSelector selected_planner="{selected_planner}" default_planner="GridBased" topic_name="planner_selector"/>
+          <RateController hz="1.0">
+            <RecoveryNode number_of_retries="1" name="ComputePathToPose">
+              <Fallback name="ReplanOnlyIfNeeded">
+                <ReactiveSequence name="KeepCurrentPath">
+                  <Inverter>
+                    <GlobalUpdatedGoal/>
+                  </Inverter>
+                  <ScriptCondition code="force_replan == false"/>
+                  <IsPathValid path="{path}"/>
+                </ReactiveSequence>
+                <Sequence name="Replan">
+                  <ComputePathToPose goal="{goal}" path="{path}" planner_id="{selected_planner}" error_code_id="{compute_path_error_code}"/>
+                  <Script code="force_replan := false"/>
+                </Sequence>
+              </Fallback>
+              <ClearEntireCostmap name="ClearGlobalCostmap-Context" service_name="global_costmap/clear_entirely_global_costmap"/>
+            </RecoveryNode>
+          </RateController>
+          <RecoveryNode number_of_retries="1" name="FollowPath">
+            <FollowPath path="{path}" controller_id="{selected_controller}" error_code_id="{follow_path_error_code}"/>
+            <ClearEntireCostmap name="ClearLocalCostmap-Context" service_name="local_costmap/clear_entirely_local_costmap"/>
+          </RecoveryNode>
+        </PipelineSequence>
+        <ReactiveFallback name="RecoveryFallback">
+          <GoalUpdated/>
+          <Sequence name="RecoveryActions">
+            <Script code="force_replan := true"/>
+            <ClearEntireCostmap name="ClearLocalCostmap-Subtree" service_name="local_costmap/clear_entirely_local_costmap"/>
+            <ClearEntireCostmap name="ClearGlobalCostmap-Subtree" service_name="global_costmap/clear_entirely_global_costmap"/>
+            <Fallback name="BackUpOnceElseWait">
+              <Sequence name="BackUpOnce">
+                <ScriptCondition code="backed_up == false"/>
+                <Script code="backed_up := true"/>
+                <BackUp backup_dist="0.30" backup_speed="0.05" error_code_id="{backup_code_id}"/>
+              </Sequence>
+              <Wait wait_duration="5.0"/>
+            </Fallback>
+          </Sequence>
+        </ReactiveFallback>
+      </RecoveryNode>
+    </Sequence>
+  </BehaviorTree>
+</root>

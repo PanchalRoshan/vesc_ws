@@ -1,0 +1,32 @@
+twist_to_duty:
+  ros__parameters:
+    input_topic: /cmd_vel_phys   # Twist in m/s and rad/s (Nav2 output, keyboard teleop)
+    output_topic: /cmd_vel       # duty-fraction Twist consumed by cmdv_mapper
+
+    track: 0.534                 # distance between wheel centres [m] (same as odometry node)
+
+    # --- calibration (open loop) ---------------------------------------------
+    # speed_per_duty: wheel speed [m/s] at duty 1.0.  1.0 = uncalibrated, linear.x passes
+    # through unchanged (angular.z becomes angular.z * track / 2).
+    # Write every number with a decimal point (1.0, not 1) or the node will not start.
+    speed_per_duty: 6.50         # 7.32 floor-calibrated 2026-11-18 with odometry that read 12.7% too far; x0.887 after the wheel-radius fix (2026-11-22)
+    deadband: 0.0138             # duty where the moving-speed line hits zero (from the same fit)
+    min_speed: 0.01              # wheel speeds below this [m/s] are sent as zero duty (must be > 0)
+    left_gain: 1.0               # trim if the robot pulls to one side
+    right_gain: 1.0
+
+    # --- safety --------------------------------------------------------------
+    max_wheel_duty: 0.5          # no wheel gets more than this duty
+    max_linear: 0.4              # ceiling on the commanded linear speed [m/s]
+    max_angular: 1.0             # ceiling on the commanded angular speed [rad/s]
+    cmd_timeout: 0.5             # send zero if no command for this long [s]
+
+    # --- start kick ------------------------------------------------------------
+    # The wheels need about 0.05 duty to START but only about 0.02 to KEEP moving
+    # (floor kick tests 2026-11-18).  While a wheel is asked to move but /odom says it is
+    # standing still, it gets at least kick_duty.
+    odom_topic: /odom
+    kick_duty: 0.05              # ON (was 0.0 = off); 0.05 started the robot every time in the tests and the Nav2 drives 2026-11-22
+    kick_speed: 0.03             # [m/s] a wheel slower than this counts as stopped;
+                                 # a wheel asked to go slower than this is never kicked
+    kick_max_time: 1.0           # [s] stop kicking if the wheel still has not moved

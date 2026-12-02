@@ -1,0 +1,66 @@
+[INFO] [launch]: All log files can be found below /home/roshan/.ros/log/2026-11-21-15-29-35-928499-Panchal-14539
+[INFO] [launch]: Default logging verbosity is set to INFO
+/opt/ros/jazzy/lib/python3.12/site-packages/launch/conditions/launch_configuration_equals.py:53: UserWarning: The 'LaunchConfigurationEquals' and 'LaunchConfigurationNotEquals' Conditions are  deprecated. Use the 'EqualsSubstitution' and 'NotEqualsSubstitution' substitutions instead! E.g.:
+  IfCondition(
+  	EqualsSubstitution(LaunchConfiguration('some_launch_arg'), "some_equality_check")
+  )
+  warnings.warn(
+[INFO] [map_server-1]: process started with pid [14543]
+[INFO] [lifecycle_manager-2]: process started with pid [14544]
+[INFO] [amcl-3]: process started with pid [14545]
+[amcl-3] [INFO] [1795271376.042367448] [amcl]: 
+[amcl-3] 	amcl lifecycle node launched. 
+[amcl-3] 	Waiting on external lifecycle transitions to activate
+[amcl-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-3] [INFO] [1795271376.042859616] [amcl]: Creating
+[lifecycle_manager-2] [INFO] [1795271376.048303783] [lifecycle_manager_localization]: Creating
+[map_server-1] [INFO] [1795271376.051630654] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1795271376.051733250] [map_server]: Creating
+[lifecycle_manager-2] [INFO] [1795271376.056229815] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[lifecycle_manager-2] [INFO] [1795271376.242502785] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-2] [INFO] [1795271376.242570950] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-1] [INFO] [1795271376.394313051] [map_server]: Configuring
+[map_server-1] [INFO] [1795271376.394453361] [map_io]: Loading yaml file: /home/roshan/vesc_ws/install/sabby_nav/share/sabby_nav/maps/my_nav_map_corridor_res050.yaml
+[map_server-1] [INFO] [1795271376.394733772] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1795271376.394746274] [map_io]: origin[0]: -0.525
+[map_server-1] [INFO] [1795271376.394755213] [map_io]: origin[1]: -4.087
+[map_server-1] [INFO] [1795271376.394762337] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1795271376.394769391] [map_io]: free_thresh: 0.196
+[map_server-1] [INFO] [1795271376.394775607] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1795271376.394784127] [map_io]: mode: trinary
+[map_server-1] [INFO] [1795271376.394791181] [map_io]: negate: 0
+[map_server-1] [INFO] [1795271376.395001542] [map_io]: Loading image_file: /home/roshan/vesc_ws/install/sabby_nav/share/sabby_nav/maps/my_nav_map_corridor_res050.pgm
+[map_server-1] [INFO] [1795271376.398876803] [map_io]: Read map /home/roshan/vesc_ws/install/sabby_nav/share/sabby_nav/maps/my_nav_map_corridor_res050.pgm: 778 X 217 map @ 0.05 m/cell
+[lifecycle_manager-2] [INFO] [1795271376.407160630] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-3] [INFO] [1795271376.407548457] [amcl]: Configuring
+[amcl-3] [INFO] [1795271376.407649517] [amcl]: initTransforms
+[amcl-3] [INFO] [1795271376.417060506] [amcl]: initPubSub
+[amcl-3] [INFO] [1795271376.423441728] [amcl]: Subscribed to map topic.
+[lifecycle_manager-2] [INFO] [1795271376.426415483] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-1] [INFO] [1795271376.426647494] [map_server]: Activating
+[map_server-1] [INFO] [1795271376.427222075] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-3] [INFO] [1795271376.427551305] [amcl]: Received a 778 X 217 map @ 0.050 m/pix
+[lifecycle_manager-2] [INFO] [1795271376.531346102] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-2] [INFO] [1795271376.531412940] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-3] [INFO] [1795271376.531704037] [amcl]: Activating
+[amcl-3] [INFO] [1795271376.531768849] [amcl]: Creating bond (amcl) to lifecycle manager.
+[lifecycle_manager-2] [INFO] [1795271376.636103307] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-2] [INFO] [1795271376.636185440] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-2] [INFO] [1795271376.636208208] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[amcl-3] [INFO] [1795271379.897300446] [amcl]: createLaserObject
+[amcl-3] [WARN] [1795271379.911843483] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[amcl-3] [INFO] [1795271380.749127066] [amcl]: Message Filter dropping message: frame 'sim_laser' at time 1795271379.644 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-3] [WARN] [1795271381.936978774] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[amcl-3] [INFO] [1795271383.074010481] [amcl]: initialPoseReceived
+[amcl-3] [WARN] [1795271383.074141992] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1795271383.074075 but the latest data is at time 1795271383.021337, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-3] [INFO] [1795271383.074170696] [amcl]: Setting pose (1795271383.074169): 12.000 0.535 0.119
+[amcl-3] [INFO] [1795271383.164465738] [amcl]: initialPoseReceived
+[amcl-3] [WARN] [1795271383.164570220] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation at time 1795271383.164523, but only time 1795271384.049335 is in the buffer, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-3] [INFO] [1795271383.164593617] [amcl]: Setting pose (1795271383.164593): 12.000 0.535 0.119
+[amcl-3] [INFO] [1795271383.165652474] [amcl]: initialPoseReceived
+[amcl-3] [WARN] [1795271383.165718753] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation at time 1795271383.165685, but only time 1795271384.049335 is in the buffer, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-3] [INFO] [1795271383.165740125] [amcl]: Setting pose (1795271383.165739): 12.000 0.535 0.119
+[amcl-3] [INFO] [1795271453.105049864] [amcl]: Message Filter dropping message: frame 'sim_laser' at time 1795271452.000 for reason 'the timestamp on the message is earlier than all the data in the transform cache'

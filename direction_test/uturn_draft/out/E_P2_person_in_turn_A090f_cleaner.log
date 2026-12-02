@@ -1,0 +1,35 @@
+[INFO] [1795975404.848838212] [scan_cleaner]: scan_cleaner: seen in 2 of last 3 frames, min_cluster=8, angles -21.0..+180.0 deg, tol=0.1+0.02*r nan_to_inf=True
+[INFO] [1795975434.852768739] [scan_cleaner]: last 30 s: 224 scans, readings in 75148, confirmed 71581 (95 %), scans without odom pose 0
+[INFO] [1795975464.854386549] [scan_cleaner]: last 30 s: 225 scans, readings in 134882, confirmed 134199 (99 %), scans without odom pose 0
+[INFO] [1795975494.859612222] [scan_cleaner]: last 30 s: 225 scans, readings in 121146, confirmed 117769 (97 %), scans without odom pose 0
+[INFO] [1795975524.835267015] [scan_cleaner]: last 30 s: 225 scans, readings in 59370, confirmed 53091 (89 %), scans without odom pose 0
+[INFO] [1795975554.841365193] [scan_cleaner]: last 30 s: 225 scans, readings in 54010, confirmed 47114 (87 %), scans without odom pose 0
+[INFO] [1795975584.841567376] [scan_cleaner]: last 30 s: 225 scans, readings in 54168, confirmed 47242 (87 %), scans without odom pose 0
+[INFO] [1795975614.843350768] [scan_cleaner]: last 30 s: 225 scans, readings in 53875, confirmed 47240 (88 %), scans without odom pose 0
+[INFO] [1795975644.837960818] [scan_cleaner]: last 30 s: 225 scans, readings in 53970, confirmed 46914 (87 %), scans without odom pose 0
+Traceback (most recent call last):
+  File "/home/roshan/vesc_ws/direction_test/scan_cleaner/scan_cleaner.py", line 183, in <module>
+    main()
+  File "/home/roshan/vesc_ws/direction_test/scan_cleaner/scan_cleaner.py", line 174, in main
+    rclpy.spin(node)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+    executor.spin_once()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in _spin_once_impl
+    raise handler.exception()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+    result = coro.send(None)
+             ^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 600, in handler
+    await call_coroutine()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 488, in _execute
+    await await_or_execute(sub.callback, *msg_tuple)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 116, in await_or_execute
+    return callback(*args)
+           ^^^^^^^^^^^^^^^
+  File "/home/roshan/vesc_ws/direction_test/scan_cleaner/scan_cleaner.py", line 159, in on_scan
+    self.pub.publish(msg)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 70, in publish
+    self.__publisher.publish(msg)
+rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423

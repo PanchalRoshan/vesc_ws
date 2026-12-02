@@ -1,0 +1,945 @@
+[INFO] [launch]: All log files can be found below /home/roshan/.ros/log/2026-11-29-18-44-33-961563-Panchal-20077
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [controller_server-1]: process started with pid [20094]
+[INFO] [planner_server-2]: process started with pid [20096]
+[INFO] [behavior_server-3]: process started with pid [20097]
+[INFO] [bt_navigator-4]: process started with pid [20100]
+[INFO] [velocity_smoother-5]: process started with pid [20101]
+[INFO] [collision_monitor-6]: process started with pid [20102]
+[INFO] [lifecycle_manager-7]: process started with pid [20103]
+[INFO] [twist_to_duty-8]: process started with pid [20104]
+[controller_server-1] [INFO] [1795974274.181850468] [controller_server]: 
+[controller_server-1] 	controller_server lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1795974274.191505898] [planner_server]: 
+[planner_server-2] 	planner_server lifecycle node launched. 
+[planner_server-2] 	Waiting on external lifecycle transitions to activate
+[planner_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1795974274.193141097] [controller_server]: Creating controller server
+[planner_server-2] [INFO] [1795974274.198471344] [planner_server]: Creating
+[velocity_smoother-5] [INFO] [1795974274.212265371] [velocity_smoother]: 
+[velocity_smoother-5] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-5] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1795974274.282169141] [local_costmap.local_costmap]: 
+[controller_server-1] 	local_costmap lifecycle node launched. 
+[planner_server-2] [INFO] [1795974274.282228261] [global_costmap.global_costmap]: 
+[planner_server-2] 	global_costmap lifecycle node launched. 
+[planner_server-2] 	Waiting on external lifecycle transitions to activate
+[planner_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1795974274.284619561] [global_costmap.global_costmap]: Creating Costmap
+[controller_server-1] [INFO] [1795974274.287426983] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-7] [INFO] [1795974274.322768755] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-7] [INFO] [1795974274.333067708] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[collision_monitor-6] [INFO] [1795974274.341737050] [collision_monitor]: 
+[collision_monitor-6] 	collision_monitor lifecycle node launched. 
+[collision_monitor-6] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[behavior_server-3] [INFO] [1795974274.352745457] [behavior_server]: 
+[behavior_server-3] 	behavior_server lifecycle node launched. 
+[behavior_server-3] 	Waiting on external lifecycle transitions to activate
+[behavior_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-4] [INFO] [1795974274.383743671] [bt_navigator]: 
+[bt_navigator-4] 	bt_navigator lifecycle node launched. 
+[bt_navigator-4] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-7] [INFO] [1795974274.388867675] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-7] [INFO] [1795974274.388931714] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-1] [INFO] [1795974274.389586958] [controller_server]: Configuring controller interface
+[controller_server-1] [INFO] [1795974274.389632001] [controller_server]: getting progress checker plugins..
+[controller_server-1] [INFO] [1795974274.389802297] [controller_server]: getting goal checker plugins..
+[controller_server-1] [INFO] [1795974274.389850216] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-1] [INFO] [1795974274.389888226] [local_costmap.local_costmap]: Configuring
+[bt_navigator-4] [INFO] [1795974274.390479662] [bt_navigator]: Creating
+[controller_server-1] [INFO] [1795974274.403396635] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-1] [INFO] [1795974274.413839534] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-1] [INFO] [1795974274.421278918] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-1] [INFO] [1795974274.421331636] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-1] [INFO] [1795974274.422563909] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-1] [INFO] [1795974274.455647777] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-1] [INFO] [1795974274.456296860] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-1] [INFO] [1795974274.457005393] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-1] [INFO] [1795974274.457358968] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-1] [INFO] [1795974274.458740588] [controller_server]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1795974274.469179810] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-7] [INFO] [1795974274.486136147] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-2] [INFO] [1795974274.486426716] [planner_server]: Configuring
+[planner_server-2] [INFO] [1795974274.486464957] [global_costmap.global_costmap]: Configuring
+[planner_server-2] [INFO] [1795974274.497987065] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-2] [INFO] [1795974274.502155067] [global_costmap.global_costmap]: Subscribing to the map topic (/clean_map) with transient local durability
+[planner_server-2] [INFO] [1795974274.504598254] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-2] [INFO] [1795974274.504653937] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-2] [INFO] [1795974274.505674018] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-2] [INFO] [1795974274.510641311] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-2] [INFO] [1795974274.510689801] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-2] [INFO] [1795974274.511192593] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-2] [INFO] [1795974274.544069889] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 778 X 217 at 0.050000 m/pix
+[planner_server-2] [INFO] [1795974274.550137501] [planner_server]: Created global planner plugin GridBased of type nav2_smac_planner::SmacPlannerHybrid
+[planner_server-2] [INFO] [1795974274.550196300] [planner_server]: Configuring GridBased of type SmacPlannerHybrid
+[planner_server-2] [INFO] [1795974274.551738758] [planner_server]: Even sized heuristic lookup table size set 400.000000, increasing size by 1 to make odd
+[twist_to_duty-8] [INFO] [1795974274.755418952] [twist_to_duty]: twist_to_duty: /cmd_vel_phys (m/s, rad/s) -> /cmd_vel (duty fractions), speed_per_duty=6.5, kick_duty=0.05, min_moving_speed=0.0
+[planner_server-2] [INFO] [1795974276.192500199] [planner_server]: Configured plugin GridBased of type SmacPlannerHybrid with maximum iterations 1000000, max on approach iterations 1000, and not allowing unknown traversal. Tolerance 0.25.Using motion model: Dubin.
+[planner_server-2] [INFO] [1795974276.192565409] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-7] [INFO] [1795974276.208690757] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-3] [INFO] [1795974276.208926253] [behavior_server]: Configuring
+[behavior_server-3] [INFO] [1795974276.214844408] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-3] [INFO] [1795974276.216172549] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-3] [INFO] [1795974276.217525807] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-3] [INFO] [1795974276.228591480] [behavior_server]: Configuring spin
+[behavior_server-3] [INFO] [1795974276.240866182] [behavior_server]: Configuring backup
+[behavior_server-3] [INFO] [1795974276.250634221] [behavior_server]: Configuring wait
+[lifecycle_manager-7] [INFO] [1795974276.258275349] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-4] [INFO] [1795974276.258543075] [bt_navigator]: Configuring
+[bt_navigator-4] [INFO] [1795974276.266907813] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-4] [WARN] [1795974276.271261670] [bt_navigator]: Error_code parameters were not set. Using default values of: follow_path_error_code compute_path_error_code
+[bt_navigator-4] Make sure these match your BT and there are not other sources of error codes youreported to your application
+[bt_navigator-4] [INFO] [1795974276.344701121] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[lifecycle_manager-7] [INFO] [1795974276.371658308] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-5] [INFO] [1795974276.371909633] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-7] [INFO] [1795974276.379595815] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[collision_monitor-6] [INFO] [1795974276.379832153] [collision_monitor]: Configuring
+[collision_monitor-6] [INFO] [1795974276.385944728] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-6] [INFO] [1795974276.389172599] [collision_monitor]: [SlowdownZone]: Creating Polygon
+[collision_monitor-6] [INFO] [1795974276.389220287] [collision_monitor]: [SlowdownZone]: Creating VelocityPolygon
+[collision_monitor-6] [INFO] [1795974276.392578610] [collision_monitor]: [StopZone]: Creating Polygon
+[collision_monitor-6] [INFO] [1795974276.392630105] [collision_monitor]: [StopZone]: Creating VelocityPolygon
+[lifecycle_manager-7] [INFO] [1795974276.408691233] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-1] [INFO] [1795974276.408833517] [controller_server]: Activating
+[controller_server-1] [INFO] [1795974276.408861569] [local_costmap.local_costmap]: Activating
+[controller_server-1] [INFO] [1795974276.408869033] [local_costmap.local_costmap]: Checking transform
+[controller_server-1] [INFO] [1795974276.408994936] [local_costmap.local_costmap]: start
+[controller_server-1] [INFO] [1795974276.610213901] [controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1795974276.610253023] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1795974276.715733190] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-7] [INFO] [1795974276.715780227] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-2] [INFO] [1795974276.716050688] [planner_server]: Activating
+[planner_server-2] [INFO] [1795974276.716087526] [global_costmap.global_costmap]: Activating
+[planner_server-2] [INFO] [1795974276.716094359] [global_costmap.global_costmap]: Checking transform
+[planner_server-2] [INFO] [1795974276.716232104] [global_costmap.global_costmap]: start
+[controller_server-1] [WARN] [1795974277.009232815] [local_costmap.local_costmap]: Sensor origin at (1.20, -2.23) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974277.210080080] [local_costmap.local_costmap]: Sensor origin at (1.27, -2.25) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974277.409194465] [local_costmap.local_costmap]: Sensor origin at (-2.37, 0.71) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[planner_server-2] [INFO] [1795974277.767705655] [planner_server]: Activating plugin GridBased of type SmacPlannerHybrid
+[planner_server-2] [INFO] [1795974277.771367640] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[controller_server-1] [WARN] [1795974277.809191722] [local_costmap.local_costmap]: Sensor origin at (-0.74, 0.72) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[lifecycle_manager-7] [INFO] [1795974277.877505786] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-7] [INFO] [1795974277.877557191] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-3] [INFO] [1795974277.877886231] [behavior_server]: Activating
+[behavior_server-3] [INFO] [1795974277.877913341] [behavior_server]: Activating spin
+[behavior_server-3] [INFO] [1795974277.877923189] [behavior_server]: Activating backup
+[behavior_server-3] [INFO] [1795974277.877930332] [behavior_server]: Activating wait
+[behavior_server-3] [INFO] [1795974277.877941022] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1795974277.983696088] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-7] [INFO] [1795974277.983735682] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-4] [INFO] [1795974277.984030758] [bt_navigator]: Activating
+[bt_navigator-4] [INFO] [1795974278.072667176] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1795974278.178981569] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-7] [INFO] [1795974278.179026342] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-5] [INFO] [1795974278.179293196] [velocity_smoother]: Activating
+[velocity_smoother-5] [INFO] [1795974278.179343590] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[controller_server-1] [WARN] [1795974278.209192064] [local_costmap.local_costmap]: Sensor origin at (-1.20, 0.42) is out of map bounds (-0.60, -4.15) to (3.38, -0.18). The costmap cannot raytrace for it.
+[lifecycle_manager-7] [INFO] [1795974278.286044308] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-7] [INFO] [1795974278.286105391] [lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[collision_monitor-6] [INFO] [1795974278.286622699] [collision_monitor]: Activating
+[collision_monitor-6] [INFO] [1795974278.286746629] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1795974278.395972155] [lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[lifecycle_manager-7] [INFO] [1795974278.396024953] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-7] [INFO] [1795974278.396036495] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[controller_server-1] [WARN] [1795974278.409194384] [local_costmap.local_costmap]: Sensor origin at (-1.21, 0.44) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974278.609193388] [local_costmap.local_costmap]: Sensor origin at (-0.59, 0.59) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974279.209201240] [local_costmap.local_costmap]: Sensor origin at (0.16, -1.19) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974280.209197501] [local_costmap.local_costmap]: Sensor origin at (-2.20, 0.26) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974280.409192828] [local_costmap.local_costmap]: Sensor origin at (-2.30, 0.51) is out of map bounds (-2.90, -4.85) to (1.08, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974280.609201610] [local_costmap.local_costmap]: Sensor origin at (1.13, -2.21) is out of map bounds (-2.90, -4.85) to (1.08, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974281.009202523] [local_costmap.local_costmap]: Sensor origin at (-2.18, 0.20) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974281.209191389] [local_costmap.local_costmap]: Sensor origin at (-2.71, 1.73) is out of map bounds (-2.90, -4.85) to (1.08, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974281.409192106] [local_costmap.local_costmap]: Sensor origin at (0.29, -0.31) is out of map bounds (-2.90, -4.85) to (1.08, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974282.209194262] [local_costmap.local_costmap]: Sensor origin at (-1.37, -1.76) is out of map bounds (-0.90, -4.10) to (3.07, -0.13). The costmap cannot raytrace for it.
+[bt_navigator-4] [INFO] [1795974282.335138325] [bt_navigator]: Begin navigating from current location (27.25, 5.08) to (24.10, 1.98)
+[planner_server-2] [WARN] [1795974282.338896108] [planner_server]: GridBased plugin failed to plan from (27.25, 5.08) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974282.338953845] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974282.355779409] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974282.609215022] [local_costmap.local_costmap]: Sensor origin at (-2.79, 2.43) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974282.737289973] [planner_server]: GridBased plugin failed to plan from (30.56, 2.75) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974282.737370292] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974282.755812863] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974282.756310465] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974282.758492648] [behavior_server]: Running backup
+[behavior_server-3] [ERROR] [1795974282.759099162] [behavior_server]: Pose Goes Off Grid.
+[behavior_server-3] [WARN] [1795974282.759259238] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-3] [WARN] [1795974282.759271361] [behavior_server]: backup failed
+[behavior_server-3] [WARN] [1795974282.759286649] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[behavior_server-3] [INFO] [1795974282.775728733] [behavior_server]: Running wait
+[collision_monitor-6] [INFO] [1795974282.859948197] [collision_monitor]: Robot to stop due to StopZone polygon
+[collision_monitor-6] [INFO] [1795974282.989629375] [collision_monitor]: Robot to continue normal operation
+[controller_server-1] [WARN] [1795974283.409198825] [local_costmap.local_costmap]: Sensor origin at (-2.29, 0.49) is out of map bounds (-0.60, -4.15) to (3.38, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974283.809239461] [local_costmap.local_costmap]: Sensor origin at (-1.19, 0.54) is out of map bounds (-4.95, 0.70) to (-0.97, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974284.009194303] [local_costmap.local_costmap]: Sensor origin at (-1.30, 0.54) is out of map bounds (-0.90, -4.10) to (3.08, -0.13). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974284.209192956] [local_costmap.local_costmap]: Sensor origin at (-0.96, 0.91) is out of map bounds (-0.90, -4.10) to (3.08, -0.13). The costmap cannot raytrace for it.
+[twist_to_duty-8] [WARN] [1795974284.288469983] [twist_to_duty]: no command received - sent zero duty
+[controller_server-1] [WARN] [1795974284.409192541] [local_costmap.local_costmap]: Sensor origin at (-0.64, -2.02) is out of map bounds (-0.60, -4.15) to (3.38, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974284.609209688] [local_costmap.local_costmap]: Sensor origin at (-1.35, 0.60) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974284.809195768] [local_costmap.local_costmap]: Sensor origin at (-1.60, 0.91) is out of map bounds (-0.90, -4.10) to (3.07, -0.13). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974285.609199017] [local_costmap.local_costmap]: Sensor origin at (-2.78, 1.92) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974286.209188273] [local_costmap.local_costmap]: Sensor origin at (-2.53, 2.03) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974287.009200829] [local_costmap.local_costmap]: Sensor origin at (-1.82, 1.62) is out of map bounds (-0.60, -4.20) to (3.38, -0.23). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974287.409200209] [local_costmap.local_costmap]: Sensor origin at (-0.77, -2.71) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974287.775911952] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974287.798405238] [planner_server]: GridBased plugin failed to plan from (27.25, 5.08) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974287.798466772] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [WARN] [1795974287.809208415] [local_costmap.local_costmap]: Sensor origin at (-1.68, 1.50) is out of map bounds (-0.90, -4.15) to (3.08, -0.18). The costmap cannot raytrace for it.
+[planner_server-2] [INFO] [1795974287.815709450] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974288.209192917] [local_costmap.local_costmap]: Sensor origin at (-1.65, -1.13) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974288.409212739] [local_costmap.local_costmap]: Sensor origin at (-1.80, -0.76) is out of map bounds (-2.90, -4.85) to (1.08, -0.88). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974288.721074986] [planner_server]: GridBased plugin failed to plan from (30.02, -0.22) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974288.721139165] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974288.735659880] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974288.736009738] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974288.737735465] [behavior_server]: Running backup
+[behavior_server-3] [ERROR] [1795974288.737868722] [behavior_server]: Pose Goes Off Grid.
+[behavior_server-3] [WARN] [1795974288.737928753] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-3] [WARN] [1795974288.737936878] [behavior_server]: backup failed
+[behavior_server-3] [WARN] [1795974288.737943400] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[behavior_server-3] [INFO] [1795974288.755702445] [behavior_server]: Running wait
+[collision_monitor-6] [INFO] [1795974289.739791612] [collision_monitor]: Robot to stop due to StopZone polygon
+[controller_server-1] [WARN] [1795974289.809203551] [local_costmap.local_costmap]: Sensor origin at (-2.40, 0.79) is out of map bounds (-2.00, -2.00) to (1.98, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974290.609198012] [local_costmap.local_costmap]: Sensor origin at (-2.05, 1.80) is out of map bounds (-0.60, -4.20) to (3.38, -0.23). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974291.409206139] [local_costmap.local_costmap]: Sensor origin at (-2.04, 1.51) is out of map bounds (-0.90, -4.15) to (3.08, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974291.609206395] [local_costmap.local_costmap]: Sensor origin at (-1.03, 0.36) is out of map bounds (-4.95, 0.70) to (-0.97, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974291.809208574] [local_costmap.local_costmap]: Sensor origin at (-1.77, -0.84) is out of map bounds (-4.95, 0.70) to (-0.97, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974292.209195601] [local_costmap.local_costmap]: Sensor origin at (0.07, 0.04) is out of map bounds (-2.90, -4.85) to (1.08, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974292.409187271] [local_costmap.local_costmap]: Sensor origin at (0.08, 0.03) is out of map bounds (-0.60, -4.20) to (3.38, -0.23). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974292.609197986] [local_costmap.local_costmap]: Sensor origin at (-1.68, -1.06) is out of map bounds (-4.95, 0.70) to (-0.97, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974292.809196699] [local_costmap.local_costmap]: Sensor origin at (-2.63, 1.48) is out of map bounds (-2.90, -4.85) to (1.08, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974293.009243511] [local_costmap.local_costmap]: Sensor origin at (0.06, 0.04) is out of map bounds (-2.90, -4.85) to (1.08, -0.88). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974293.755878126] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974293.778772074] [planner_server]: GridBased plugin failed to plan from (27.25, 5.08) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974293.778832216] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974293.795655566] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974294.209189964] [local_costmap.local_costmap]: Sensor origin at (-2.95, 2.46) is out of map bounds (-2.00, -2.00) to (1.98, 1.97). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974294.720286547] [planner_server]: GridBased plugin failed to plan from (30.02, -0.22) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974294.720350867] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974294.735739399] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974294.736059873] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974294.737216566] [behavior_server]: Running backup
+[behavior_server-3] [ERROR] [1795974294.737389426] [behavior_server]: Pose Goes Off Grid.
+[behavior_server-3] [WARN] [1795974294.737454386] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-3] [WARN] [1795974294.737461139] [behavior_server]: backup failed
+[behavior_server-3] [WARN] [1795974294.737468152] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[behavior_server-3] [INFO] [1795974294.755747911] [behavior_server]: Running wait
+[collision_monitor-6] [INFO] [1795974294.789605864] [collision_monitor]: Robot to continue normal operation
+[controller_server-1] [WARN] [1795974295.009223407] [local_costmap.local_costmap]: Sensor origin at (-1.65, 1.06) is out of map bounds (-0.90, -4.15) to (3.08, -0.18). The costmap cannot raytrace for it.
+[collision_monitor-6] [INFO] [1795974295.639775721] [collision_monitor]: Robot to stop due to StopZone polygon
+[collision_monitor-6] [INFO] [1795974295.689601770] [collision_monitor]: Robot to continue normal operation
+[controller_server-1] [WARN] [1795974296.209195046] [local_costmap.local_costmap]: Sensor origin at (-1.60, -1.23) is out of map bounds (-4.95, 0.70) to (-0.97, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974296.609195348] [local_costmap.local_costmap]: Sensor origin at (0.23, -0.27) is out of map bounds (-2.90, -4.85) to (1.08, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974297.009198123] [local_costmap.local_costmap]: Sensor origin at (-1.92, -0.46) is out of map bounds (-0.60, -4.15) to (3.38, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974297.809202122] [local_costmap.local_costmap]: Sensor origin at (-2.93, 2.39) is out of map bounds (-0.60, -4.15) to (3.38, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974298.609200019] [local_costmap.local_costmap]: Sensor origin at (-0.79, 0.09) is out of map bounds (-0.60, -4.20) to (3.38, -0.23). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974298.809201006] [local_costmap.local_costmap]: Sensor origin at (-0.80, 0.10) is out of map bounds (-0.60, -4.20) to (3.38, -0.23). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974299.009230465] [local_costmap.local_costmap]: Sensor origin at (0.40, -0.69) is out of map bounds (-4.95, 0.70) to (-0.97, 4.67). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974299.755983689] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974299.778332247] [planner_server]: GridBased plugin failed to plan from (32.24, 0.72) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974299.778397388] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974299.795707891] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974299.809198818] [local_costmap.local_costmap]: Sensor origin at (-1.04, -2.51) is out of map bounds (-4.95, 0.70) to (-0.97, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974300.609198167] [local_costmap.local_costmap]: Sensor origin at (-1.63, -1.17) is out of map bounds (-4.95, 0.70) to (-0.97, 4.67). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974300.720629279] [planner_server]: GridBased plugin failed to plan from (32.24, 0.72) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974300.720697957] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974300.735795921] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974300.736160727] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974300.737199441] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974301.409215971] [local_costmap.local_costmap]: Sensor origin at (-2.56, 1.27) is out of map bounds (-0.60, -4.20) to (3.38, -0.23). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974302.009239470] [local_costmap.local_costmap]: Sensor origin at (0.12, -0.01) is out of map bounds (-2.85, -4.85) to (1.13, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974302.209210782] [local_costmap.local_costmap]: Sensor origin at (-1.74, 1.08) is out of map bounds (-0.60, -4.20) to (3.38, -0.23). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974303.009203198] [local_costmap.local_costmap]: Sensor origin at (-2.80, 1.99) is out of map bounds (-0.60, -4.20) to (3.38, -0.23). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974303.209194166] [local_costmap.local_costmap]: Sensor origin at (-0.31, -0.45) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974303.609277200] [local_costmap.local_costmap]: Sensor origin at (0.30, -0.43) is out of map bounds (-2.90, -4.85) to (1.08, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974304.009253627] [local_costmap.local_costmap]: Sensor origin at (-0.83, 0.13) is out of map bounds (-0.60, -4.20) to (3.38, -0.23). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974304.209198820] [local_costmap.local_costmap]: Sensor origin at (0.51, -0.98) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974305.009235889] [local_costmap.local_costmap]: Sensor origin at (0.74, -1.88) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974305.209211309] [local_costmap.local_costmap]: Sensor origin at (0.79, -1.94) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974305.409205894] [local_costmap.local_costmap]: Sensor origin at (1.25, -2.14) is out of map bounds (-2.90, -4.85) to (1.07, -0.88). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974305.737403456] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974305.758323628] [planner_server]: GridBased plugin failed to plan from (27.25, 5.08) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974305.758419716] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974305.775690466] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974305.809227865] [local_costmap.local_costmap]: Sensor origin at (-0.88, 0.03) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974306.720666020] [planner_server]: GridBased plugin failed to plan from (27.25, 5.08) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974306.720736150] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974306.735699975] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974306.736141383] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974306.737270976] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974307.009204782] [local_costmap.local_costmap]: Sensor origin at (1.28, -2.27) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974307.409205884] [local_costmap.local_costmap]: Sensor origin at (-1.17, 0.52) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974307.809184975] [local_costmap.local_costmap]: Sensor origin at (1.15, -2.30) is out of map bounds (-2.00, -1.95) to (1.97, 2.02). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974308.009239902] [local_costmap.local_costmap]: Sensor origin at (-0.64, -2.69) is out of map bounds (-2.00, -1.95) to (1.97, 2.02). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974308.209196446] [local_costmap.local_costmap]: Sensor origin at (-0.93, 0.25) is out of map bounds (-0.60, -4.15) to (3.37, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974308.409217630] [local_costmap.local_costmap]: Sensor origin at (-1.02, 0.34) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974308.609209671] [local_costmap.local_costmap]: Sensor origin at (-2.92, 2.51) is out of map bounds (-0.90, -4.10) to (3.07, -0.13). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974308.809188016] [local_costmap.local_costmap]: Sensor origin at (-1.16, 0.37) is out of map bounds (-0.90, -4.10) to (3.07, -0.13). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974309.409256968] [local_costmap.local_costmap]: Sensor origin at (-1.00, 0.19) is out of map bounds (-0.85, -4.15) to (3.12, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974309.609220125] [local_costmap.local_costmap]: Sensor origin at (-1.31, 0.56) is out of map bounds (-0.85, -4.15) to (3.12, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974309.809199982] [local_costmap.local_costmap]: Sensor origin at (1.28, -2.25) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974311.009196936] [local_costmap.local_costmap]: Sensor origin at (1.17, -2.22) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974311.209196009] [local_costmap.local_costmap]: Sensor origin at (-0.76, 0.06) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974311.409201995] [local_costmap.local_costmap]: Sensor origin at (0.50, -2.43) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974311.737468836] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974311.990173333] [planner_server]: GridBased plugin failed to plan from (32.24, 0.72) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974311.990264953] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974312.005779870] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974312.209196074] [local_costmap.local_costmap]: Sensor origin at (-0.77, -2.73) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974312.409193324] [local_costmap.local_costmap]: Sensor origin at (-2.19, 0.21) is out of map bounds (-0.90, -4.10) to (3.07, -0.13). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974312.723669222] [planner_server]: GridBased plugin failed to plan from (32.24, 0.72) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974312.723722822] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974312.735710282] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974312.736009006] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974312.736866595] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974312.809209554] [local_costmap.local_costmap]: Sensor origin at (1.24, -2.13) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974313.009199580] [local_costmap.local_costmap]: Sensor origin at (0.57, -2.30) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974313.409200411] [local_costmap.local_costmap]: Sensor origin at (1.22, -2.09) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974314.209197856] [local_costmap.local_costmap]: Sensor origin at (0.25, -2.48) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974314.809200856] [local_costmap.local_costmap]: Sensor origin at (-0.98, 0.30) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974315.009194779] [local_costmap.local_costmap]: Sensor origin at (0.51, -2.43) is out of map bounds (-2.00, -1.95) to (1.97, 2.02). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974315.809198956] [local_costmap.local_costmap]: Sensor origin at (-0.23, -2.59) is out of map bounds (-1.95, -2.00) to (2.02, 1.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974316.609198324] [local_costmap.local_costmap]: Sensor origin at (0.55, -2.31) is out of map bounds (-1.95, -2.00) to (2.02, 1.98). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974317.737109074] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974318.018690014] [planner_server]: GridBased plugin failed to plan from (30.02, -0.22) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974318.018758981] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974318.035730947] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974318.209190768] [local_costmap.local_costmap]: Sensor origin at (0.85, -1.87) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974318.722356934] [planner_server]: GridBased plugin failed to plan from (30.02, -0.22) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974318.722417306] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974318.735734460] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974318.736174987] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974318.737114487] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974318.809193237] [local_costmap.local_costmap]: Sensor origin at (1.17, -2.09) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974319.009239116] [local_costmap.local_costmap]: Sensor origin at (0.39, -0.67) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974319.209198496] [local_costmap.local_costmap]: Sensor origin at (0.43, -0.77) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974319.809195955] [local_costmap.local_costmap]: Sensor origin at (-2.09, 1.50) is out of map bounds (-0.60, -4.20) to (3.37, -0.22). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974320.009240642] [local_costmap.local_costmap]: Sensor origin at (-2.82, 2.45) is out of map bounds (-1.95, -2.00) to (2.02, 1.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974320.809232756] [local_costmap.local_costmap]: Sensor origin at (-1.08, 0.41) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974321.009192667] [local_costmap.local_costmap]: Sensor origin at (-0.32, -2.56) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974321.409239874] [local_costmap.local_costmap]: Sensor origin at (-0.81, 0.11) is out of map bounds (-2.90, -4.85) to (1.07, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974321.609225021] [local_costmap.local_costmap]: Sensor origin at (-0.70, -0.02) is out of map bounds (-0.60, -4.20) to (3.37, -0.22). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974321.809211470] [local_costmap.local_costmap]: Sensor origin at (0.30, -2.38) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974322.809194803] [local_costmap.local_costmap]: Sensor origin at (0.99, -2.18) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974323.737276183] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974323.769160930] [planner_server]: GridBased plugin failed to plan from (30.02, -0.22) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974323.769232432] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974323.785645733] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974324.209198512] [local_costmap.local_costmap]: Sensor origin at (0.18, -0.14) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974324.409201552] [local_costmap.local_costmap]: Sensor origin at (0.39, -0.66) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974324.720190579] [planner_server]: GridBased plugin failed to plan from (31.90, 0.77) to (24.10, 1.98): "Start occupied"
+[planner_server-2] [WARN] [1795974324.720253706] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974324.735653409] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974324.735960839] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974324.737254716] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974325.009212516] [local_costmap.local_costmap]: Sensor origin at (-1.71, 1.03) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974326.209190091] [local_costmap.local_costmap]: Sensor origin at (0.93, -2.20) is out of map bounds (-2.00, -2.00) to (1.97, 1.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974327.009290486] [local_costmap.local_costmap]: Sensor origin at (0.89, -2.21) is out of map bounds (-2.00, -2.00) to (1.97, 1.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974328.009269689] [local_costmap.local_costmap]: Sensor origin at (0.35, -0.56) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974328.609209662] [local_costmap.local_costmap]: Sensor origin at (-1.52, 1.37) is out of map bounds (-0.60, -4.20) to (3.37, -0.22). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974328.809212020] [local_costmap.local_costmap]: Sensor origin at (0.82, -2.23) is out of map bounds (-1.95, -2.00) to (2.02, 1.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974329.409975789] [local_costmap.local_costmap]: Sensor origin at (-0.11, 0.19) is out of map bounds (-0.60, -4.20) to (3.37, -0.22). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974329.737428631] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974329.758826888] [planner_server]: GridBased plugin failed to plan from (30.02, -0.22) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974329.758896818] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974329.775685334] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974330.209235585] [local_costmap.local_costmap]: Sensor origin at (-0.64, -0.08) is out of map bounds (-2.90, -4.85) to (1.07, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974330.409210844] [local_costmap.local_costmap]: Sensor origin at (-0.27, -0.49) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974330.609214495] [local_costmap.local_costmap]: Sensor origin at (-0.62, -1.97) is out of map bounds (-2.00, -1.95) to (1.97, 2.03). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974330.720320435] [planner_server]: GridBased plugin failed to plan from (31.90, 0.77) to (24.10, 1.98): "Start occupied"
+[planner_server-2] [WARN] [1795974330.720400783] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974330.735781040] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974330.736126601] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974330.737097790] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974331.009198124] [local_costmap.local_costmap]: Sensor origin at (-1.95, 1.40) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974331.209300478] [local_costmap.local_costmap]: Sensor origin at (-0.56, -0.18) is out of map bounds (-0.60, -4.20) to (3.37, -0.22). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974331.609217663] [local_costmap.local_costmap]: Sensor origin at (-0.15, -0.75) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974331.809214041] [local_costmap.local_costmap]: Sensor origin at (0.03, -0.84) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974332.209248583] [local_costmap.local_costmap]: Sensor origin at (-0.18, -0.85) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974332.409214595] [local_costmap.local_costmap]: Sensor origin at (-0.14, -0.74) is out of map bounds (-2.90, -4.85) to (1.07, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974333.009199650] [local_costmap.local_costmap]: Sensor origin at (-0.23, -0.97) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974334.809216891] [local_costmap.local_costmap]: Sensor origin at (-0.41, -0.52) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974335.009207428] [local_costmap.local_costmap]: Sensor origin at (-0.74, -2.28) is out of map bounds (-2.00, -1.95) to (1.97, 2.03). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974335.409212967] [local_costmap.local_costmap]: Sensor origin at (-0.85, 0.01) is out of map bounds (-0.60, -4.20) to (3.37, -0.22). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974335.737266071] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974335.798106187] [planner_server]: GridBased plugin failed to plan from (31.90, 0.77) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974335.798177869] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974335.815682863] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974336.609199177] [local_costmap.local_costmap]: Sensor origin at (0.11, -0.02) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974336.721171572] [planner_server]: GridBased plugin failed to plan from (27.25, 5.08) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974336.721226935] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974336.735724346] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974336.736150816] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974336.737221800] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974337.009186182] [local_costmap.local_costmap]: Sensor origin at (-0.80, 0.10) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974337.409217949] [local_costmap.local_costmap]: Sensor origin at (0.37, -1.44) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974338.609275732] [local_costmap.local_costmap]: Sensor origin at (0.42, -2.45) is out of map bounds (-1.95, -2.00) to (2.02, 1.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974339.009197675] [local_costmap.local_costmap]: Sensor origin at (-2.63, 2.18) is out of map bounds (-0.60, -4.15) to (3.37, -0.17). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974339.809199836] [local_costmap.local_costmap]: Sensor origin at (-1.12, 0.32) is out of map bounds (-0.60, -4.20) to (3.37, -0.22). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974341.009211673] [local_costmap.local_costmap]: Sensor origin at (0.26, -0.26) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974341.209194105] [local_costmap.local_costmap]: Sensor origin at (-0.08, -0.57) is out of map bounds (-2.90, -4.85) to (1.07, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974341.409199710] [local_costmap.local_costmap]: Sensor origin at (1.18, -2.22) is out of map bounds (-2.00, -2.00) to (1.97, 1.98). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974341.737420845] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974341.757891473] [planner_server]: GridBased plugin failed to plan from (31.90, 0.77) to (24.10, 1.98): "Start occupied"
+[planner_server-2] [WARN] [1795974341.757954350] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974341.775662470] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974341.809209416] [local_costmap.local_costmap]: Sensor origin at (-1.10, -2.37) is out of map bounds (-0.85, -4.15) to (3.12, -0.17). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974342.609194806] [local_costmap.local_costmap]: Sensor origin at (-1.72, -0.97) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974342.720375834] [planner_server]: GridBased plugin failed to plan from (27.25, 5.08) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974342.720441676] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974342.735679659] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974342.736024669] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974342.737433799] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974343.609195768] [local_costmap.local_costmap]: Sensor origin at (-2.69, 1.65) is out of map bounds (-0.85, -4.15) to (3.12, -0.17). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974343.809208496] [local_costmap.local_costmap]: Sensor origin at (0.28, -0.31) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974344.009208871] [local_costmap.local_costmap]: Sensor origin at (-0.61, -2.69) is out of map bounds (-0.60, -4.20) to (3.37, -0.22). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974344.409200724] [local_costmap.local_costmap]: Sensor origin at (-1.11, 0.31) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974344.609223420] [local_costmap.local_costmap]: Sensor origin at (-0.76, -2.73) is out of map bounds (-2.00, -1.95) to (1.97, 2.03). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974344.809201854] [local_costmap.local_costmap]: Sensor origin at (-0.78, -2.40) is out of map bounds (-2.00, -1.95) to (1.97, 2.03). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974345.009197881] [local_costmap.local_costmap]: Sensor origin at (-1.84, 1.27) is out of map bounds (-0.60, -4.15) to (3.37, -0.17). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974345.409191136] [local_costmap.local_costmap]: Sensor origin at (-0.91, -2.77) is out of map bounds (-0.90, -4.10) to (3.07, -0.12). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974345.809203768] [local_costmap.local_costmap]: Sensor origin at (-2.24, 1.68) is out of map bounds (-0.60, -4.20) to (3.37, -0.22). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974346.009195467] [local_costmap.local_costmap]: Sensor origin at (-0.58, -0.15) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974346.809238272] [local_costmap.local_costmap]: Sensor origin at (-0.64, -0.08) is out of map bounds (-0.60, -4.15) to (3.37, -0.17). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974347.009204985] [local_costmap.local_costmap]: Sensor origin at (-0.09, -2.49) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974347.737606902] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974347.758178778] [planner_server]: GridBased plugin failed to plan from (27.25, 5.08) to (24.10, 1.98): "Start occupied"
+[planner_server-2] [WARN] [1795974347.758248728] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974347.775786142] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974347.809191896] [local_costmap.local_costmap]: Sensor origin at (-0.38, -0.55) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974348.809200543] [local_costmap.local_costmap]: Sensor origin at (-0.99, 0.17) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974348.855215069] [planner_server]: GridBased plugin failed to plan from (32.24, 0.72) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974348.855295729] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974348.865780706] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974348.866179855] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974348.867758670] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974349.409212777] [local_costmap.local_costmap]: Sensor origin at (-1.92, 1.29) is out of map bounds (-0.60, -4.20) to (3.37, -0.22). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974350.209195832] [local_costmap.local_costmap]: Sensor origin at (-2.05, 1.45) is out of map bounds (-0.60, -4.20) to (3.37, -0.22). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974350.809208107] [local_costmap.local_costmap]: Sensor origin at (0.45, -0.83) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974351.409200905] [local_costmap.local_costmap]: Sensor origin at (0.39, -0.67) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974352.209171677] [local_costmap.local_costmap]: Sensor origin at (0.54, -2.31) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974353.009196599] [local_costmap.local_costmap]: Sensor origin at (0.95, -2.19) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974353.409205673] [local_costmap.local_costmap]: Sensor origin at (0.48, -0.69) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974353.609193855] [local_costmap.local_costmap]: Sensor origin at (0.49, -0.70) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974353.809258319] [local_costmap.local_costmap]: Sensor origin at (-0.35, -0.59) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974353.867946688] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974353.917110479] [planner_server]: GridBased plugin failed to plan from (30.02, -0.22) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974353.917181932] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974353.935681769] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974354.009219340] [local_costmap.local_costmap]: Sensor origin at (-0.82, -0.03) is out of map bounds (-0.90, -4.10) to (3.07, -0.12). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974354.409214559] [local_costmap.local_costmap]: Sensor origin at (0.22, -0.19) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974354.609198093] [local_costmap.local_costmap]: Sensor origin at (-0.66, -0.23) is out of map bounds (-0.60, -4.20) to (3.37, -0.22). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974354.722592873] [planner_server]: GridBased plugin failed to plan from (32.24, 0.72) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974354.722654347] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974354.735787680] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974354.736170209] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974354.737519279] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974355.609196309] [local_costmap.local_costmap]: Sensor origin at (-1.32, 0.69) is out of map bounds (-0.60, -4.15) to (3.37, -0.17). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974356.209197142] [local_costmap.local_costmap]: Sensor origin at (-1.95, 1.41) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974356.409195693] [local_costmap.local_costmap]: Sensor origin at (-2.82, 2.38) is out of map bounds (-0.60, -4.20) to (3.37, -0.22). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974357.009204140] [local_costmap.local_costmap]: Sensor origin at (0.08, -0.11) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974357.409208476] [local_costmap.local_costmap]: Sensor origin at (0.75, -1.89) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974357.809195389] [local_costmap.local_costmap]: Sensor origin at (-0.03, -0.43) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974358.609200334] [local_costmap.local_costmap]: Sensor origin at (0.10, -0.05) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974359.009195032] [local_costmap.local_costmap]: Sensor origin at (-1.27, 0.50) is out of map bounds (-0.60, -4.20) to (3.37, -0.22). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974359.209254375] [local_costmap.local_costmap]: Sensor origin at (-1.28, 0.52) is out of map bounds (-0.85, -4.15) to (3.12, -0.17). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974359.737702905] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974359.773795798] [planner_server]: GridBased plugin failed to plan from (30.56, 2.75) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974359.773875726] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974359.785639432] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974360.009211341] [local_costmap.local_costmap]: Sensor origin at (-1.54, 0.83) is out of map bounds (-0.60, -4.15) to (3.37, -0.17). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974360.609194060] [local_costmap.local_costmap]: Sensor origin at (-1.37, 1.24) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974360.720262019] [planner_server]: GridBased plugin failed to plan from (30.02, -0.22) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974360.720333461] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974360.735696175] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974360.735996792] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974360.736976958] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974361.409194436] [local_costmap.local_costmap]: Sensor origin at (-2.45, 2.14) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974361.809214901] [local_costmap.local_costmap]: Sensor origin at (0.31, -2.37) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974362.209200492] [local_costmap.local_costmap]: Sensor origin at (0.07, -0.15) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974362.609207723] [local_costmap.local_costmap]: Sensor origin at (0.80, -2.24) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974363.009198563] [local_costmap.local_costmap]: Sensor origin at (-0.09, -0.59) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974363.409218227] [local_costmap.local_costmap]: Sensor origin at (1.00, -2.18) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974364.209200729] [local_costmap.local_costmap]: Sensor origin at (1.16, -2.22) is out of map bounds (-2.00, -2.00) to (1.97, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974365.009198320] [local_costmap.local_costmap]: Sensor origin at (1.12, -2.04) is out of map bounds (-2.00, -2.00) to (1.97, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974365.209208482] [local_costmap.local_costmap]: Sensor origin at (-0.62, -0.10) is out of map bounds (-0.60, -4.15) to (3.37, -0.18). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974365.737152076] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974365.929264836] [planner_server]: GridBased plugin failed to plan from (30.02, -0.22) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974365.929355955] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974365.945853672] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974366.009223525] [local_costmap.local_costmap]: Sensor origin at (1.11, -1.91) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974366.723126046] [planner_server]: GridBased plugin failed to plan from (30.02, -0.22) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974366.723189153] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974366.735720521] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974366.736119621] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974366.737614000] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974367.409209835] [local_costmap.local_costmap]: Sensor origin at (-2.79, 1.97) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974367.609216310] [local_costmap.local_costmap]: Sensor origin at (-2.31, 0.53) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974367.809209521] [local_costmap.local_costmap]: Sensor origin at (1.00, -2.18) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974368.609211149] [local_costmap.local_costmap]: Sensor origin at (1.14, -2.22) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974369.409189303] [local_costmap.local_costmap]: Sensor origin at (0.64, -1.34) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974370.409203948] [local_costmap.local_costmap]: Sensor origin at (-0.99, 0.31) is out of map bounds (-0.60, -4.20) to (3.37, -0.22). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974371.009234565] [local_costmap.local_costmap]: Sensor origin at (-0.85, 0.81) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974371.209209863] [local_costmap.local_costmap]: Sensor origin at (-0.35, 0.39) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974371.737779446] [behavior_server]: wait completed successfully
+[controller_server-1] [WARN] [1795974371.809206678] [local_costmap.local_costmap]: Sensor origin at (-1.83, 1.26) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974371.847386989] [planner_server]: GridBased plugin failed to plan from (30.02, -0.22) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974371.847467137] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974371.865703666] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974372.609236317] [local_costmap.local_costmap]: Sensor origin at (-2.48, 2.17) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974372.721227466] [planner_server]: GridBased plugin failed to plan from (31.90, 0.77) to (24.10, 1.98): "Start occupied"
+[planner_server-2] [WARN] [1795974372.721291705] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974372.735798283] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974372.736243858] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974372.737629255] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974372.809210733] [local_costmap.local_costmap]: Sensor origin at (-2.62, 2.28) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974373.009207781] [local_costmap.local_costmap]: Sensor origin at (1.10, -2.20) is out of map bounds (-2.00, -2.00) to (1.97, 1.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974373.809196183] [local_costmap.local_costmap]: Sensor origin at (1.25, -2.24) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974374.609227145] [local_costmap.local_costmap]: Sensor origin at (0.38, -0.62) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974374.809210217] [local_costmap.local_costmap]: Sensor origin at (1.27, -2.25) is out of map bounds (-2.00, -2.00) to (1.97, 1.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974375.409189278] [local_costmap.local_costmap]: Sensor origin at (-1.02, 0.95) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974376.209252539] [local_costmap.local_costmap]: Sensor origin at (-0.90, 0.85) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974376.409201839] [local_costmap.local_costmap]: Sensor origin at (-0.97, 0.29) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974377.009202360] [local_costmap.local_costmap]: Sensor origin at (-1.63, 1.04) is out of map bounds (-0.85, -4.15) to (3.12, -0.17). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974377.209205219] [local_costmap.local_costmap]: Sensor origin at (-1.84, -0.66) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974377.737810778] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974377.759088192] [planner_server]: GridBased plugin failed to plan from (31.90, 0.77) to (24.10, 1.98): "Start occupied"
+[planner_server-2] [WARN] [1795974377.759194348] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974377.775827166] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974377.809219105] [local_costmap.local_costmap]: Sensor origin at (-2.10, -0.01) is out of map bounds (-0.85, -4.15) to (3.12, -0.17). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974378.009194833] [local_costmap.local_costmap]: Sensor origin at (-1.79, -0.80) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974378.209215425] [local_costmap.local_costmap]: Sensor origin at (0.29, -0.41) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974378.720492909] [planner_server]: GridBased plugin failed to plan from (31.90, 0.77) to (24.10, 1.98): "Start occupied"
+[planner_server-2] [WARN] [1795974378.720554373] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974378.735837920] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974378.736117969] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974378.737007227] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974379.009203997] [local_costmap.local_costmap]: Sensor origin at (0.26, -1.09) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974379.209210022] [local_costmap.local_costmap]: Sensor origin at (-0.63, -0.09) is out of map bounds (-0.60, -4.15) to (3.37, -0.17). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974379.809192279] [local_costmap.local_costmap]: Sensor origin at (0.15, -0.07) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974380.609216257] [local_costmap.local_costmap]: Sensor origin at (-2.26, 1.76) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974381.409193759] [local_costmap.local_costmap]: Sensor origin at (-0.74, -0.13) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974381.609207909] [local_costmap.local_costmap]: Sensor origin at (-0.82, -0.04) is out of map bounds (-0.90, -4.15) to (3.07, -0.17). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974381.809185621] [local_costmap.local_costmap]: Sensor origin at (-0.19, -0.86) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974382.209222586] [local_costmap.local_costmap]: Sensor origin at (-0.62, -0.27) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974382.409217299] [local_costmap.local_costmap]: Sensor origin at (-0.30, -0.65) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974382.609202335] [local_costmap.local_costmap]: Sensor origin at (0.11, -0.01) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974383.737417430] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974383.775054335] [planner_server]: GridBased plugin failed to plan from (30.56, 2.75) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974383.775136317] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974383.785664694] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974383.809192767] [local_costmap.local_costmap]: Sensor origin at (-0.80, -2.45) is out of map bounds (-1.95, -2.00) to (2.02, 1.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974384.409192436] [local_costmap.local_costmap]: Sensor origin at (-0.01, -0.79) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974384.720253786] [planner_server]: GridBased plugin failed to plan from (32.24, 0.72) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974384.720313456] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974384.735734910] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974384.736070782] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974384.736851879] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974385.009201764] [local_costmap.local_costmap]: Sensor origin at (-2.00, 1.46) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974385.209210763] [local_costmap.local_costmap]: Sensor origin at (-1.22, 0.57) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974385.609203697] [local_costmap.local_costmap]: Sensor origin at (-0.12, -0.67) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974385.809244145] [local_costmap.local_costmap]: Sensor origin at (-1.22, 0.58) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974387.809236854] [local_costmap.local_costmap]: Sensor origin at (0.24, -0.29) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974389.009191319] [local_costmap.local_costmap]: Sensor origin at (-0.66, -2.08) is out of map bounds (-1.95, -2.00) to (2.02, 1.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974389.409194020] [local_costmap.local_costmap]: Sensor origin at (-0.08, -0.70) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974389.609205445] [local_costmap.local_costmap]: Sensor origin at (0.21, -1.03) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974389.737012077] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974389.774591885] [planner_server]: GridBased plugin failed to plan from (30.56, 2.75) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974389.774668307] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974389.785633834] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974390.009199420] [local_costmap.local_costmap]: Sensor origin at (-0.13, -0.70) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974390.209201968] [local_costmap.local_costmap]: Sensor origin at (-1.58, 0.98) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974390.409213282] [local_costmap.local_costmap]: Sensor origin at (-2.01, 1.47) is out of map bounds (-0.90, -4.15) to (3.07, -0.17). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974390.735722974] [planner_server]: GridBased plugin failed to plan from (30.56, 2.75) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974390.735811699] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974390.755827565] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974390.756271116] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974390.757773019] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974391.009198224] [local_costmap.local_costmap]: Sensor origin at (-2.77, 2.33) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974392.609192999] [local_costmap.local_costmap]: Sensor origin at (-0.08, -2.49) is out of map bounds (-1.95, -2.00) to (2.02, 1.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974393.009221719] [local_costmap.local_costmap]: Sensor origin at (0.71, -1.16) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974393.809207876] [local_costmap.local_costmap]: Sensor origin at (1.27, -2.18) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974394.609195034] [local_costmap.local_costmap]: Sensor origin at (-0.11, -0.67) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974394.809222939] [local_costmap.local_costmap]: Sensor origin at (1.19, -2.23) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974395.409206598] [local_costmap.local_costmap]: Sensor origin at (-2.56, 1.27) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974395.758042597] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974395.778482077] [planner_server]: GridBased plugin failed to plan from (30.02, -0.22) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974395.778536358] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974395.795750442] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974396.209187475] [local_costmap.local_costmap]: Sensor origin at (-2.63, 1.47) is out of map bounds (-1.95, -2.00) to (2.02, 1.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974396.720355214] [planner_server]: GridBased plugin failed to plan from (27.25, 5.08) to (24.10, 1.98): "Start occupied"
+[planner_server-2] [WARN] [1795974396.720422840] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974396.735761339] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974396.736115716] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974396.737482528] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974398.009196800] [local_costmap.local_costmap]: Sensor origin at (-2.05, -0.14) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974398.209198847] [local_costmap.local_costmap]: Sensor origin at (1.11, -2.21) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974398.809196201] [local_costmap.local_costmap]: Sensor origin at (-0.83, -2.51) is out of map bounds (-1.95, -2.00) to (2.02, 1.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974399.009290108] [local_costmap.local_costmap]: Sensor origin at (1.14, -2.21) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974399.809204782] [local_costmap.local_costmap]: Sensor origin at (-0.69, -0.02) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974400.009275987] [local_costmap.local_costmap]: Sensor origin at (-2.88, 2.47) is out of map bounds (-0.60, -4.20) to (3.37, -0.23). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974400.209203876] [local_costmap.local_costmap]: Sensor origin at (0.18, -0.13) is out of map bounds (-0.85, -4.15) to (3.12, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974400.609197090] [local_costmap.local_costmap]: Sensor origin at (-1.83, 1.26) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974400.809244731] [local_costmap.local_costmap]: Sensor origin at (-1.90, 1.34) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974401.409207431] [local_costmap.local_costmap]: Sensor origin at (-0.90, -2.70) is out of map bounds (-1.95, -2.00) to (2.02, 1.98). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974401.737668067] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974401.931969772] [planner_server]: GridBased plugin failed to plan from (32.24, 0.72) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974401.932052416] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974401.945880036] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974402.209197424] [local_costmap.local_costmap]: Sensor origin at (-1.02, -2.56) is out of map bounds (-1.95, -2.00) to (2.02, 1.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974402.609197410] [local_costmap.local_costmap]: Sensor origin at (0.99, -2.17) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974402.723441263] [planner_server]: GridBased plugin failed to plan from (27.25, 5.08) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974402.723490584] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974402.735762582] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974402.736224708] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974402.737578096] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974403.409265117] [local_costmap.local_costmap]: Sensor origin at (1.17, -2.22) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974404.209206150] [local_costmap.local_costmap]: Sensor origin at (-1.21, 0.56) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974405.209216243] [local_costmap.local_costmap]: Sensor origin at (-1.03, 0.36) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974405.809197767] [local_costmap.local_costmap]: Sensor origin at (-2.43, 0.88) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974406.809221115] [local_costmap.local_costmap]: Sensor origin at (-1.99, -0.30) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974407.409224771] [local_costmap.local_costmap]: Sensor origin at (-1.13, -2.32) is out of map bounds (-1.95, -2.00) to (2.02, 1.98). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974407.737764183] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974407.761265757] [planner_server]: GridBased plugin failed to plan from (27.25, 5.08) to (24.10, 1.98): "Start occupied"
+[planner_server-2] [WARN] [1795974407.761342890] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974407.775674163] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974407.809189130] [local_costmap.local_costmap]: Sensor origin at (1.25, -2.24) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974408.209196129] [local_costmap.local_costmap]: Sensor origin at (-1.07, -2.44) is out of map bounds (-0.85, -4.15) to (3.12, -0.17). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974408.609238353] [local_costmap.local_costmap]: Sensor origin at (-0.39, -0.36) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974408.720670496] [planner_server]: GridBased plugin failed to plan from (27.25, 5.08) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974408.720757507] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974408.735641174] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974408.736040444] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974408.737234486] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974409.409728683] [local_costmap.local_costmap]: Sensor origin at (-2.24, 1.73) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974410.209194905] [local_costmap.local_costmap]: Sensor origin at (-2.46, 1.98) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974411.009233378] [local_costmap.local_costmap]: Sensor origin at (-1.18, -2.19) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974411.209190491] [local_costmap.local_costmap]: Sensor origin at (-1.15, -2.27) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974411.409192047] [local_costmap.local_costmap]: Sensor origin at (1.11, -2.21) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974413.009212347] [local_costmap.local_costmap]: Sensor origin at (-0.48, -0.26) is out of map bounds (-2.85, -4.85) to (1.12, -0.87). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974413.737396927] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974413.758360930] [planner_server]: GridBased plugin failed to plan from (27.25, 5.08) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974413.758433374] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974413.775630768] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974413.809228678] [local_costmap.local_costmap]: Sensor origin at (-0.85, 0.01) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974414.209205371] [local_costmap.local_costmap]: Sensor origin at (0.15, -0.07) is out of map bounds (-0.60, -4.15) to (3.37, -0.17). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974414.609211427] [local_costmap.local_costmap]: Sensor origin at (-0.38, -0.38) is out of map bounds (-4.95, 0.70) to (-0.98, 4.68). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974414.720154675] [planner_server]: GridBased plugin failed to plan from (27.25, 5.08) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974414.720220456] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974414.735704896] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974414.736053773] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974414.737036163] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974414.809194158] [local_costmap.local_costmap]: Sensor origin at (-1.14, 0.48) is out of map bounds (-0.60, -4.15) to (3.37, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974415.009205131] [local_costmap.local_costmap]: Sensor origin at (-0.88, -2.76) is out of map bounds (-0.60, -4.15) to (3.37, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974415.209203270] [local_costmap.local_costmap]: Sensor origin at (-0.15, -2.57) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974415.609230216] [local_costmap.local_costmap]: Sensor origin at (-1.33, 0.58) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974416.209196001] [local_costmap.local_costmap]: Sensor origin at (-1.39, 0.65) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974417.209201014] [local_costmap.local_costmap]: Sensor origin at (-1.29, 0.66) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974417.609240773] [local_costmap.local_costmap]: Sensor origin at (-0.22, -2.53) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974417.809204308] [local_costmap.local_costmap]: Sensor origin at (-1.15, 0.49) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974418.209196699] [local_costmap.local_costmap]: Sensor origin at (-1.08, -2.42) is out of map bounds (-2.00, -1.95) to (1.97, 2.02). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974418.409204957] [local_costmap.local_costmap]: Sensor origin at (-1.14, -2.30) is out of map bounds (-2.00, -1.95) to (1.97, 2.02). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974418.609234875] [local_costmap.local_costmap]: Sensor origin at (-1.30, 0.67) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974418.809203870] [local_costmap.local_costmap]: Sensor origin at (-0.84, 0.15) is out of map bounds (-0.60, -4.15) to (3.37, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974419.009251261] [local_costmap.local_costmap]: Sensor origin at (0.13, -0.02) is out of map bounds (-0.60, -4.15) to (3.37, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974419.409200733] [local_costmap.local_costmap]: Sensor origin at (-0.27, -0.50) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974419.609200275] [local_costmap.local_costmap]: Sensor origin at (-0.50, -0.23) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974419.737208119] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974419.758516540] [planner_server]: GridBased plugin failed to plan from (32.24, 0.72) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974419.758606647] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974419.775767212] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974419.809188976] [local_costmap.local_costmap]: Sensor origin at (-0.09, 0.18) is out of map bounds (-0.60, -4.15) to (3.37, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974420.009212793] [local_costmap.local_costmap]: Sensor origin at (-0.04, -2.47) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974420.209215110] [local_costmap.local_costmap]: Sensor origin at (-1.33, 0.69) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974420.409208500] [local_costmap.local_costmap]: Sensor origin at (-1.18, 0.53) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974420.720336352] [planner_server]: GridBased plugin failed to plan from (32.24, 0.72) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974420.720403186] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974420.735862800] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974420.736303236] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974420.737333495] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974421.809227043] [local_costmap.local_costmap]: Sensor origin at (-1.97, 1.74) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974422.209191893] [local_costmap.local_costmap]: Sensor origin at (0.21, -2.40) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974422.609221023] [local_costmap.local_costmap]: Sensor origin at (-2.18, 1.92) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974423.809198186] [local_costmap.local_costmap]: Sensor origin at (0.00, -2.54) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974424.209192140] [local_costmap.local_costmap]: Sensor origin at (-2.02, 1.78) is out of map bounds (-0.85, -4.15) to (3.12, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974424.609205410] [local_costmap.local_costmap]: Sensor origin at (-0.31, -2.61) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974424.809204130] [local_costmap.local_costmap]: Sensor origin at (-0.82, -2.74) is out of map bounds (-0.60, -4.15) to (3.37, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974425.009198662] [local_costmap.local_costmap]: Sensor origin at (-1.56, 1.40) is out of map bounds (-0.85, -4.15) to (3.12, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974425.409194760] [local_costmap.local_costmap]: Sensor origin at (0.63, -1.50) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974425.737521108] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974425.761672105] [planner_server]: GridBased plugin failed to plan from (30.02, -0.22) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974425.761769966] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974425.775620258] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974425.809199865] [local_costmap.local_costmap]: Sensor origin at (-1.54, 1.38) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974426.209203978] [local_costmap.local_costmap]: Sensor origin at (0.01, -0.80) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974426.722740555] [planner_server]: GridBased plugin failed to plan from (32.24, 0.72) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974426.722806788] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974426.735698023] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974426.735988280] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974426.736972264] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974427.009247278] [local_costmap.local_costmap]: Sensor origin at (0.45, -1.30) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974427.209214761] [local_costmap.local_costmap]: Sensor origin at (-1.34, 0.70) is out of map bounds (-0.60, -4.15) to (3.37, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974427.809197276] [local_costmap.local_costmap]: Sensor origin at (-0.69, -0.02) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974428.609209158] [local_costmap.local_costmap]: Sensor origin at (-2.52, 2.05) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974428.809233445] [local_costmap.local_costmap]: Sensor origin at (-2.95, 2.55) is out of map bounds (-0.60, -4.15) to (3.37, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974429.409213757] [local_costmap.local_costmap]: Sensor origin at (-0.68, -0.03) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974430.209198067] [local_costmap.local_costmap]: Sensor origin at (-2.31, 2.03) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974431.737164603] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974431.776712808] [planner_server]: GridBased plugin failed to plan from (30.56, 2.75) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974431.776788709] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974431.795669702] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974432.209201729] [local_costmap.local_costmap]: Sensor origin at (-0.73, -2.70) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974432.609193088] [local_costmap.local_costmap]: Sensor origin at (-1.56, 1.40) is out of map bounds (-0.90, -4.15) to (3.07, -0.18). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974432.720852532] [planner_server]: GridBased plugin failed to plan from (31.90, 0.77) to (24.10, 1.98): "Start occupied"
+[planner_server-2] [WARN] [1795974432.720911211] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974432.735717083] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974432.736074796] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974432.736938386] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974433.009198533] [local_costmap.local_costmap]: Sensor origin at (-0.14, -2.57) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974433.209193356] [local_costmap.local_costmap]: Sensor origin at (-0.64, -2.70) is out of map bounds (-0.60, -4.15) to (3.37, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974433.809197561] [local_costmap.local_costmap]: Sensor origin at (0.48, -2.43) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974435.609239120] [local_costmap.local_costmap]: Sensor origin at (-1.97, -0.36) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974436.209196969] [local_costmap.local_costmap]: Sensor origin at (-1.99, -0.29) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974436.409214965] [local_costmap.local_costmap]: Sensor origin at (-1.87, -0.60) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974437.009218188] [local_costmap.local_costmap]: Sensor origin at (-2.23, 0.32) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974437.209194396] [local_costmap.local_costmap]: Sensor origin at (-2.39, 0.76) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974437.409194519] [local_costmap.local_costmap]: Sensor origin at (1.16, -2.22) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974437.737093835] [behavior_server]: wait completed successfully
+[controller_server-1] [WARN] [1795974437.809205544] [local_costmap.local_costmap]: Sensor origin at (-1.93, 1.70) is out of map bounds (-0.85, -4.15) to (3.12, -0.18). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974438.078382999] [planner_server]: GridBased plugin failed to plan from (31.90, 0.77) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974438.078513772] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974438.095765456] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974438.609191708] [local_costmap.local_costmap]: Sensor origin at (0.16, -0.10) is out of map bounds (-0.85, -4.15) to (3.12, -0.18). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974438.798155823] [planner_server]: GridBased plugin failed to plan from (31.90, 0.77) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974438.798231453] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974438.815857771] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974438.816319547] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974438.817400710] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974439.009191172] [local_costmap.local_costmap]: Sensor origin at (1.29, -2.25) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974439.409241820] [local_costmap.local_costmap]: Sensor origin at (-2.95, 2.54) is out of map bounds (-0.85, -4.15) to (3.12, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974439.809197222] [local_costmap.local_costmap]: Sensor origin at (0.62, -2.41) is out of map bounds (-2.00, -1.95) to (1.97, 2.02). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974440.209197658] [local_costmap.local_costmap]: Sensor origin at (-2.25, 1.70) is out of map bounds (-0.60, -4.15) to (3.37, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974440.409211706] [local_costmap.local_costmap]: Sensor origin at (-1.26, 0.50) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974440.609190810] [local_costmap.local_costmap]: Sensor origin at (-0.20, -2.59) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974441.009213717] [local_costmap.local_costmap]: Sensor origin at (-0.87, 0.03) is out of map bounds (-0.60, -4.15) to (3.37, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974441.409196720] [local_costmap.local_costmap]: Sensor origin at (-0.20, -2.58) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974442.209206438] [local_costmap.local_costmap]: Sensor origin at (-0.32, -1.21) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974443.009208531] [local_costmap.local_costmap]: Sensor origin at (-2.90, 2.29) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974443.817582205] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974443.934906765] [planner_server]: GridBased plugin failed to plan from (30.02, -0.22) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974443.935042566] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974443.945730319] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974444.209202273] [local_costmap.local_costmap]: Sensor origin at (1.20, -2.23) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974444.721314049] [planner_server]: GridBased plugin failed to plan from (31.90, 0.77) to (24.10, 1.98): "Start occupied"
+[planner_server-2] [WARN] [1795974444.721381945] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974444.735718087] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974444.736177989] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974444.737226131] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974445.009391733] [local_costmap.local_costmap]: Sensor origin at (1.16, -2.22) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974445.809214664] [local_costmap.local_costmap]: Sensor origin at (-0.28, -2.60) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974446.609208682] [local_costmap.local_costmap]: Sensor origin at (-0.67, -2.70) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974447.409200295] [local_costmap.local_costmap]: Sensor origin at (-2.52, 2.20) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974447.609236625] [local_costmap.local_costmap]: Sensor origin at (-1.49, -1.49) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974448.009195493] [local_costmap.local_costmap]: Sensor origin at (0.94, -2.07) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974448.209218939] [local_costmap.local_costmap]: Sensor origin at (-2.56, 2.23) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974449.737394930] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974449.776629484] [planner_server]: GridBased plugin failed to plan from (30.56, 2.75) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974449.776699103] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974449.795701481] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974450.209226154] [local_costmap.local_costmap]: Sensor origin at (1.17, -2.22) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974450.720827415] [planner_server]: GridBased plugin failed to plan from (31.90, 0.77) to (24.10, 1.98): "Start occupied"
+[planner_server-2] [WARN] [1795974450.720900370] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974450.735710981] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974450.736135077] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974450.737029204] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974451.009221484] [local_costmap.local_costmap]: Sensor origin at (1.18, -2.22) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974451.209275086] [local_costmap.local_costmap]: Sensor origin at (-2.55, 2.08) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974452.609199912] [local_costmap.local_costmap]: Sensor origin at (-2.49, 1.04) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974452.809197049] [local_costmap.local_costmap]: Sensor origin at (-2.46, 0.97) is out of map bounds (-1.95, -2.00) to (2.02, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974453.409195452] [local_costmap.local_costmap]: Sensor origin at (-2.77, 2.34) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974454.609219049] [local_costmap.local_costmap]: Sensor origin at (1.00, -2.18) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974455.737212016] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974455.758783664] [planner_server]: GridBased plugin failed to plan from (31.90, 0.77) to (24.10, 1.98): "Start occupied"
+[planner_server-2] [WARN] [1795974455.758856830] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974455.775760199] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974456.209190723] [local_costmap.local_costmap]: Sensor origin at (1.22, -2.23) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974456.721847720] [planner_server]: GridBased plugin failed to plan from (31.90, 0.77) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974456.721922999] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974456.735705906] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974456.736051717] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974456.737277768] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974457.009203225] [local_costmap.local_costmap]: Sensor origin at (0.22, -0.24) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974457.809238218] [local_costmap.local_costmap]: Sensor origin at (0.21, -0.21) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974458.009186945] [local_costmap.local_costmap]: Sensor origin at (0.38, -0.50) is out of map bounds (-2.90, -4.85) to (1.07, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974458.609209744] [local_costmap.local_costmap]: Sensor origin at (0.52, -0.77) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974458.809223411] [local_costmap.local_costmap]: Sensor origin at (-1.07, 0.41) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974459.409201757] [local_costmap.local_costmap]: Sensor origin at (-2.92, 2.36) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974459.609197261] [local_costmap.local_costmap]: Sensor origin at (-2.35, 0.65) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974460.609225934] [local_costmap.local_costmap]: Sensor origin at (0.78, -1.69) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974461.409201257] [local_costmap.local_costmap]: Sensor origin at (0.32, -0.49) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974461.737475547] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974461.758727613] [planner_server]: GridBased plugin failed to plan from (31.90, 0.77) to (24.10, 1.98): "Start occupied"
+[planner_server-2] [WARN] [1795974461.758814544] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974461.775702825] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974462.209194132] [local_costmap.local_costmap]: Sensor origin at (0.31, -0.46) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974462.409192651] [local_costmap.local_costmap]: Sensor origin at (-0.19, 0.26) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974462.720766959] [planner_server]: GridBased plugin failed to plan from (31.90, 0.77) to (24.10, 1.98): "Start occupied"
+[planner_server-2] [WARN] [1795974462.720852868] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974462.735707211] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974462.736074251] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974462.736873902] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974463.009198458] [local_costmap.local_costmap]: Sensor origin at (-0.55, 0.56) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974463.809235665] [local_costmap.local_costmap]: Sensor origin at (-0.56, -0.17) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974464.009191054] [local_costmap.local_costmap]: Sensor origin at (-2.25, 1.74) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974464.209194443] [local_costmap.local_costmap]: Sensor origin at (0.34, -2.36) is out of map bounds (-2.00, -2.00) to (1.97, 1.97). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974464.609200067] [local_costmap.local_costmap]: Sensor origin at (1.24, -2.12) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974465.809199408] [local_costmap.local_costmap]: Sensor origin at (0.95, -2.09) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974466.209219308] [local_costmap.local_costmap]: Sensor origin at (1.17, -2.29) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974466.609236604] [local_costmap.local_costmap]: Sensor origin at (0.90, -1.99) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974467.409227525] [local_costmap.local_costmap]: Sensor origin at (0.92, -2.02) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974467.737043967] [behavior_server]: wait completed successfully
+[controller_server-1] [WARN] [1795974467.809248318] [local_costmap.local_costmap]: Sensor origin at (-0.54, -0.20) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974467.843051168] [planner_server]: GridBased plugin failed to plan from (30.02, -0.22) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974467.843153728] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974467.855706586] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974468.009199620] [local_costmap.local_costmap]: Sensor origin at (-0.61, -2.66) is out of map bounds (-0.60, -4.20) to (3.37, -0.23). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974468.209192238] [local_costmap.local_costmap]: Sensor origin at (0.31, -0.45) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974468.721394060] [planner_server]: GridBased plugin failed to plan from (32.24, 0.72) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974468.721447960] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974468.735815841] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974468.736306671] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974468.737303858] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974469.009195321] [local_costmap.local_costmap]: Sensor origin at (0.58, -1.18) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974469.809203985] [local_costmap.local_costmap]: Sensor origin at (-2.57, 1.29) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974470.609238938] [local_costmap.local_costmap]: Sensor origin at (-1.66, 1.49) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974471.009202704] [local_costmap.local_costmap]: Sensor origin at (1.18, -2.22) is out of map bounds (-2.00, -1.95) to (1.97, 2.02). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974471.409232764] [local_costmap.local_costmap]: Sensor origin at (-2.15, 0.12) is out of map bounds (-0.60, -4.15) to (3.37, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974471.809203563] [local_costmap.local_costmap]: Sensor origin at (1.15, -2.22) is out of map bounds (-2.00, -1.95) to (1.97, 2.02). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974472.209209067] [local_costmap.local_costmap]: Sensor origin at (-2.92, 2.53) is out of map bounds (-0.60, -4.15) to (3.37, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974472.609205304] [local_costmap.local_costmap]: Sensor origin at (1.16, -2.22) is out of map bounds (-2.00, -1.95) to (1.97, 2.02). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974473.009230034] [local_costmap.local_costmap]: Sensor origin at (-2.60, 1.39) is out of map bounds (-0.60, -4.15) to (3.37, -0.18). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974473.737484420] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974473.759134604] [planner_server]: GridBased plugin failed to plan from (32.24, 0.72) to (24.10, 1.98): "no valid path found"
+[planner_server-2] [WARN] [1795974473.759255077] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974473.775684989] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974473.809190708] [local_costmap.local_costmap]: Sensor origin at (-2.65, 1.52) is out of map bounds (-0.60, -4.15) to (3.37, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974474.009195279] [local_costmap.local_costmap]: Sensor origin at (-2.25, 0.39) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974474.209218083] [local_costmap.local_costmap]: Sensor origin at (0.23, -0.26) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974474.720772265] [planner_server]: GridBased plugin failed to plan from (31.90, 0.77) to (24.10, 1.98): "Start occupied"
+[planner_server-2] [WARN] [1795974474.720877600] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974474.735778369] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974474.736239713] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974474.737231631] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974474.809223909] [local_costmap.local_costmap]: Sensor origin at (0.76, -1.64) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974475.009192212] [local_costmap.local_costmap]: Sensor origin at (-0.15, 0.22) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974476.409209477] [local_costmap.local_costmap]: Sensor origin at (-1.07, -2.44) is out of map bounds (-0.60, -4.15) to (3.37, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974477.009212288] [local_costmap.local_costmap]: Sensor origin at (1.11, -2.21) is out of map bounds (-2.00, -1.95) to (1.97, 2.02). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974477.409189820] [local_costmap.local_costmap]: Sensor origin at (-2.92, 2.38) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974477.809200784] [local_costmap.local_costmap]: Sensor origin at (1.08, -2.20) is out of map bounds (-2.00, -1.95) to (1.97, 2.02). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974478.209215435] [local_costmap.local_costmap]: Sensor origin at (-2.23, 0.34) is out of map bounds (-0.60, -4.15) to (3.37, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974478.409196161] [local_costmap.local_costmap]: Sensor origin at (-2.23, 0.32) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974478.609229675] [local_costmap.local_costmap]: Sensor origin at (1.07, -2.20) is out of map bounds (-2.00, -1.95) to (1.97, 2.02). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974479.009230630] [local_costmap.local_costmap]: Sensor origin at (-2.18, 0.19) is out of map bounds (-0.90, -4.10) to (3.07, -0.13). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974479.209256800] [local_costmap.local_costmap]: Sensor origin at (-2.15, 0.11) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974479.409212069] [local_costmap.local_costmap]: Sensor origin at (0.58, -1.17) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1795974479.737441356] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1795974479.757853565] [planner_server]: GridBased plugin failed to plan from (31.90, 0.77) to (24.10, 1.98): "Start occupied"
+[planner_server-2] [WARN] [1795974479.757920660] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1795974479.775857413] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1795974479.809190032] [local_costmap.local_costmap]: Sensor origin at (-1.86, -0.61) is out of map bounds (-0.90, -4.10) to (3.07, -0.13). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974480.009231180] [local_costmap.local_costmap]: Sensor origin at (1.17, -2.29) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974480.209164348] [local_costmap.local_costmap]: Sensor origin at (0.27, -0.34) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1795974480.720207824] [planner_server]: GridBased plugin failed to plan from (31.90, 0.77) to (24.10, 1.98): "Start occupied"
+[planner_server-2] [WARN] [1795974480.720285237] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1795974480.735824428] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1795974480.736221294] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1795974480.737235924] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1795974481.009195353] [local_costmap.local_costmap]: Sensor origin at (0.04, 0.07) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974481.409210524] [local_costmap.local_costmap]: Sensor origin at (0.39, -2.45) is out of map bounds (-2.00, -1.95) to (1.97, 2.02). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974481.809236406] [local_costmap.local_costmap]: Sensor origin at (-1.33, 1.20) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974482.209229396] [local_costmap.local_costmap]: Sensor origin at (0.96, -2.10) is out of map bounds (-2.00, -1.95) to (1.97, 2.02). The costmap cannot raytrace for it.
+[bt_navigator-4] [ERROR] [1795974482.365830468] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for wait in node halt!
+[bt_navigator-4] [INFO] [1795974482.366115747] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-4] [INFO] [1795974482.366389604] [bt_navigator]: Goal canceled
+[behavior_server-3] [INFO] [1795974482.437352825] [behavior_server]: Canceling wait
+[behavior_server-3] [INFO] [1795974482.437458030] [behavior_server]: [wait] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-1] [WARN] [1795974482.609241683] [local_costmap.local_costmap]: Sensor origin at (-2.54, 1.21) is out of map bounds (-2.85, -4.85) to (1.12, -0.88). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974483.409235238] [local_costmap.local_costmap]: Sensor origin at (-2.46, 2.15) is out of map bounds (-0.60, -4.15) to (3.37, -0.18). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1795974484.409247710] [local_costmap.local_costmap]: Sensor origin at (-1.86, -0.62) is out of map bounds (-4.95, 0.70) to (-0.98, 4.67). The costmap cannot raytrace for it.
+[controller_server-1] [INFO] [1795974484.497362660] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-1] [INFO] [1795974484.497473685] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-1] [INFO] [1795974484.497549496] [controller_server]: Deactivating
+[controller_server-1] [INFO] [1795974484.497566387] [controller_server]: Deactivating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1795974484.497585483] [local_costmap.local_costmap]: Deactivating
+[planner_server-2] [INFO] [1795974484.503487438] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-2] [INFO] [1795974484.503565292] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-2] [INFO] [1795974484.503635602] [planner_server]: Deactivating
+[planner_server-2] [INFO] [1795974484.503665998] [global_costmap.global_costmap]: Deactivating
+[behavior_server-3] [INFO] [1795974484.506631042] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-3] [INFO] [1795974484.506717031] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-3] [INFO] [1795974484.506786660] [behavior_server]: Deactivating
+[behavior_server-3] [INFO] [1795974484.506813600] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[behavior_server-3] [INFO] [1795974484.519629305] [behavior_server]: Cleaning up
+[bt_navigator-4] [INFO] [1795974484.521605697] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-4] [INFO] [1795974484.521843378] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-4] [INFO] [1795974484.521921322] [bt_navigator]: Deactivating
+[bt_navigator-4] [INFO] [1795974484.521947280] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[velocity_smoother-5] [INFO] [1795974484.527042651] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-5] [INFO] [1795974484.527288486] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-5] [INFO] [1795974484.527372993] [velocity_smoother]: Deactivating
+[velocity_smoother-5] [INFO] [1795974484.527401516] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[bt_navigator-4] [INFO] [1795974484.533366277] [bt_navigator]: Cleaning up
+[collision_monitor-6] [INFO] [1795974484.535966766] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[collision_monitor-6] [INFO] [1795974484.536176614] [collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[collision_monitor-6] [INFO] [1795974484.537871715] [collision_monitor]: Deactivating
+[collision_monitor-6] [INFO] [1795974484.537908824] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[velocity_smoother-5] [INFO] [1795974484.538596728] [velocity_smoother]: Cleaning up
+[velocity_smoother-5] [INFO] [1795974484.538661258] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1795974484.538676647] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-7] [INFO] [1795974484.539744886] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-7] [INFO] [1795974484.539818472] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[collision_monitor-6] [INFO] [1795974484.550856233] [collision_monitor]: Cleaning up
+[collision_monitor-6] [INFO] [1795974484.551323449] [collision_monitor]: [SlowdownZone]: Destroying VelocityPolygon
+[collision_monitor-6] [INFO] [1795974484.551341973] [collision_monitor]: [SlowdownZone]: Destroying Polygon
+[collision_monitor-6] [INFO] [1795974484.551353264] [collision_monitor]: [StopZone]: Destroying VelocityPolygon
+[collision_monitor-6] [INFO] [1795974484.551360016] [collision_monitor]: [StopZone]: Destroying Polygon
+[collision_monitor-6] [INFO] [1795974484.551369093] [collision_monitor]: [scan]: Destroying Scan
+[velocity_smoother-5] [INFO] [1795974484.552346203] [velocity_smoother]: Destroying
+[behavior_server-3] [INFO] [1795974484.555744360] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[collision_monitor-6] [INFO] [1795974484.559875794] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[collision_monitor-6] [INFO] [1795974484.590536333] [collision_monitor]: Destroying
+[behavior_server-3] [INFO] [1795974484.598521267] [behavior_server]: Destroying
+[controller_server-1] [INFO] [1795974484.610342369] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-1] [INFO] [1795974484.625074996] [controller_server]: Cleaning up
+[controller_server-1] [INFO] [1795974484.625129737] [controller_server]: Cleaning up controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1795974484.625204797] [local_costmap.local_costmap]: Cleaning up
+[lifecycle_manager-7] [INFO] [1795974484.663946157] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[controller_server-1] [INFO] [1795974484.676522278] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-1] [INFO] [1795974484.683567171] [local_costmap.local_costmap]: Destroying
+[controller_server-1] [INFO] [1795974484.707297178] [controller_server]: Destroying
+[planner_server-2] [INFO] [1795974484.716709578] [planner_server]: Deactivating plugin GridBased of type SmacPlannerHybrid
+[planner_server-2] [INFO] [1795974484.716779888] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[INFO] [velocity_smoother-5]: process has finished cleanly [pid 20101]
+[planner_server-2] [INFO] [1795974484.726987350] [planner_server]: Cleaning up
+[planner_server-2] [INFO] [1795974484.739039220] [global_costmap.global_costmap]: Cleaning up
+[INFO] [behavior_server-3]: process has finished cleanly [pid 20097]
+[bt_navigator-4] [INFO] [1795974484.745219982] [bt_navigator]: Completed Cleaning up
+[bt_navigator-4] [INFO] [1795974484.745329916] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[planner_server-2] [INFO] [1795974484.746072732] [planner_server]: Cleaning up plugin GridBased of type SmacPlannerHybrid
+[planner_server-2] [INFO] [1795974484.746207542] [planner_server]: Destroying plugin GridBased of type SmacPlannerHybrid
+[bt_navigator-4] [INFO] [1795974484.748639528] [bt_navigator]: Destroying
+[INFO] [collision_monitor-6]: process has finished cleanly [pid 20102]
+[planner_server-2] [INFO] [1795974484.763337190] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-2] [INFO] [1795974484.770331288] [global_costmap.global_costmap]: Destroying
+[planner_server-2] [INFO] [1795974484.780299497] [planner_server]: Destroying
+[INFO] [lifecycle_manager-7]: process has finished cleanly [pid 20103]
+[INFO] [twist_to_duty-8]: process has finished cleanly [pid 20104]
+[INFO] [controller_server-1]: process has finished cleanly [pid 20094]
+[INFO] [bt_navigator-4]: process has finished cleanly [pid 20100]
+[INFO] [planner_server-2]: process has finished cleanly [pid 20096]

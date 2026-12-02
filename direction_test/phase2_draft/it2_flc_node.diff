@@ -1,0 +1,85 @@
+--- /home/roshan/vesc_ws/direction_test/phase2_draft/orig/it2_flc_node.py	2026-11-19 17:54:13.940055439 +0100
++++ /home/roshan/vesc_ws/direction_test/phase2_draft/it2_flc_node.py	2026-11-19 17:57:20.999847691 +0100
+@@ -36,6 +36,13 @@
+ 
+ All MF breakpoints, the FoU widths, the velocity normaliser and dd_max are ROS
+ parameters. Defaults are reasonable starting points pending hardware tuning.
++
++Phase-2 additions:
++  * when the duty targets go stale (input_timeout) one 0.0 is published per
++    wheel, then nothing (previously: just silence).
++  * reduction_mode: 'absolute' (default, thesis eq. A.2) or 'proportional':
++        d_final = d * max(0, 1 - Delta d / d_ref)
++    which equals 'absolute' at |d| = d_ref (default 0.15 = thesis pedal).
+ """
+ 
+ import math
+@@ -146,6 +153,8 @@
+         self.declare_parameter("input_timeout", 0.30)
+         self.declare_parameter("dry_run", False)
+         self.declare_parameter("control_rate", 50.0)
++        self.declare_parameter("reduction_mode", "absolute")  # or "proportional"
++        self.declare_parameter("d_ref", 0.15)
+ 
+         self._load_params()
+ 
+@@ -156,6 +165,7 @@
+         self._last_duty_l: Optional[float] = None
+         self._last_duty_r: Optional[float] = None
+         self._t_duty: Optional[float] = None
++        self._stopped = False                    # zeros already sent after targets went stale
+ 
+         self.create_subscription(Float64, TOPIC_SLIP, self._on_slip, 10)
+         self.create_subscription(VescStateStamped, TOPIC_CORE_L, self._on_core_l, 10)
+@@ -173,7 +183,8 @@
+         self.get_logger().info(
+             f"IT2-FLC active [{mode}] (dd_max={self.dd_max:.3f}, "
+             f"fou_s={self.fou_s:.2f}, fou_w={self.fou_w:.2f}, "
+-            f"max_wheel_speed={self.max_w:.1f}).")
++            f"max_wheel_speed={self.max_w:.1f}, reduction={self.reduction_mode}, "
++            f"d_ref={self.d_ref:.3f}).")
+ 
+     def _load_params(self):
+         g = self.get_parameter
+@@ -189,6 +200,13 @@
+         self.timeout = float(g("input_timeout").value)
+         self.dry_run = bool(g("dry_run").value)
+         self.control_rate = float(g("control_rate").value)
++        self.reduction_mode = str(g("reduction_mode").value)
++        self.d_ref = float(g("d_ref").value)
++        if self.reduction_mode not in ("absolute", "proportional"):
++            raise ValueError(f"reduction_mode must be 'absolute' or 'proportional', "
++                             f"not {self.reduction_mode!r}")
++        if self.d_ref <= 0.0:
++            raise ValueError("d_ref must be > 0")
+ 
+         self.rules: Dict[Tuple[str, str], str] = {
+             ("Z", "Lo"): "MA", ("Z", "Me"): "MA", ("Z", "Hi"): "MA",
+@@ -266,7 +284,14 @@
+             return
+         now = self.get_clock().now().nanoseconds * 1e-9
+         if self._t_duty is None or now - self._t_duty > self.timeout:
+-            return  # no fresh baseline duty; don't actuate
++            # no fresh baseline duty: one explicit stop, then silence
++            if self._t_duty is not None and not self._stopped:
++                self.pub_l.publish(Float64(data=0.0))
++                self.pub_r.publish(Float64(data=0.0))
++                self.get_logger().warn("duty targets stale: sent 0.0 to both wheels.")
++            self._stopped = True
++            return
++        self._stopped = False
+         if self._last_duty_l is not None:
+             self.pub_l.publish(Float64(data=self._apply(self._last_duty_l, dd)))
+         if self._last_duty_r is not None:
+@@ -274,7 +299,10 @@
+ 
+     def _apply(self, d_target: float, dd: float) -> float:
+         mag = abs(d_target)
+-        mag_final = max(0.0, mag - dd)
++        if self.reduction_mode == "proportional":
++            mag_final = mag * max(0.0, 1.0 - dd / self.d_ref)
++        else:  # absolute (thesis eq. A.2)
++            mag_final = max(0.0, mag - dd)
+         d_final = math.copysign(mag_final, d_target) if d_target != 0.0 else 0.0
+         return float(max(-self.duty_max, min(self.duty_max, d_final)))
+ 

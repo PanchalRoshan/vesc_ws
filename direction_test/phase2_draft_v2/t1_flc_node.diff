@@ -1,0 +1,114 @@
+--- orig/t1_flc_node.py	2026-09-13 11:19:09.425167345 +0200
++++ t1_flc_node.py	2026-11-19 17:57:04.865419746 +0100
+@@ -37,6 +37,17 @@
+ scale dd_max are ROS parameters so the controller is tuned on hardware without
+ editing code. The defaults below are reasonable starting points, NOT a tuned
+ controller -- tuning is part of the experimental procedure.
++
++Phase-2 additions:
++  * SAFETY: the duty targets have a staleness timeout (input_timeout, as in the
++    IT2 node). When they stop arriving, one 0.0 is published per wheel and then
++    nothing, so the VESC firmware timeout can stop the motors. Previously the
++    last target was re-sent at control_rate forever.
++  * reduction_mode: 'absolute' (default, thesis eq. A.2):
++        d_final = sgn(d) * max(0, |d| - Delta d)
++    'proportional': the same relative cut at every speed,
++        d_final = d * max(0, 1 - Delta d / d_ref)
++    which equals 'absolute' at |d| = d_ref (default 0.15 = thesis pedal).
+ """
+ 
+ import math
+@@ -112,6 +123,8 @@
+         self.declare_parameter("input_timeout", 0.30)  # s; stale-input guard
+         self.declare_parameter("dry_run", False)     # observe-only: never actuate
+         self.declare_parameter("control_rate", 50.0)  # Hz; delta_d publish rate
++        self.declare_parameter("reduction_mode", "absolute")  # or "proportional"
++        self.declare_parameter("d_ref", 0.15)        # proportional: duty where both modes agree
+ 
+         self._load_params()
+ 
+@@ -122,6 +135,8 @@
+         self._erpm_r = 0.0
+         self._duty_l: Optional[float] = None
+         self._duty_r: Optional[float] = None
++        self._t_duty: Optional[float] = None     # when a duty target last arrived
++        self._stopped = False                    # zeros already sent after targets went stale
+ 
+         # subscriptions
+         self.create_subscription(Float64, self.p_slip, self._on_slip, 10)
+@@ -147,7 +162,8 @@
+ 
+         self.get_logger().info(
+             f"T1-FLC active (dd_max={self.dd_max:.3f}, "
+-            f"max_wheel_speed={self.max_w:.1f} rad/s).")
++            f"max_wheel_speed={self.max_w:.1f} rad/s, reduction={self.reduction_mode}, "
++            f"d_ref={self.d_ref:.3f}, duty timeout={self.timeout:.2f} s).")
+ 
+     def _load_params(self):
+         g = self.get_parameter
+@@ -168,6 +184,13 @@
+         self.timeout = float(g("input_timeout").value)
+         self.dry_run = bool(g("dry_run").value)
+         self.control_rate = float(g("control_rate").value)
++        self.reduction_mode = str(g("reduction_mode").value)
++        self.d_ref = float(g("d_ref").value)
++        if self.reduction_mode not in ("absolute", "proportional"):
++            raise ValueError(f"reduction_mode must be 'absolute' or 'proportional', "
++                             f"not {self.reduction_mode!r}")
++        if self.d_ref <= 0.0:
++            raise ValueError("d_ref must be > 0")
+ 
+         # rule base: (slip_set, vel_set) -> output_set  (tab:rulebase)
+         self.rules: Dict[Tuple[str, str], str] = {
+@@ -190,9 +213,11 @@
+ 
+     def _on_duty_l(self, msg: Float64):
+         self._duty_l = float(msg.data)
++        self._t_duty = self.get_clock().now().nanoseconds * 1e-9
+ 
+     def _on_duty_r(self, msg: Float64):
+         self._duty_r = float(msg.data)
++        self._t_duty = self.get_clock().now().nanoseconds * 1e-9
+ 
+     # ------------------------------------------------------- core logic
+     def _wheel_omega(self) -> float:
+@@ -249,15 +274,36 @@
+         if self.dry_run:
+             return  # observe-only: never touch the duty topics
+ 
++        now = self.get_clock().now().nanoseconds * 1e-9
++        if self._t_duty is None or now - self._t_duty > self.timeout:
++            # SAFETY: no fresh baseline duty -> one explicit stop, then silence,
++            # so the VESC firmware timeout can also act.
++            if self._t_duty is not None and not self._stopped:
++                self.pub_l.publish(Float64(data=0.0))
++                self.pub_r.publish(Float64(data=0.0))
++                self.get_logger().warn("duty targets stale: sent 0.0 to both wheels.")
++            self._stopped = True
++            return
++        self._stopped = False
++
+         if self._duty_l is not None:
+             self._actuate(self._duty_l, dd, self.pub_l)
+         if self._duty_r is not None:
+             self._actuate(self._duty_r, dd, self.pub_r)
+ 
++    def _final_duty(self, d_target: float, dd: float) -> float:
++        """Apply the corrective reduction to one wheel's target duty."""
++        if d_target == 0.0:
++            return 0.0
++        if self.reduction_mode == "proportional":
++            mag_final = abs(d_target) * max(0.0, 1.0 - dd / self.d_ref)
++        else:  # absolute (thesis eq. A.2)
++            mag_final = max(0.0, abs(d_target) - dd)
++        return math.copysign(mag_final, d_target)
++
+     def _actuate(self, d_target: float, dd: float, pub):
+-        """d_final = d_target - Delta d (magnitude-reducing), clamped."""
+-        mag_final = max(0.0, abs(d_target) - dd)
+-        d_final = math.copysign(mag_final, d_target) if d_target != 0.0 else 0.0
++        """d_final = d_target reduced by Delta d (magnitude-reducing), clamped."""
++        d_final = self._final_duty(d_target, dd)
+         d_final = max(-self.duty_max, min(self.duty_max, d_final))
+         pub.publish(Float64(data=float(d_final)))
+ 
