@@ -1,5 +1,8 @@
 <launch>
-    <let name="urdf_path" 
+    <!-- 2026-12-05: gui:=false on the NUC (no screen): no RViz, and the plain joint_state_publisher
+         instead of the slider window (same job: publishes the wheel joints at 0 -> wheel TF). -->
+    <arg name="gui" default="true" />
+    <let name="urdf_path"
          value="$(find-pkg-share sabby_robby)/urdf/sabby_robby.urdf.xacro" />
     <let name="rviz_config_path"
          value="$(find-pkg-share sabby_robby)/rviz/config.rviz" />
@@ -10,11 +13,16 @@
           <remap from="robot_description" to="chassis_description" />
     </node>
 
-    <node pkg="joint_state_publisher_gui" exec="joint_state_publisher_gui" >
+    <node pkg="joint_state_publisher_gui" exec="joint_state_publisher_gui" if="$(var gui)" >
           <remap from="robot_description" to="chassis_description" />
           <remap from="joint_states" to="/joint_states" />
      </node>
 
-    <node pkg="rviz2" exec="rviz2" output="screen" 
+    <node pkg="joint_state_publisher" exec="joint_state_publisher" unless="$(var gui)" >
+          <remap from="robot_description" to="chassis_description" />
+          <remap from="joint_states" to="/joint_states" />
+    </node>
+
+    <node pkg="rviz2" exec="rviz2" output="screen" if="$(var gui)"
           args="-d $(var rviz_config_path)" />
 </launch>

@@ -11,6 +11,8 @@ and the traction-controller arm, optionally with a slip-robust EKF.
   ros2 launch ros2_vesc_drv vesc_driver_node_phase2.launch.py use_ekf:=true
         # EKF (wheel vx + radar vx + OAK-D yaw rate) publishes odom -> base_footprint;
         # Nav2 / RTAB-Map should then read /odometry/filtered.
+  ros2 launch ros2_vesc_drv vesc_driver_node_phase2.launch.py gui:=false
+        # on the NUC (no screen, started over SSH): no RViz / slider window; RViz runs on the laptop
 
 Wiring:
   arm:=baseline (or flc_dry_run:=true): cmdv_mapper -> /commands/motor/duty_cycle/{left,right}
@@ -87,6 +89,8 @@ def generate_launch_description():
                                           'for camera tests only (2026-11-28)'),
         DeclareLaunchArgument('use_ekf', default_value='false',
                               description='true: EKF owns odom->base_footprint (odometry publish_tf:=false)'),
+        DeclareLaunchArgument('gui', default_value='true',
+                              description='false on the NUC (no screen): no RViz / slider window (2026-12-05)'),
 
         # ── VESC motor drivers: LEFT ────────────────────────────────────────────
         Node(
@@ -122,7 +126,8 @@ def generate_launch_description():
         IncludeLaunchDescription(
             AnyLaunchDescriptionSource([
                 PathJoinSubstitution([FindPackageShare('sabby_robby'), 'launch', 'display.launch.xml'])
-            ])
+            ]),
+            launch_arguments={'gui': LaunchConfiguration('gui')}.items(),
         ),
 
         # ── RPM converters ───────────────────────────────────────────────────────
