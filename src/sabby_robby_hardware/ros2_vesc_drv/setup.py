@@ -32,6 +32,7 @@ setup(
             "joy_control = ros2_vesc_drv.joystick_control:main",
             "joystick_control_new = ros2_vesc_drv.joystic_control_new:main",
             "slip_estimator = ros2_vesc_drv.slip_estimator:main",
+            "joy_guard = ros2_vesc_drv.joy_guard:main",
             "t1_flc_node = ros2_vesc_drv.t1_flc_node:main",
             "it2_flc_node = ros2_vesc_drv.it2_flc_node:main",
         ],

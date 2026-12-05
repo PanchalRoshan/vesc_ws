@@ -9,10 +9,14 @@ def generate_launch_description():
     return LaunchDescription(
         [
             Node(package="joy", executable="joy_node", name="joy_node"),
+            # 2026-12-05: joy_node reports full stick deflection right after the controller connects,
+            # until each stick is moved once -> joy_guard sends those sticks as 0 (see joy_guard.py).
+            Node(package="ros2_vesc_drv", executable="joy_guard", name="joy_guard"),
             Node(
                 package="teleop_twist_joy",
                 executable="teleop_node",
                 name="teleop_node",
+                remappings=[("joy", "joy_guarded")],
                 parameters=[
                     {"axis_angular": {"yaw": 2}},    # right stick left/right turns (left = +)
                     {"axis_linear": {"x": 1}},       # left stick up/down drives (forward = +)
