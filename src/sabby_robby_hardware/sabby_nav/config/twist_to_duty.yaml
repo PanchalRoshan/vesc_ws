@@ -29,7 +29,9 @@ twist_to_duty:
     # (floor kick tests 2026-11-18).  While a wheel is asked to move but /odom says it is
     # standing still, it gets at least kick_duty.
     odom_topic: /odom
-    kick_duty: 0.05              # ON (was 0.0 = off); 0.05 started the robot every time in the tests and the Nav2 drives 2026-11-22
+    kick_duty: 0.04              # 2026-12-06: 0.05 -> 0.04. NUC replaced the 3 kg laptop (lighter robot): 0.05 made the
+                                 # outer wheel spin up at the start (crrrk, ERPM 993); 0.04: U-turns L/R x2 smooth, no slip,
+                                 # straight start rolls after 0.15 s (kick_test 0.04/0.027 x2). Was 0.05 since 2026-11-24.
     kick_speed: 0.03             # [m/s] a wheel slower than this counts as stopped;
                                  # a wheel asked to go slower than this is never kicked
     kick_max_time: 1.0           # [s] stop kicking if the wheel still has not moved
