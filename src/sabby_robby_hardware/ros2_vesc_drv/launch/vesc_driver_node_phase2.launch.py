@@ -28,8 +28,7 @@ from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, Time
 from launch.conditions import IfCondition, UnlessCondition
 from launch.launch_description_sources import AnyLaunchDescriptionSource, PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, PythonExpression
-from launch_ros.actions import LoadComposableNodes, Node
-from launch_ros.descriptions import ComposableNode
+from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
 
 
@@ -246,31 +245,24 @@ def generate_launch_description():
         ]),
 
         # ── Depth image -> /scan ─────────────────────────────────────────────────
-        # 2026-12-06: runs INSIDE the camera program (oak_container), not as its own program.
-        # On the NUC, handing the 1.8 MB depth images to a separate program lost most of them
-        # (camera sent 7.4/s, converter got 2.4/s); inside the camera program: 7.9 of 7.9/s.
         TimerAction(period=10.0, actions=[
-            LoadComposableNodes(
-                target_container='/oak_container',
-                composable_node_descriptions=[
-                    ComposableNode(
-                        package='depthimage_to_laserscan',
-                        plugin='depthimage_to_laserscan::DepthImageToLaserScanROS',
-                        name='depthimage_to_laserscan_node',
-                        remappings=[
-                            ('depth',             '/oak/stereo/image_raw'),
-                            ('depth_camera_info', '/oak/stereo/camera_info'),
-                            ('scan',              '/scan_raw')   # was '/scan'; scan_edge_filter below publishes the clean /scan
-                        ],
-                        parameters=[{
-                            'output_frame': 'oak-d-base-frame',
-                            'scan_time': 0.033,
-                            'range_min': 0.3,
-                            'range_max': 4.0,
-                            'scan_height': 60   # was 5: +40% wall dots, fewer fake dots (live depth test 2026-11-22)
-                        }]
-                    ),
-                ]
+            Node(
+                package='depthimage_to_laserscan',
+                executable='depthimage_to_laserscan_node',
+                name='depthimage_to_laserscan_node',
+                output='screen',
+                remappings=[
+                    ('depth',             '/oak/stereo/image_raw'),
+                    ('depth_camera_info', '/oak/stereo/camera_info'),
+                    ('scan',              '/scan_raw')   # was '/scan'; scan_edge_filter below publishes the clean /scan
+                ],
+                parameters=[{
+                    'output_frame': 'oak-d-base-frame',
+                    'scan_time': 0.033,
+                    'range_min': 0.3,
+                    'range_max': 4.0,
+                    'scan_height': 60   # was 5: +40% wall dots, fewer fake dots (live depth test 2026-11-22)
+                }]
             ),
             # Cut the outer 3 deg on each side of the camera scan: the image edges give fake dots
             # (mostly the robot-right edge, 0.8-2.9 m, flickering; live depth test 2026-11-22).
