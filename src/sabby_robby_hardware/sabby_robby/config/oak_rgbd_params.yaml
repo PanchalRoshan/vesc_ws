@@ -30,3 +30,9 @@
       i_enable_threshold_filter: true
       i_threshold_filter_min_range: 300
       i_threshold_filter_max_range: 4000
+
+    # 2026-12-06: colour+depth pairing window 10 -> 25 ms. Colour runs at 20 Hz, the two depth cameras at their
+    # default 30 Hz; with 10 ms only every 2nd colour frame found a depth partner (7.5 fps, 15-16 fps bursts every
+    # 2 min as the camera clocks drifted). 25 ms > half the 33 ms depth period -> every frame pairs: steady 16.6 Hz.
+    sync:
+      sync_threshold: 25
