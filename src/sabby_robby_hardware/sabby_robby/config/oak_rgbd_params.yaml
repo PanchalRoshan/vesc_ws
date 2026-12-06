@@ -36,3 +36,12 @@
     # 2 min as the camera clocks drifted). 25 ms > half the 33 ms depth period -> every frame pairs: steady 16.6 Hz.
     sync:
       sync_threshold: 25
+
+    # 2026-12-06: depth (mono) cameras at 400P instead of the default 720P -> camera measures correctly from
+    # ~0.35 m (720P: only from ~0.65 m, closer objects were reported at 0.6-1.3 m). Box test: 0.50->0.49,
+    # 0.70->0.73, 1.00->0.98, 2.00->2.03, 3.00->3.05 m; chair legs at 1.5/2.5 m seen as well as at 720P;
+    # /scan 20.0 Hz steady (720P 16.6). Not yet checked: 4 m wall, fake dots at glass doors / white walls.
+    left:
+      i_resolution: "400P"
+    right:
+      i_resolution: "400P"
