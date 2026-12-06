@@ -272,11 +272,30 @@ def generate_launch_description():
                 name='scan_edge_filter',
                 output='screen',
                 remappings=[('scan', '/scan_raw'), ('scan_filtered', '/scan')],
-                parameters=[{'filter1': {
-                    'name': 'edge_cut',
-                    'type': 'laser_filters/LaserScanAngularBoundsFilter',
-                    'params': {'lower_angle': -0.5096, 'upper_angle': 0.4957},   # -29.2 .. +28.4 deg
-                }}],
+                parameters=[{
+                    'filter1': {
+                        'name': 'edge_cut',
+                        'type': 'laser_filters/LaserScanAngularBoundsFilter',
+                        'params': {'lower_angle': -0.5096, 'upper_angle': 0.4957},   # -29.2 .. +28.4 deg
+                    },
+                    # 2026-12-06: median over the last 9 scans per beam -> camera "ghosts" (a plain wall reported
+                    # 0.7-1.3 m too close for 1-2 scans) no longer reach the safety monitor / maps.
+                    # White wall 5 min: false STOP/SLOW 3/25 -> 0/0; box pushed in: STOP +0.06-0.20 s later (4 cm at
+                    # 0.2 m/s). Per-beam, not motion-compensated: thin objects can vanish while turning (user: no thin
+                    # obstacles in the test area). AMCL uses /scan_raw (unfiltered).
+                    'filter2': {
+                        'name': 'median_9',
+                        'type': 'laser_filters/LaserArrayFilter',
+                        'params': {
+                            'range_filter_chain': {'filter1': {
+                                'name': 'median', 'type': 'filters/MultiChannelMedianFilterFloat',
+                                'params': {'number_of_observations': 9, 'unused': 10}}},
+                            'intensity_filter_chain': {'filter1': {
+                                'name': 'median', 'type': 'filters/MultiChannelMedianFilterFloat',
+                                'params': {'number_of_observations': 9, 'unused': 10}}},
+                        },
+                    },
+                }],
             ),
         ]),
 
