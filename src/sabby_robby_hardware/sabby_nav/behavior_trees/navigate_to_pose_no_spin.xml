@@ -5,7 +5,8 @@
     the car-like Smac planner loop just before the goal).
   - G2 (2026-11-26): a blocked path never makes the goal fail. After every failure: force a fresh plan,
     clear obstacles more than 3 m away (KEEP the ones near the robot: the narrow camera cannot
-    re-see things beside it, 2026-11-26 sim contact), back up 0.8 m slowly (room to steer around; no rear sensor) at most 3 times per goal,
+    re-see things beside it, 2026-11-26 sim contact), back up 0.8 m slowly (room to steer around; no rear sensor) at most 6 times per goal
+    (was 3 until 2026-12-11: a person standing < 1 m in front left the forward-only planner without a path after 3 back-ups),
     otherwise wait 5 s; then try again, practically forever (until the goal is cancelled or replaced).
 -->
 <root BTCPP_format="4" main_tree_to_execute="MainTree">
@@ -46,8 +47,8 @@
             <ClearCostmapExceptRegion name="ClearLocalCostmap-Subtree" service_name="local_costmap/clear_except_local_costmap" reset_distance="3.0"/>
             <ClearCostmapExceptRegion name="ClearGlobalCostmap-Subtree" service_name="global_costmap/clear_except_global_costmap" reset_distance="3.0"/>
             <Fallback name="BackUpElseWait">
-              <Sequence name="BackUpUpTo3Times">
-                <ScriptCondition code="backups &lt; 3"/>
+              <Sequence name="BackUpUpTo6Times">
+                <ScriptCondition code="backups &lt; 6"/>
                 <Script code="backups := backups + 1"/>
                 <BackUp backup_dist="0.8" backup_speed="0.09" time_allowance="25.0" error_code_id="{backup_code_id}"/>
               </Sequence>
