@@ -44,7 +44,7 @@ controller_server:
 
     FollowPath:
       plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
-      desired_linear_vel: 0.2          # was 0.1 (2026-11-25)
+      desired_linear_vel: 0.4          # 2026-12-12 (was 0.2): after VESC encoder setup 0.4 starts smooth (12.5 A), cruise 0.400 m/s
       lookahead_dist: 0.6
       min_lookahead_dist: 0.3
       max_lookahead_dist: 0.9
@@ -58,7 +58,7 @@ controller_server:
       max_allowed_time_to_collision_up_to_carrot: 2.0   # was 1.0; at 0.2 m/s = 0.4 m look-ahead (stopping ~0.12 m) (2026-11-26)
       use_regulated_linear_velocity_scaling: true
       use_cost_regulated_linear_velocity_scaling: false
-      regulated_linear_scaling_min_radius: 1.5   # 2026-11-29 (was 0.9): curves tighter than ~1.35 m run at the min speed 0.18
+      regulated_linear_scaling_min_radius: 3.0   # 2026-12-12 (was 1.5, with 0.4 m/s): curves tighter than ~1.35 m still run at the min speed 0.18
       regulated_linear_scaling_min_speed: 0.18   # 2026-11-29 (was 0.1): inner wheel >= 0.18 - 0.267*0.30 = 0.100 m/s in curves
       use_fixed_curvature_lookahead: false
       curvature_lookahead_dist: 0.25
@@ -192,7 +192,7 @@ velocity_smoother:
     smoothing_frequency: 20.0
     scale_velocities: False
     feedback: "OPEN_LOOP"              # no trustworthy speed feedback; smooth the commands
-    max_velocity: [0.20, 0.0, 0.30]    # was [0.10, ...] (2026-11-25); reversing (min_velocity) stays 0.10
+    max_velocity: [0.40, 0.0, 0.30]    # 2026-12-12 (was 0.20): 0.4 m/s tested smooth; reversing (min_velocity) stays 0.10
     min_velocity: [-0.10, 0.0, -0.30]
     max_accel: [0.30, 0.0, 0.15]   # 2026-11-29 (turn ramp was 0.50): turn builds up slowly -> both wheels start together (uturn_ramp_test)
     max_decel: [-0.50, 0.0, -0.80]
