@@ -5,6 +5,7 @@ import math
 import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
+from rcl_interfaces.msg import SetParametersResult
 from std_msgs.msg import Float64
 from typing import Final, Tuple
 
@@ -36,17 +37,45 @@ class CmdVelMapper(Node):
         # Left/right trim for joystick AND Nav2 (both pass through here). At the same duty the
         # right wheel turns ~10% slower (lifted-wheel test 2026-11-25: 745 vs 671 ERPM).
         # Mean unchanged, so the speed_per_duty calibration stays valid. 1.0 / 1.0 = no trim.
-        self.left_gain = float(self.declare_parameter("left_gain", 0.95).value)
-        self.right_gain = float(self.declare_parameter("right_gain", 1.05).value)
+        # 2026-12-12 floor test: one trim 0.95/1.05 drifted left 0.43 m per 5 m forward, and backward
+        # the right wheel ran ~9 % FASTER -> separate forward/backward trim, live-tunable:
+        #   ros2 param set /cmd_vel_to_dutycycle left_gain 0.957
+        self.declare_parameter("left_gain", 0.957)        # forward (was 0.95 both ways)
+        self.declare_parameter("right_gain", 1.043)       # forward (was 1.05)
+        self.declare_parameter("left_gain_back", 1.01)    # backward (new)
+        self.declare_parameter("right_gain_back", 0.99)   # backward (new)
+        self._read_gains()
+        self.add_on_set_parameters_callback(self._gains_changed)   # new values take effect at once
         self.get_logger().info(
             f"SabbyRobby Dual-USB Dynamic Isolation Mapper Active "
-            f"(trim left {self.left_gain:.3f}, right {self.right_gain:.3f}).")
+            f"(trim forward left {self.left_gain:.3f}, right {self.right_gain:.3f}; "
+            f"backward left {self.left_gain_back:.3f}, right {self.right_gain_back:.3f}).")
+
+    def _read_gains(self):
+        self.left_gain = float(self.get_parameter("left_gain").value)
+        self.right_gain = float(self.get_parameter("right_gain").value)
+        self.left_gain_back = float(self.get_parameter("left_gain_back").value)
+        self.right_gain_back = float(self.get_parameter("right_gain_back").value)
+
+    def _gains_changed(self, params):
+        gains = ("left_gain", "right_gain", "left_gain_back", "right_gain_back")
+        for p in params:
+            if p.name in gains and not 0.5 <= float(p.value) <= 1.5:
+                return SetParametersResult(successful=False, reason=f"{p.name} must be 0.5 .. 1.5")
+        for p in params:
+            if p.name in gains:
+                setattr(self, p.name, float(p.value))
+                self.get_logger().info(f"trim {p.name} -> {float(p.value):.4f}")
+        return SetParametersResult(successful=True)
 
     def remap_cmd_vel(self, msg: Twist):
         # Calculate target duty cycles via diamond logic
         left_duty, right_duty = diamond_steer(msg.linear.x, msg.angular.z)
-        left_duty = max(-1.0, min(1.0, left_duty * self.left_gain))
-        right_duty = max(-1.0, min(1.0, right_duty * self.right_gain))
+        # each wheel uses the trim of ITS OWN direction (in a turn one wheel may go back, the other forward)
+        lg = self.left_gain if left_duty >= 0.0 else self.left_gain_back
+        rg = self.right_gain if right_duty >= 0.0 else self.right_gain_back
+        left_duty = max(-1.0, min(1.0, left_duty * lg))
+        right_duty = max(-1.0, min(1.0, right_duty * rg))
 
         # No inversion: on this robot both motors drive forward with a positive duty
         # (direction test 2026-11-14), so the right motor is NOT flipped.
