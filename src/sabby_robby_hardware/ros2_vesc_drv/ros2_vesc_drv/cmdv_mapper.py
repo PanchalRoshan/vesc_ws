@@ -40,10 +40,10 @@ class CmdVelMapper(Node):
         # 2026-12-12 floor test: one trim 0.95/1.05 drifted left 0.43 m per 5 m forward, and backward
         # the right wheel ran ~9 % FASTER -> separate forward/backward trim, live-tunable:
         #   ros2 param set /cmd_vel_to_dutycycle left_gain 0.957
-        self.declare_parameter("left_gain", 0.957)        # forward (was 0.95 both ways)
-        self.declare_parameter("right_gain", 1.043)       # forward (was 1.05)
-        self.declare_parameter("left_gain_back", 1.01)    # backward (new)
-        self.declare_parameter("right_gain_back", 0.99)   # backward (new)
+        self.declare_parameter("left_gain", 0.959)        # forward (was 0.95 both ways); floor 12-12: straight at R/L ~1.085, spread +-2 deg/m
+        self.declare_parameter("right_gain", 1.041)       # forward (was 1.05)
+        self.declare_parameter("left_gain_back", 1.0)     # backward: no trim (old 1.105 turned 11 deg/m)
+        self.declare_parameter("right_gain_back", 1.0)    # backward
         self._read_gains()
         self.add_on_set_parameters_callback(self._gains_changed)   # new values take effect at once
         self.get_logger().info(
