@@ -32,7 +32,8 @@ controller_server:
     controller_plugins: ["FollowPath"]
 
     progress_checker:
-      plugin: "nav2_controller::SimpleProgressChecker"
+      plugin: "nav2_controller::PoseProgressChecker"   # 2026-12-12 (was Simple...): turning on the spot counts as progress too (sim: a 180 deg spin took >5 s = false "no progress")
+      required_movement_angle: 0.5      # [rad] ~29 deg of turning = progress
       required_movement_radius: 0.3
       movement_time_allowance: 5.0     # 2026-12-11 (was 10.0, before 20.0): a blocked robot starts its recovery (back up + re-plan) ~10 s after stopping (FollowPath retries once)
 
@@ -40,7 +41,7 @@ controller_server:
       stateful: True
       plugin: "nav2_controller::SimpleGoalChecker"
       xy_goal_tolerance: 0.15
-      yaw_goal_tolerance: 6.28         # any final heading: the robot cannot turn on the spot to fix it
+      yaw_goal_tolerance: 0.25         # 2026-12-12 (was 6.28): robot turns on the spot at the goal to face the goal arrow (+-14 deg)
 
     FollowPath:
       plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
@@ -49,7 +50,7 @@ controller_server:
       min_lookahead_dist: 0.3
       max_lookahead_dist: 0.9
       lookahead_time: 1.5
-      rotate_to_heading_angular_vel: 0.3
+      rotate_to_heading_angular_vel: 0.4   # 2026-12-12 (was 0.3): spin04 floor test after encoder setup 175 deg in 8.3 s, ~3 A, smooth
       transform_tolerance: 0.5
       use_velocity_scaled_lookahead_dist: false
       min_approach_linear_velocity: 0.05
@@ -62,7 +63,7 @@ controller_server:
       regulated_linear_scaling_min_speed: 0.18   # 2026-11-29 (was 0.1): inner wheel >= 0.18 - 0.267*0.30 = 0.100 m/s in curves
       use_fixed_curvature_lookahead: false
       curvature_lookahead_dist: 0.25
-      use_rotate_to_heading: false     # no turning on the spot (it slips at Nav2 speeds, 2026-11-18)
+      use_rotate_to_heading: true      # 2026-12-12 (was false: slipped 11-18 / 12-12 13:49 with sensorless VESCs): turn on the spot, smooth since encoder setup
       rotate_to_heading_min_angle: 0.785
       allow_reversing: false
       max_angular_accel: 0.5
@@ -158,10 +159,12 @@ planner_server:
     expected_planner_frequency: 20.0
     planner_plugins: ["GridBased"]
     GridBased:                         # name kept: the behavior tree asks for "GridBased"
-      # Car-like planner: plans only paths the robot can drive WITHOUT turning on the spot.
-      plugin: "nav2_smac_planner::SmacPlannerHybrid"
-      motion_model_for_search: "DUBIN"   # forward driving only, no reversing
-      minimum_turning_radius: 0.90      # [m] 2026-11-30 (was 0.50): real tightest curve 0.73-0.91 m at 0.18 m/s + 0.30 rad/s (uturn_ramp_test 29 Nov)
+      # 2026-12-12 (was SmacPlannerHybrid = car-like, no turning on the spot): Lattice with diff-drive moves = curves (1 m radius) AND turning on the spot
+      plugin: "nav2_smac_planner::SmacPlannerLattice"
+      lattice_filepath: "/opt/ros/jazzy/share/nav2_smac_planner/sample_primitives/5cm_resolution/1m_turning_radius/diff/output.json"   # same file on NUC + laptop (md5 checked)
+      allow_reverse_expansion: false     # forward only, no reversing in plans
+      motion_model_for_search: "DUBIN"   # Hybrid only (unused by Lattice, kept for switching back)
+      minimum_turning_radius: 0.90      # Hybrid only (Lattice: 1 m from the file) [m] 2026-11-30 (was 0.50): real tightest curve 0.73-0.91 m at 0.18 m/s + 0.30 rad/s (uturn_ramp_test 29 Nov)
       tolerance: 0.25                    # [m] use a goal this close if the exact one is blocked
       allow_unknown: false
       max_planning_time: 2.0             # [s]
@@ -196,8 +199,8 @@ velocity_smoother:
     smoothing_frequency: 20.0
     scale_velocities: False
     feedback: "OPEN_LOOP"              # no trustworthy speed feedback; smooth the commands
-    max_velocity: [0.40, 0.0, 0.30]    # 2026-12-12 (was 0.20): 0.4 m/s tested smooth; reversing (min_velocity) stays 0.10
-    min_velocity: [-0.10, 0.0, -0.30]
+    max_velocity: [0.40, 0.0, 0.40]    # 2026-12-12 (was 0.20): 0.4 m/s tested smooth; reversing (min_velocity) stays 0.10; turn 0.40 (was 0.30) for the 0.4 rad/s spin
+    min_velocity: [-0.10, 0.0, -0.40]
     max_accel: [0.30, 0.0, 0.15]   # 2026-11-29 (turn ramp was 0.50): turn builds up slowly -> both wheels start together (uturn_ramp_test)
     max_decel: [-0.50, 0.0, -0.80]
     odom_topic: "odom"
