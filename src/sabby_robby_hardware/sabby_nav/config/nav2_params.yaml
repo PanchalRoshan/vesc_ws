@@ -66,7 +66,7 @@ controller_server:
       use_rotate_to_heading: true      # 2026-12-12 (was false: slipped 11-18 / 12-12 13:49 with sensorless VESCs): turn on the spot, smooth since encoder setup
       rotate_to_heading_min_angle: 0.785
       allow_reversing: false
-      max_angular_accel: 0.5
+      max_angular_accel: 3.2            # 2026-12-13 (was 0.5 = spin start limited to 0.025 rad/s above the MEASURED turn -> wheels 0.007 m/s < twist_to_duty min 0.01 -> robot never started to spin; 3.2 = Nav2 default, the velocity smoother still ramps it slowly)
       max_robot_pose_search_dist: 10.0
       interpolate_curvature_after_goal: false
 
@@ -255,7 +255,13 @@ collision_monitor:
       polygon_pub_topic: "polygon_slowdown"
       enabled: True
       holonomic: false
-      velocity_polygons: ["turn_left", "turn_right", "forward", "backward"]   # first match wins
+      velocity_polygons: ["spin", "turn_left", "turn_right", "forward", "backward"]   # first match wins
+      spin:                            # 2026-12-13: standing / turning ON THE SPOT (|v| <= 0.02): no slow-down (halving stalled the spin start at 0.025 rad/s); the StopZone is unchanged
+        points: "[[-0.60, 0.02], [-0.60, -0.02], [-0.62, -0.02], [-0.62, 0.02]]"
+        linear_min: -0.02
+        linear_max: 0.02
+        theta_min: -2.0
+        theta_max: 2.0
       turn_left:                       # 2026-11-29: TURNING (|w| >= 0.15 rad/s at <= 0.21 m/s, e.g. a U-turn): no slow-down while turning (halving put the inner wheel into the shaking range)
         points: "[[-0.60, 0.02], [-0.60, -0.02], [-0.62, -0.02], [-0.62, 0.02]]"
         linear_min: 0.0
