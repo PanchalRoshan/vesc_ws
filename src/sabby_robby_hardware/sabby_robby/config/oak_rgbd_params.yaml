@@ -28,7 +28,7 @@
       i_enable_temporal_filter: false   # Reduces frame-to-frame depth jitter
       i_enable_speckle_filter: false
       i_enable_threshold_filter: true
-      i_threshold_filter_min_range: 300
+      i_threshold_filter_min_range: 400   # 2026-12-13: 300 -> 400 mm: glass-door ghosts at 400P (stereo slips to ~0.32 m); joystick test STOP frames 37 -> 0, person at 0.5 m still STOP (record N11)
       i_threshold_filter_max_range: 4000
 
     # 2026-12-06: colour+depth pairing window 10 -> 25 ms. Colour runs at 20 Hz, the two depth cameras at their

@@ -27,6 +27,7 @@ setup(
         'console_scripts': [
             'twist_to_duty = sabby_nav.twist_to_duty:main',
             'scan_cleaner = sabby_nav.scan_cleaner:main',      # 2026-11-28: camera scan for the costmaps
+            'goal_keeper = sabby_nav.goal_keeper:main',        # 2026-12-13: RViz goals kept away from walls
         ],
     },
 )

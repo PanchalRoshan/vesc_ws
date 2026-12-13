@@ -5,6 +5,7 @@ Start AFTER localization.launch.py, once  ros2 run tf2_ros tf2_echo map odom  pr
   ros2 launch sabby_nav navigation.launch.py             # no RViz: use the one the bringup opens
   ros2 launch sabby_nav navigation.launch.py rviz:=true  # extra RViz with the Nav2 default view
 
+Goals: RViz /goal_pose -> goal_keeper (moves goals too close to a wall, 2026-12-13) -> /goal_pose_checked -> bt_navigator
 Velocity chain:
   controller/behaviors -> /cmd_vel_nav -> velocity_smoother -> /cmd_vel_smoothed
   -> collision_monitor (safety stop/slowdown zones, 2026-11-26) -> /cmd_vel_phys
@@ -60,7 +61,10 @@ def generate_launch_description():
         Node(package='nav2_behaviors', executable='behavior_server', name='behavior_server',
              output='screen', parameters=[params], remappings=[('cmd_vel', 'cmd_vel_nav')]),
         Node(package='nav2_bt_navigator', executable='bt_navigator', name='bt_navigator',
-             output='screen', parameters=[params, {'default_nav_to_pose_bt_xml': bt_xml}]),
+             output='screen', parameters=[params, {'default_nav_to_pose_bt_xml': bt_xml}],
+             remappings=[('goal_pose', '/goal_pose_checked')]),   # 2026-12-13: RViz goals come via goal_keeper
+        # RViz "2D Goal Pose" (/goal_pose) -> goal moved away from walls if needed -> /goal_pose_checked (2026-12-13)
+        Node(package='sabby_nav', executable='goal_keeper', name='goal_keeper', output='screen'),
         Node(package='nav2_velocity_smoother', executable='velocity_smoother',
              name='velocity_smoother', output='screen', parameters=[params],
              remappings=[('cmd_vel', 'cmd_vel_nav')]),          # output: /cmd_vel_smoothed

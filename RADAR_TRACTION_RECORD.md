@@ -24,7 +24,8 @@ Navigation entries (same file, so every change is in one place):
 | N1 | 2026-12-13 | Planner: straight line for corridor goals up to 25 m (`analytic_expansion_max_length` 12 → 25) | on the robot, commit `6ec7b0a` |
 | N2 | 2026-12-13 | Left-wall U-turn got stuck (13:33): cause analysis | analysed, fix in testing |
 | N3 | 2026-12-13 | Simulator test matrix (34 scenarios) for "never get stuck" | done: W2 best (31/34; base 27/34) |
-| N4 | 2026-12-13 | W2 applied: forward escape + obstacle zones + 200 ms timeout | approved ~15:55, in src on the laptop; not yet committed / built on the NUC |
+| N4 | 2026-12-13 | W2 applied: forward escape + obstacle zones + 200 ms timeout | on the robot: commits `6228873` (FLC) + `320cb52` (nav), live values verified ~16:00 |
+| N5 | 2026-12-13 | First robot drives with W2 (16:06–16:13): back-up at start, zig-zag, stuck at the left wall | analysed; S2 spin recovery NOT reliable (sim); near-wall goals = main cause |
 
 ---
 
@@ -322,7 +323,7 @@ All other scenarios (straight U-turns, glass doors, lab end, lane change, long d
   - O06: 30 / 31 / 30
   - O10: 40 / 37 / 47
 - O07 (two staggered boxes, 0.95 m gap beside the wall) failed in all three W2 runs. It passed once in V8 (81 s). The robot keeps choosing the narrow wall-side gap → remaining limit.
-- W3 (W2 without "no stop while turning on the spot"): U13 10 cm from the right wall got stuck again → that change is needed.
+- W3 (W2 without "no stop while turning on the spot"), full 34 scenarios (finished ~16:05): **30/34**. The ONLY difference to W2 (31/34) is U13 (10 cm from the right wall): W2 ok 67 s → W3 stuck. So that change is needed for exactly this case and changes nothing else.
 
 ---
 
@@ -357,3 +358,185 @@ All other scenarios (straight U-turns, glass doors, lab end, lane change, long d
    - long straight drive
 
    Watch the robot pass obstacles at ≥ 15 cm and stop when needed.
+
+---
+
+## N5 — First robot drives with W2 (16:06–16:13) and the "wrong-way spin"
+
+**Start-up (~16:00):**
+- Nav2 failed to start because it was launched 0.5 s before the pose was set in RViz ("map" frame missing).
+- After a restart it was fine. Lesson: set the pose first, then start nav.
+- The pose was re-set by hand. Scan check: 46 % on walls, no clear better shift.
+
+**Drive 1 (16:06), goal (19.16, 2.58):**
+- That goal puts the robot's side 1 cm from the left wall → planner "no valid path" (twice) → recovery backed up 0.8 m ("it came back first").
+- During the back-up a new goal (16.78, 1.88) was sent. The back-up reached the lab-end wall and was refused.
+- **The forward escape drove 0.4 m forward, as designed**, then the robot planned and reached the goal (≈ 30 s).
+
+**Zig-zag on drive 1:**
+- The heading went left +30°, right −6°, left +30° (relative to the corridor).
+- Simulator replay of the same start and goal: the OLD settings (before W2) zig-zag the same way (+21 / −10 / +27°). So W2 did not cause it.
+- Cause: the Lattice planner (since 12-12) has only 16 directions, the corridor is 6.8° off them, and the goal was 0.8 m to the side.
+- Tried in the simulator, neither fixes it:
+  - longer look-ahead 1.0 m: S stays, 33 → 24 s
+  - arrow along the corridor: S stays
+- Real fix for later: rotate the map so the corridor is the planner's 0° direction.
+
+**Drive 2 (16:12): stuck next to the left wall:**
+1. The previous goal had parked the robot with its left side **14 cm** from the left wall.
+2. U-turn goal back to the lab end. The planner planned a **left (counter-clockwise)** spin, which is safe: the tail swings away from the wall.
+3. The controller (RPP) spun **right (clockwise)**. It turns toward its look-ahead point 0.6 m behind it, and that point lay 1–4 cm to the right.
+4. Spinning right swings the tail into the left wall → "collision ahead".
+5. Back-up: 0.24 m with **−4.2° (odometry: −17°/m; the 16:06 back-up −10°/m)** → tail closer to the wall.
+6. Forward escape refused: the outline already touched the wall (3 cm left).
+7. Only "wait" was left → stuck. Freed by joystick.
+
+**Simulator reproduction:**
+- Same start/goal, reverse drift −0.027 rad/s (= −17°/m at 0.09 m/s).
+- Start heading 2° (map): RPP spins clockwise → **stuck**, like the robot.
+- Start heading 5° / 11° / 14°: RPP spins counter-clockwise → ok in 58 s.
+- → Luck (a few degrees) decides the spin direction, and the spin direction decides stuck or not.
+
+**Fix candidates (behavior tree only):** collision-checked Nav2 `Spin` of 0.8 rad (46°), first left, if refused right, at most 2× per goal.
+
+| variant | stuck case (2°) | normal case (5°) |
+|---|---|---|
+| W2 (robot now) | stuck | ok 58 s |
+| S1: spin before the back-up | ok 72 s | ok 80 s (needless spins) |
+| **S2: spin only when the back-up is refused** | **ok 82 s** | **ok 59 s** |
+
+Running: S2 on the full 34-scenario matrix, plus wall checks (repeat, 0°, −3°, mirrored right-wall starts).
+
+**CORRECTION 16:35 (after looking at where each run ended):**
+- The simulator "2° = stuck like the robot" run did **not** get stuck at the start. It spun clockwise, got out, and **got stuck 0.7 m before the goal**.
+- The goal (11.21, 1.54) is itself 11 cm from the left wall (the same goal the robot had at 16:12).
+- So the simulator has not reproduced the real start-side stuck. The real robot's corner came to 3 cm. Possible extra causes not in the simulator: AMCL offset (the 16:00 pose check suggested 10–20 cm), and the forward escape at 0.1 m/s turning −2.8° in 2.4 cm (one wheel starts first).
+
+| run (start 14 cm from the left wall, goal 11 cm from a wall) | W2 (robot now) | S2 |
+|---|---|---|
+| start heading 2° | stuck near the goal | ok 82 s / stuck near the goal |
+| start heading 0° | stuck near the goal | stuck near the goal |
+| start heading −3° | – | ok 61 s |
+| start heading 5° | ok 58 s | ok 59 s |
+| start heading 11° / 14° | ok 58 / 59 s | – |
+| mirrored at the right wall, ±5° | stuck / stuck | stuck / stuck |
+
+- → S2 is **not** a reliable fix. Not proposed for the robot.
+- Main finding: **goals with the robot's side ≤ 15 cm from a wall** fail often in the simulator: the final approach is blocked by the stop zone / collision checks.
+- The real 16:12 chain started with exactly such a goal: the previous goal parked the robot 14 cm from the wall.
+
+## N6 — 2026-12-13 16:40 robot test: straight back-up / forward-escape drift (fix C + D measurement)
+Tool: direction_test/reverse_trim/drift_test.py (Nav2's own BackUp / DriveOnHeading actions, no goal running). Robot at corridor middle (along 1.94 m, side -0.01 m).
+Commanded angular was exactly 0.000 at nav / smooth / phys (nav_probe_1213_W2.log), so the turning comes from the drive, not from Nav2.
+| step | odom dist | heading change | deg/m (whole move) | deg/m after first 0.10 m |
+|---|---|---|---|---|
+| back 0.09 | 0.637 | -1.07 | -1.7 | -2.6 |
+| fwd 0.10 | 0.647 | -8.30 | -12.8 | -11.7 |
+| back 0.09 | 0.634 | -4.59 | -7.2 | -11.7 |
+| fwd 0.15 | 0.674 | -6.85 | -10.2 | -9.4 |
+| back 0.15 | 0.648 | -3.91 | -6.0 | -9.3 |
+| fwd 0.15 | 0.691 | -8.05 | -11.6 | -11.9 |
+| back 0.20 | 0.650 | -5.24 | -8.1 | -12.2 |
+| fwd 0.10 | 0.641 | -12.33 | -19.2 | -19.1 |
+All clockwise, in BOTH directions (roughly a constant -0.01..-0.03 rad/s). Back-ups start with +1 deg counter-clockwise in the first 5 cm, then turn clockwise.
+Conclusion: a backward-only trim (cmdv_mapper left/right_gain_back) cannot fix the forward escape, and changing the forward trim would spoil 0.24 m/s straight driving (12-12 trims).
+Proposed instead (NOT applied, waiting for the student's yes): "heading hold" in twist_to_duty: while the request is dead straight (angular exactly 0), steer back to the start heading (gain 2.0, max 0.15 rad/s).
+Draft + tests: direction_test/heading_hold/ (22/22 unit tests pass; full diff heading_hold.diff). SIM end-to-end (draft node + fake robot with -0.025 rad/s bias): hold off -15.9 / -14.3 / -9.6 deg/m, hold on -1.1 / -1.2 / -1.2 deg/m. Sim only, robot test still to do.
+D (escape 0.10 -> 0.15 m/s): measured 0.15: -10.2 / -11.6 deg/m vs 0.10: -12.8 / -19.2 deg/m, and 0.4 m in ~2.7 s instead of 4 s. Modest gain; not applied yet.
+
+## N7 — 2026-12-13 ~17:50 fix B "goal keeper" (SIM ONLY, nothing on the robot yet)
+Idea: RViz goal -> goal_keeper -> bt_navigator. Same arrow direction; if the robot could not turn on the spot at the clicked place,
+move the goal to the NEAREST place (<= 1 m, 5 cm grid) where its centre is >= 0.581 m (turning circle of the rear corners) + 0.10 m
+(AMCL was 10-20 cm off on 13 Dec) from any wall of /clean_map; else outline >= 0.25 m (0.28 passed in every sim); else clearest place.
+Draft: direction_test/goal_keeper/ (goal_core.py, goal_keeper.py, test_goal_core.py 8/8 pass, check_goals.py, run_wiring.sh).
+Clearance of goals on the real map (outline = gap robot outline <-> wall):
+| goal | outline gap | centre gap | goal keeper |
+|---|---|---|---|
+| 16:06 first goal (19.16, 2.58) | 0.00 | 0.29 | moved 0.40 m |
+| 16:12 U-turn goal (11.21, 1.54) | 0.08 | 0.39 | moved 0.30 m -> (11.21, 1.24) |
+| mirrored (11.47, -0.628) | 0.08 | 0.42 | moved 0.30 m -> (11.47, -0.33) |
+| sim scenarios C01 / C02 / U15 | 0.28 / 0.28 / 0.38 | 0.62 / 0.58 / 0.68 | moved 0.10 / 0.15 / 0.05 m |
+| other 31 sim scenario goals | >= 0.47 | >= 0.78 | unchanged |
+Sim wall cases (start 8-14 cm from the wall, reverse drift -0.027 rad/s), goal moved as above:
+| start | W2 with the clicked goal (N5) | W2 + goal keeper | W2 + goal keeper + D (escape 0.15 m/s) |
+|---|---|---|---|
+| heading 0 deg | stuck | ok 66 s | ok 54 s |
+| heading 2 deg | stuck | ok 80 s | ok 65 s |
+| heading 5 deg | ok 58 s | ok 69 s | ok 59 s |
+| right wall +5 deg | stuck | ok 49 s | ok 51 s |
+| right wall -5 deg | stuck | ok 107 s | ok 98 s |
+10/10 reached (final miss 0.14-0.16 m). Logs: direction_test/nav_matrix/logs/RW1612__GK_*.log (run_GK.sh, bt_D_fwd015.xml).
+Wiring test (sim, run_wiring.sh wire2): fake RViz /goal_pose (11.21, 1.54) -> goal_keeper 'moved 0.30 m to (11.21, 1.24)' -> bt_navigator (remapped to /goal_pose_checked) 'Begin navigating ... to (11.21, 1.24)' -> SUCCEEDED 38 s, final (11.35, 1.24). (wire1 failed: my test launch replaced PYTHONPATH -> goal_keeper could not import rclpy -> Nav2 got no goal, robot stayed.)
+Robot changes prepared (NOT applied): direction_test/goal_keeper/goal_keeper_robot.diff; originals in direction_test/backup_2026-12-13_BCD/.
+
+## N8 — 2026-12-13 ~17:47 B3 tool fix: costmap_check.py LOCAL lane ignored real walls
+direction_test/tools/costmap_check.py (listen-only; original kept as costmap_check_orig_20261213.py).
+Problem found in a sim lane: robot 13 cm from the wall -> LOCAL "fake marks" 17/13/8 = the wall itself (lane box is +-0.6 m wide).
+Fix: count lane cells only where the saved map has no wall within 0.35 m (same rule as the GLOBAL column).
+Sim check after the fix: lane 151 near the wall 0 of 6 s with marks. Copied to the NUC as /var/tmp/costmap_check.py.
+
+## N9 — 2026-12-13 ~18:05 B3 run 1 result + decision: costmap marks are KEPT (no forgetting)
+B3 run 1 (17:49-18:01, costmap_check_1213_B3.log + nav_probe_1213_B3.log on the NUC): driving-lane marks in 28 of 686 s;
+27 s = the student in front of the robot (17:51, 17:54, 17:57, confirmed), 1 s (17:59:09, 1 cell) unexplained.
+Global marks: student positions (9 m, 20.7 m), black adapter at the left wall ~13-14 m (real), 15.1 m (nothing there; cleared by itself).
+Student observation: obstacle marks stay after the robot has passed. Measured: student's mark at 9 m (17:57) still there 18:01:50.
+Cause: the camera only erases what it looks at again (raytrace <= 5 m, nav2_params.yaml:143); it looks forward only.
+Options shown: A forget global marks > 4 m away every 2 s / B STVL decaying layer / C no obstacles in the global map.
+DECISION (student): keep as it is - a remembered box is the only protection behind the robot (back-up / turning). Nothing changed.
+Side finding (Nav2 jazzy clear_costmap_service.cpp): reset_distance = FULL side of the kept square, so the BT's recovery clears
+(navigate_to_pose_no_spin.xml:41,46,53,54, reset_distance 3.0) keep +-1.5 m, not "3 m" as the comment at line 7 says. Left unchanged (student).
+
+## N10 — 2026-12-13 18:12-18:27 B3 run 2/3: CAMERA GHOSTS AT THE GLASS DOORS are back (since 400P)
+Run 2 (costmaps cleared 18:12:14, student at the lab end): 18:13:37.6 collision monitor "Robot to stop due to StopZone polygon"
+(>= 30 scan points) at along ~17.8 m, middle, nobody there, nothing on the floor (student checked) -> planner swerved 0.5 m left.
+Run 3 (shuttle 12 <-> 21 m) with direction_test/tools/fake_catcher.py (depth images 1.5 s before / 0.5 s after each stop/slow):
+11 events 18:22:53-18:26:37, ALL with the robot facing the glass doors (along 17.6-21.7, heading -5..+23 deg).
+Ghost pixels: a thin horizontal stripe in the /scan rows at 0.31-0.55 m (8 of 11 at 0.31-0.33 m = the closest depth the
+camera can measure at 400P = stereo mismatch), real scene there 1.9-3.7 m. The ghost moves WITH the robot when it backs up.
+Cause chain: 12-06 depth cameras 720P -> 400P (closer range) ; the 11-28 glass-door fix (V3: conf 200 + brightness filter,
+false STOPs 10/min -> 0) was tuned at 720P and "glass doors NOT re-checked at 400P" (memory note 12-06).
+Files: direction_test/fakes_1213/ (5 events copied + fakes_depth.png), NUC /var/tmp/fakes_1213/ (11 events).
+Other marks: adapter = phone charger in a wall socket ~0.4 m high (left side, ~13 m); fire extinguishers right side ~3-4 m.
+
+## N11 — 2026-12-13 18:33-19:05 camera A/B at the glass doors, 400P (fix for N10 ghosts)
+Tool: direction_test/camera_test/camera_ab.py (listen-only; now stops early via /var/tmp/camera_ab_stop). Each variant = ONE change
+to sabby_robby/config/oak_rgbd_params.yaml, started with `oak_params:=direction_test/camera_test/V*_400P_*.yaml` (robot files untouched).
+Standing 3 m before the doors (V4 current): 0 ghosts in 60 s -> ghosts need MOTION (staircase behind the glass = repeating
+horizontal step edges exactly in the /scan rows; whether the stereo matcher slips depends on distance).
+Ghost test = student drives the joystick toward the doors (to 1.5 m) and back 5 m, twice, standing behind the robot; count of
+/scan frames that would trigger the safety STOP (>= 30 points in 0.17-0.95 m, +-0.40 m) / SLOW (>= 40 in 0.17-1.5 m, +-0.5 m):
+| variant | change | ghost drive: STOP / SLOW frames (max points) | person |
+|---|---|---|---|
+| V4 (current) | - | 37 / 29 (171), 300 s window | (seen in run 1) |
+| V5 | speckle filter ON | 123 / 153 (180) - worse | not tested |
+| V6 | stereo confidence 200 -> 150 | 25 / 14 (86), 99 s drive | FAIL: student 1 m ahead = max 27 points (< 30, would NOT stop) |
+| V7 | V5 + V6 | not tested (both parts failed) | - |
+| **V8** | **closest depth 300 -> 400 mm** | **0 / 0 (max 16), 111 s drive** | **1.14 m from centre: 201 pts (SLOW 100 %); ~0.5 m from front: STOP in 148/148 frames (max 394)** |
+| V9 | extended disparity ON | not tested (V8 passed) | - |
+Caveats: one drive per variant, joystick speed (~0.24 m/s) - Nav2 at 0.4 m/s past the doors still to verify. V8 trade-off: the camera
+sees nothing closer than 0.40 m from the lens (was 0.30 m).
+(The 45 s PERSON phases of V6/V8 showed ~0: they opened the moment the drive ended, student not yet in place; replaced by 10 s readings.)
+
+## N12 — 2026-12-13 19:12-19:20 scan rates (user: "it was dropping after 13 mins earlier") + scan_cleaner runs at 15.7/s
+Listen-only watcher /var/tmp/scan_rate_watch.py on the NUC (10 s windows, 4 h, log /var/tmp/scan_rate_1213.log; alert
+/scan_raw or /scan < 18/s, /scan_costmap < 13/s). With V8 loaded: /scan_raw 19.97/s, /scan 19.79-20.0/s.
+FOUND: /scan_costmap (scan_cleaner output, the costmaps' input) only 15.6/s. Not new: its own 30 s reports in ~/.ros/log
+show 13.9-16.7/s mean every hour since 12-11 (e.g. 18:00 today 15.4/s). The collision monitor (safety) reads /scan = 20/s.
+Cause (timed with a listen-only copy of the same code): scan_cleaner.py:142 asks the odom pose at the scan time with
+Duration(seconds=0.05); in rclpy that wait never succeeds -> 0 % exact poses, every scan waits ~62 ms -> max ~16/s.
+Same lookup with timeout 0: exact pose found 89 % (rest = latest, as now), 1.0 ms per scan, 20.2/s handled.
+(scan stamp is 33 ms older than the newest odom TF, odom TF 9-10/s -> the exact time is already in the buffer.)
+
+## N13 — 2026-12-13 ~19:20-19:30 APPLIED (user: "yes do all three"): scan_cleaner no-wait + V8 camera + B/C/D
+Backups: direction_test/backup_2026-12-13_cleaner_V8/ (scan_cleaner.py, oak_rgbd_params.yaml) + backup_2026-12-13_BCD/
+(MD5-verified unchanged before the copy). Changes (laptop, not yet on the NUC):
+ - sabby_nav/scan_cleaner.py:143 pose lookup Duration 0.05 -> 0.0 (N12)
+ - sabby_robby/config/oak_rgbd_params.yaml i_threshold_filter_min_range 300 -> 400 (N11 V8)
+ - B goal_keeper: sabby_nav/goal_core.py + goal_keeper.py + test/test_goal_core.py; navigation.launch.py (bt_navigator
+   goal_pose -> /goal_pose_checked + goal_keeper node); setup.py entry; package.xml exec_depend python3-scipy
+ - C heading hold: duty_model.py (HeadingHold), twist_to_duty.py (uses /odom yaw), twist_to_duty.yaml gain 2.0 max 0.15
+ - D navigate_to_pose_no_spin.xml DriveOnHeading speed 0.1 -> 0.15
+Checks: pytest sabby_nav 30/30; colcon build sabby_nav sabby_robby OK (laptop); installed files carry all changes;
+goal_keeper, scan_cleaner, twist_to_duty start from the install (isolated domain), heading_hold_gain 2.0 loaded from yaml.
+Robot checks still to do: /scan_costmap ~20/s; door shuttle at 0.4 m/s (V8 ghosts); drift_test (target +-3 deg/m);
+near-wall goal moved + spin-safe.

@@ -9,7 +9,7 @@ in physical units into the duty-fraction Twist that cmdv_mapper expects.
 """
 import math
 from dataclasses import dataclass
-from typing import Tuple
+from typing import Optional, Tuple
 
 
 @dataclass(frozen=True)
@@ -62,3 +62,40 @@ def twist_to_duty_twist(v: float, w: float, m: DutyModel) -> Tuple[float, float]
         d_right *= scale
 
     return (d_left + d_right) / 2.0, (d_right - d_left) / 2.0
+
+
+def wrap_angle(a: float) -> float:
+    """Angle difference into (-pi, pi]."""
+    return math.atan2(math.sin(a), math.cos(a))
+
+
+class HeadingHold:
+    """2026-12-13: keep the heading during a DEAD-STRAIGHT move (angular request exactly 0).
+
+    Nav2's BackUp and DriveOnHeading (forward escape) drive "blind" with angular = 0.  At their slow
+    speeds the motors are not matched (robot test 13 Dec, drift_test.py, wheel odometry): back-up
+    0.09-0.20 m/s turned -9 to -12 deg/m, forward 0.10-0.15 m/s -9 to -19 deg/m, both clockwise -> the
+    tail swung into the wall.  A fixed trim cannot fit every speed (the 12-12 trims are right at
+    0.24 m/s).  So: while the request is straight and the robot moves, remember the heading at the
+    start and steer back to it:  angular = gain * (start heading - heading), at most max_correction.
+    Any real turn request (|angular| > straight_eps) or standing still resets it, so normal Nav2
+    driving (the controller always sends some angular) is unchanged.  gain 0 = off."""
+
+    def __init__(self, gain: float = 0.0, max_correction: float = 0.15,
+                 straight_eps: float = 1e-6, min_linear: float = 0.02):
+        self.gain = gain                      # [1/s]: angular [rad/s] per rad of heading error
+        self.max_correction = max_correction  # [rad/s]
+        self.straight_eps = straight_eps      # [rad/s] |angular| at or below this = "straight" (behaviours send exactly 0)
+        self.min_linear = min_linear          # [m/s] slower = standing -> no hold
+        self.start_yaw: Optional[float] = None
+
+    def update(self, linear: float, angular: float, yaw: Optional[float]) -> float:
+        """Angular request [rad/s] to send instead of `angular`."""
+        straight = abs(angular) <= self.straight_eps and abs(linear) >= self.min_linear
+        if self.gain <= 0.0 or not straight or yaw is None or not math.isfinite(yaw):
+            self.start_yaw = None
+            return angular
+        if self.start_yaw is None:
+            self.start_yaw = yaw
+        correction = self.gain * wrap_angle(self.start_yaw - yaw)
+        return _clamp(correction, -self.max_correction, self.max_correction)

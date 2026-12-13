@@ -35,3 +35,11 @@ twist_to_duty:
     kick_speed: 0.03             # [m/s] a wheel slower than this counts as stopped;
                                  # a wheel asked to go slower than this is never kicked
     kick_max_time: 1.0           # [s] stop kicking if the wheel still has not moved
+
+    # --- heading hold (2026-12-13) ----------------------------------------------
+    # Nav2's back-up and forward escape drive dead straight (angular = 0) without looking.  Robot test
+    # 13 Dec (direction_test/reverse_trim/drift_test.py): back 0.09-0.20 m/s -9..-12 deg/m, forward
+    # 0.10-0.15 m/s -9..-19 deg/m, both clockwise (the 12-12 trims in cmdv_mapper fit 0.24 m/s, not slow).
+    # While the request is straight, steer back to the start heading: angular = gain x error.
+    heading_hold_gain: 2.0       # [1/s]  0.0 = off.  2.0: a -0.025 rad/s drift leaves ~0.7 deg error
+    heading_hold_max: 0.15       # [rad/s] largest correction

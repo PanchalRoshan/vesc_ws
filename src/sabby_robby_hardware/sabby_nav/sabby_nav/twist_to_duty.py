@@ -11,6 +11,9 @@ and change them live with `ros2 param set`.
 Start kick (off while kick_duty = 0.0): a wheel needs more duty to START than to KEEP
 moving.  While a wheel is asked to move at least kick_speed but /odom says it is almost
 standing still, it gets at least kick_duty, for at most kick_max_time seconds.
+Heading hold (2026-12-13, off while heading_hold_gain = 0.0): during a dead-straight request
+(angular exactly 0, e.g. Nav2 BackUp / DriveOnHeading) steer back to the heading of the start
+(wheel odometry), because the slow-speed motor mismatch curved those moves ~10 deg/m.
 """
 import math
 
@@ -20,7 +23,7 @@ from nav_msgs.msg import Odometry
 from rcl_interfaces.msg import SetParametersResult
 from rclpy.node import Node
 
-from sabby_nav.duty_model import DutyModel, speed_to_duty, twist_to_duty_twist
+from sabby_nav.duty_model import DutyModel, HeadingHold, speed_to_duty, twist_to_duty_twist
 
 ODOM_TIMEOUT = 0.5   # [s] older /odom is not trusted -> no kick
 
@@ -40,6 +43,8 @@ RULES = {
     'kick_speed': lambda x: x > 0.0,
     'min_moving_speed': lambda x: 0.0 <= x <= 0.2,
     'kick_max_time': lambda x: x > 0.0,
+    'heading_hold_gain': lambda x: 0.0 <= x <= 5.0,
+    'heading_hold_max': lambda x: 0.0 <= x <= 0.5,
 }
 
 
@@ -77,6 +82,8 @@ class TwistToDuty(Node):
         self.declare_parameter('kick_duty', 0.0)
         self.declare_parameter('kick_speed', 0.03)
         self.declare_parameter('kick_max_time', 1.0)
+        self.declare_parameter('heading_hold_gain', 0.0)   # 2026-12-13: 0 = off (see HeadingHold in duty_model.py)
+        self.declare_parameter('heading_hold_max', 0.15)   # [rad/s] largest steering correction
 
         in_topic = self.get_parameter('input_topic').value
         out_topic = self.get_parameter('output_topic').value
@@ -99,6 +106,8 @@ class TwistToDuty(Node):
         self._wheel_speed = {'left': 0.0, 'right': 0.0}   # [m/s] from /odom
         self._odom_rx = None                              # when /odom last arrived [s]
         self._kicks = {'left': _Kick(), 'right': _Kick()}
+        self._yaw = None                                  # [rad] heading from /odom (wheel odometry)
+        self._hold = HeadingHold()
 
         self.get_logger().info(
             f'twist_to_duty: {in_topic} (m/s, rad/s) -> {out_topic} (duty fractions), '
@@ -175,13 +184,19 @@ class TwistToDuty(Node):
         v, w = msg.twist.twist.linear.x, msg.twist.twist.angular.z
         self._wheel_speed = {'left': v - w * half, 'right': v + w * half}
         self._odom_rx = self._now()
+        q = msg.pose.pose.orientation
+        self._yaw = math.atan2(2.0 * (q.w * q.z + q.x * q.y), 1.0 - 2.0 * (q.y * q.y + q.z * q.z))
 
     def _on_cmd(self, msg: Twist):
         m = self._model()
-        linear, angular = twist_to_duty_twist(msg.linear.x, msg.angular.z, m)
+        now = self._now()
+        self._hold.gain = float(self.get_parameter('heading_hold_gain').value)
+        self._hold.max_correction = float(self.get_parameter('heading_hold_max').value)
+        odom_ok = self._odom_rx is not None and now - self._odom_rx < ODOM_TIMEOUT
+        request_w = self._hold.update(msg.linear.x, msg.angular.z, self._yaw if odom_ok else None)
+        linear, angular = twist_to_duty_twist(msg.linear.x, request_w, m)
         # cmdv_mapper drives left = linear - angular, right = linear + angular
         left, right = linear - angular, linear + angular
-        now = self._now()
         kick_left = self._apply_kick('left', left, m, now)
         kick_right = self._apply_kick('right', right, m, now)
         if (kick_left, kick_right) != (left, right):

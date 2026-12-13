@@ -9,7 +9,7 @@
     (was 3 until 2026-12-11: a person standing < 1 m in front left the forward-only planner without a path after 3 back-ups),
     otherwise wait 5 s; then try again, practically forever (until the goal is cancelled or replaced).
   - W2 (2026-12-13): FORWARD ESCAPE. If the back-up is refused (tail already next to a wall), drive STRAIGHT ahead
-    0.4 m at 0.1 m/s (at most 3 times per goal), then plan again. Robot 13:33 + sim: after a right turn away from the
+    0.4 m at 0.15 m/s (was 0.1; D 2026-12-13) (at most 3 times per goal), then plan again. Robot 13:33 + sim: after a right turn away from the
     left wall the robot stopped at -25 deg; spinning on would scrape the rear corner, backing up at -25 deg pushes the
     tail into the wall -> every move refused. The nose already points away from the wall, so forward is free.
     Sim (RADAR_TRACTION_RECORD.md N3): that U-turn stuck -> 50/57/57 s; facing the wall stuck -> 37-38 s.
@@ -61,7 +61,7 @@
               <Sequence name="ForwardEscapeUpTo3Times">  <!-- W2 2026-12-13: back-up refused (wall behind the tail) -> drive STRAIGHT ahead 0.4 m, then re-plan -->
                 <ScriptCondition code="forwards &lt; 3"/>
                 <Script code="forwards := forwards + 1"/>
-                <DriveOnHeading dist_to_travel="0.4" speed="0.1" time_allowance="10.0"/>
+                <DriveOnHeading dist_to_travel="0.4" speed="0.15" time_allowance="10.0"/>  <!-- D 2026-12-13: 0.1 -> 0.15 m/s (inner-wheel floor ~0.13 m/s; sim wall cases 5/5, 49-107 s -> 51-98 s) -->
               </Sequence>
               <Wait wait_duration="5.0"/>
             </Fallback>

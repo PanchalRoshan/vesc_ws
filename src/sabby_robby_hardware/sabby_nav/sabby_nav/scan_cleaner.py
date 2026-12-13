@@ -140,7 +140,7 @@ def main():
             for t in (Time.from_msg(msg.header.stamp), Time()):      # exact time, else latest
                 try:
                     tf = self.buf.lookup_transform(self.odom_frame, msg.header.frame_id, t,
-                                                   Duration(seconds=0.05)).transform
+                                                   Duration(seconds=0.0)).transform   # 2026-12-13: was 0.05 - that wait never succeeds in rclpy (0 % exact poses, ~62 ms/scan -> 15.7/s); no wait: 89 % exact, 20/s (record N12)
                     q = tf.rotation
                     yaw = math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
                     return tf.translation.x, tf.translation.y, yaw

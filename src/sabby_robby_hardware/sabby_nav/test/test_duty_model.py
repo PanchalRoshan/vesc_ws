@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
-from sabby_nav.duty_model import DutyModel, speed_to_duty, twist_to_duty_twist  # noqa: E402
+from sabby_nav.duty_model import DutyModel, HeadingHold, speed_to_duty, twist_to_duty_twist  # noqa: E402
 
 
 def diamond_steer(x, y):
@@ -82,8 +82,6 @@ class DutyModelTest(unittest.TestCase):
         self.assertAlmostEqual(right, 0.18)
 
 
-if __name__ == '__main__':
-    unittest.main()
 
 
 class TestMinMovingSpeed(unittest.TestCase):
@@ -107,3 +105,50 @@ class TestMinMovingSpeed(unittest.TestCase):
 
     def test_off_by_default(self):
         self.assertEqual(DutyModel().min_moving_speed, 0.0)
+
+
+class TestHeadingHold(unittest.TestCase):
+    """2026-12-13: steer back to the start heading during a dead-straight request."""
+
+    def test_off_by_default(self):
+        h = HeadingHold()
+        self.assertEqual(h.update(-0.09, 0.0, 0.0), 0.0)
+        self.assertEqual(h.update(-0.09, 0.0, -0.2), 0.0)
+
+    def test_steers_back_both_directions(self):
+        for v in (-0.09, 0.10):
+            h = HeadingHold(gain=2.0)
+            self.assertEqual(h.update(v, 0.0, 1.0), 0.0)          # start heading remembered
+            self.assertAlmostEqual(h.update(v, 0.0, 0.95), 0.10)  # turned clockwise -> steer counter-clockwise
+            self.assertAlmostEqual(h.update(v, 0.0, 1.02), -0.04)
+
+    def test_correction_is_limited(self):
+        h = HeadingHold(gain=2.0, max_correction=0.15)
+        h.update(0.1, 0.0, 0.0)
+        self.assertAlmostEqual(h.update(0.1, 0.0, -1.0), 0.15)
+
+    def test_turn_request_passes_and_resets(self):
+        h = HeadingHold(gain=2.0)
+        h.update(0.1, 0.0, 0.0)
+        self.assertEqual(h.update(0.1, 0.3, -0.5), 0.3)          # real turn: unchanged
+        self.assertEqual(h.update(0.1, 0.0, -0.5), 0.0)          # new straight move starts from here
+        self.assertAlmostEqual(h.update(0.1, 0.0, -0.55), 0.10)
+
+    def test_standing_and_spinning_unchanged(self):
+        h = HeadingHold(gain=2.0)
+        self.assertEqual(h.update(0.0, 0.0, 0.3), 0.0)
+        self.assertEqual(h.update(0.0, 0.4, 0.3), 0.4)
+
+    def test_no_odometry_no_hold(self):
+        h = HeadingHold(gain=2.0)
+        h.update(0.1, 0.0, 0.0)
+        self.assertEqual(h.update(0.1, 0.0, None), 0.0)
+
+    def test_angle_wrap(self):
+        h = HeadingHold(gain=2.0)
+        h.update(0.1, 0.0, math.pi - 0.01)
+        self.assertAlmostEqual(h.update(0.1, 0.0, -math.pi + 0.01), -0.04)   # 0.02 rad past +-pi, not 6.26
+
+
+if __name__ == '__main__':
+    unittest.main()
