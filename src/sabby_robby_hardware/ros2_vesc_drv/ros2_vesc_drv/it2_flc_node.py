@@ -43,6 +43,14 @@ Phase-2 additions:
   * reduction_mode: 'absolute' (default, thesis eq. A.2) or 'proportional':
         d_final = d * max(0, 1 - Delta d / d_ref)
     which equals 'absolute' at |d| = d_ref (default 0.15 = thesis pedal).
+  * 2026-12-13 low-speed / speed-up slip gate (dry run 12-13, 4 Nav2 drives): on a normal
+    floor the radar reads only ~0.75 of the wheel speed at 0.17-0.30 m/s and lags ~0.4 s when
+    the robot speeds up -> fake slip 0.2-0.4 -> the controller would have cut up to 40 % of the
+    duty. Now slip counts only after the wheels have stayed above gate_wheel_omega (2.3 rad/s
+    = 0.33 m/s) for gate_hold_time (1.0 s); slip_deadband 0.02 -> 0.05 (radar noise at cruise).
+    Offline replay of the dry-run data (real code, 50 Hz): cuts > 0.005 duty 8.0 s -> 0 s,
+    biggest cut 40 % -> 11 % of the duty (T1: 43 % -> 11 %).
+    gate_wheel_omega 0, gate_hold_time 0, slip_deadband 0.02 = the previous behaviour.
 """
 
 import math
@@ -149,7 +157,9 @@ class IT2FLC(Node):
         # ---- scaling / safety (same as T1) ------------------------------
         self.declare_parameter("max_wheel_speed", 6.9)
         self.declare_parameter("duty_max", 1.0)
-        self.declare_parameter("slip_deadband", 0.02)
+        self.declare_parameter("slip_deadband", 0.05)      # 2026-12-13 (was 0.02): radar noise at cruise gave 2-5 % fake slip
+        self.declare_parameter("gate_wheel_omega", 2.3)   # rad/s (= 0.33 m/s): below this slip counts as 0 (2026-12-13)
+        self.declare_parameter("gate_hold_time", 1.0)     # s the wheels must stay above gate_wheel_omega first (2026-12-13)
         self.declare_parameter("input_timeout", 0.30)
         self.declare_parameter("dry_run", False)
         self.declare_parameter("control_rate", 50.0)
@@ -157,6 +167,7 @@ class IT2FLC(Node):
         self.declare_parameter("d_ref", 0.15)
 
         self._load_params()
+        self._t_above: Optional[float] = None    # when the wheels rose above gate_wheel_omega (2026-12-13 gate)
 
         self._s: Optional[float] = None
         self._t_s: Optional[float] = None
@@ -197,6 +208,8 @@ class IT2FLC(Node):
         self.max_w = float(g("max_wheel_speed").value)
         self.duty_max = float(g("duty_max").value)
         self.deadband = float(g("slip_deadband").value)
+        self.gate_w = float(g("gate_wheel_omega").value)
+        self.gate_hold = float(g("gate_hold_time").value)
         self.timeout = float(g("input_timeout").value)
         self.dry_run = bool(g("dry_run").value)
         self.control_rate = float(g("control_rate").value)
@@ -248,6 +261,17 @@ class IT2FLC(Node):
         if now - self._t_s > self.timeout:
             self.get_logger().warn("stale /slip_ratio; holding Delta d = 0.",
                                    throttle_duration_sec=2.0)
+            return 0.0
+
+        # 2026-12-13 low-speed / speed-up gate: the radar under-reads below ~0.33 m/s and lags
+        # ~0.4 s when the robot speeds up -> fake slip. Count slip only after the wheels have
+        # stayed above gate_wheel_omega for gate_hold_time.
+        if self._wheel_omega() < self.gate_w:
+            self._t_above = None
+            return 0.0
+        if self._t_above is None:
+            self._t_above = now
+        if now - self._t_above < self.gate_hold:
             return 0.0
 
         s = max(0.0, min(1.0, self._s))

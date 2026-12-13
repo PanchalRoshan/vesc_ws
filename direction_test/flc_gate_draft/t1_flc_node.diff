@@ -1,0 +1,63 @@
+--- /home/roshan/vesc_ws/src/sabby_robby_hardware/ros2_vesc_drv/ros2_vesc_drv/t1_flc_node.py	2026-11-24 17:08:40.098441641 +0100
++++ t1_flc_node.py	2026-12-13 14:35:49.086972425 +0100
+@@ -48,6 +48,14 @@
+     'proportional': the same relative cut at every speed,
+         d_final = d * max(0, 1 - Delta d / d_ref)
+     which equals 'absolute' at |d| = d_ref (default 0.15 = thesis pedal).
++  * 2026-12-13 low-speed / speed-up slip gate (dry run 12-13, 4 Nav2 drives): on a normal
++    floor the radar reads only ~0.75 of the wheel speed at 0.17-0.30 m/s and lags ~0.4 s when
++    the robot speeds up -> fake slip 0.2-0.4 -> the controller would have cut up to 40 % of the
++    duty. Now slip counts only after the wheels have stayed above gate_wheel_omega (2.3 rad/s
++    = 0.33 m/s) for gate_hold_time (1.0 s); slip_deadband 0.02 -> 0.05 (radar noise at cruise).
++    Offline replay of the dry-run data (real code, 50 Hz): cuts > 0.005 duty 8.0 s -> 0 s,
++    biggest cut 40 % -> 11 % of the duty (T1: 43 % -> 11 %).
++    gate_wheel_omega 0, gate_hold_time 0, slip_deadband 0.02 = the previous behaviour.
+ """
+ 
+ import math
+@@ -119,7 +127,9 @@
+         self.declare_parameter("max_wheel_speed", 40.0)  # rad/s -> normaliser
+         self.declare_parameter("duty_min", 0.0)      # clamp d_final floor
+         self.declare_parameter("duty_max", 1.0)      # clamp d_final ceiling
+-        self.declare_parameter("slip_deadband", 0.02)  # ignore |s| below this
++        self.declare_parameter("slip_deadband", 0.05)  # ignore |s| below this. 2026-12-13 (was 0.02): radar noise at cruise gave 2-5 % fake slip
++        self.declare_parameter("gate_wheel_omega", 2.3)   # rad/s (= 0.33 m/s): below this slip counts as 0 (2026-12-13)
++        self.declare_parameter("gate_hold_time", 1.0)     # s the wheels must stay above gate_wheel_omega first (2026-12-13)
+         self.declare_parameter("input_timeout", 0.30)  # s; stale-input guard
+         self.declare_parameter("dry_run", False)     # observe-only: never actuate
+         self.declare_parameter("control_rate", 50.0)  # Hz; delta_d publish rate
+@@ -127,6 +137,7 @@
+         self.declare_parameter("d_ref", 0.15)        # proportional: duty where both modes agree
+ 
+         self._load_params()
++        self._t_above: Optional[float] = None    # when the wheels rose above gate_wheel_omega (2026-12-13 gate)
+ 
+         # state
+         self._s: Optional[float] = None
+@@ -181,6 +192,8 @@
+         self.duty_min = float(g("duty_min").value)
+         self.duty_max = float(g("duty_max").value)
+         self.deadband = float(g("slip_deadband").value)
++        self.gate_w = float(g("gate_wheel_omega").value)
++        self.gate_hold = float(g("gate_hold_time").value)
+         self.timeout = float(g("input_timeout").value)
+         self.dry_run = bool(g("dry_run").value)
+         self.control_rate = float(g("control_rate").value)
+@@ -236,6 +249,17 @@
+                                    throttle_duration_sec=2.0)
+             return 0.0
+ 
++        # 2026-12-13 low-speed / speed-up gate: the radar under-reads below ~0.33 m/s and lags
++        # ~0.4 s when the robot speeds up -> fake slip. Count slip only after the wheels have
++        # stayed above gate_wheel_omega for gate_hold_time.
++        if self._wheel_omega() < self.gate_w:
++            self._t_above = None
++            return 0.0
++        if self._t_above is None:
++            self._t_above = now
++        if now - self._t_above < self.gate_hold:
++            return 0.0
++
+         s = max(0.0, min(1.0, self._s))
+         if s < self.deadband:
+             return 0.0  # negligible slip -> maintain (MA), no correction
