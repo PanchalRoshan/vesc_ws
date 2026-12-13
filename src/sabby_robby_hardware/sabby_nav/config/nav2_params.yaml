@@ -168,7 +168,7 @@ planner_server:
       tolerance: 0.25                    # [m] use a goal this close if the exact one is blocked
       allow_unknown: false
       max_planning_time: 2.0             # [s]
-      analytic_expansion_max_length: 12.0  # 2026-12-11 (default 3.0): one smooth curve to the goal from up to 12 m -> straight goal = straight path (was a 0.5-0.6 m swing)
+      analytic_expansion_max_length: 25.0  # 2026-12-13 (was 12.0; 2026-11 default 3.0): one straight line for corridor goals up to 25 m - Lattice has only 16 directions (0/26.6/45..), corridor is 6.8 deg -> 19.7 m goal zig-zagged +-21 deg; sim 59 s -> 50 s, U-turns unchanged
       analytic_expansion_max_cost: 50.0    # 2026-12-11 (default 200): that curve must stay out of the safety margin around people/walls (gaps = as before)
 
 behavior_server:
