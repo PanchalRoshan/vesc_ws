@@ -1,0 +1,849 @@
+[INFO] [launch]: All log files can be found below /home/roshan/.ros/log/2026-12-13-15-20-39-668113-Panchal-293742
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [controller_server-1]: process started with pid [294141]
+[INFO] [planner_server-2]: process started with pid [294142]
+[INFO] [behavior_server-3]: process started with pid [294143]
+[INFO] [bt_navigator-4]: process started with pid [294144]
+[INFO] [velocity_smoother-5]: process started with pid [294147]
+[INFO] [collision_monitor-6]: process started with pid [294148]
+[INFO] [lifecycle_manager-7]: process started with pid [294149]
+[INFO] [twist_to_duty-8]: process started with pid [294153]
+[planner_server-2] [INFO] [1797171641.323028975] [planner_server]: 
+[planner_server-2] 	planner_server lifecycle node launched. 
+[planner_server-2] 	Waiting on external lifecycle transitions to activate
+[planner_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1797171641.331857661] [planner_server]: Creating
+[collision_monitor-6] [INFO] [1797171641.470170094] [collision_monitor]: 
+[collision_monitor-6] 	collision_monitor lifecycle node launched. 
+[collision_monitor-6] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1797171641.531721495] [global_costmap.global_costmap]: 
+[planner_server-2] 	global_costmap lifecycle node launched. 
+[planner_server-2] 	Waiting on external lifecycle transitions to activate
+[planner_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1797171641.539519807] [global_costmap.global_costmap]: Creating Costmap
+[behavior_server-3] [INFO] [1797171641.656912842] [behavior_server]: 
+[behavior_server-3] 	behavior_server lifecycle node launched. 
+[behavior_server-3] 	Waiting on external lifecycle transitions to activate
+[behavior_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1797171641.709020531] [controller_server]: 
+[controller_server-1] 	controller_server lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-4] [INFO] [1797171641.736627130] [bt_navigator]: 
+[bt_navigator-4] 	bt_navigator lifecycle node launched. 
+[bt_navigator-4] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-7] [INFO] [1797171641.745148164] [lifecycle_manager_navigation]: Creating
+[bt_navigator-4] [INFO] [1797171641.748862135] [bt_navigator]: Creating
+[lifecycle_manager-7] [INFO] [1797171641.764145310] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[velocity_smoother-5] [INFO] [1797171641.772758046] [velocity_smoother]: 
+[velocity_smoother-5] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-5] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1797171641.790819802] [controller_server]: Creating controller server
+[controller_server-1] [INFO] [1797171642.104199340] [local_costmap.local_costmap]: 
+[controller_server-1] 	local_costmap lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1797171642.116933434] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-7] [INFO] [1797171642.233777094] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-7] [INFO] [1797171642.233922505] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-1] [INFO] [1797171642.237849912] [controller_server]: Configuring controller interface
+[controller_server-1] [INFO] [1797171642.237967246] [controller_server]: getting progress checker plugins..
+[controller_server-1] [INFO] [1797171642.238341457] [controller_server]: getting goal checker plugins..
+[controller_server-1] [INFO] [1797171642.238611256] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-1] [INFO] [1797171642.238711758] [local_costmap.local_costmap]: Configuring
+[controller_server-1] [INFO] [1797171642.346030550] [local_costmap.local_costmap]: Using plugin "static_layer"
+[controller_server-1] [INFO] [1797171642.382153225] [local_costmap.local_costmap]: Subscribing to the map topic (/clean_map) with transient local durability
+[controller_server-1] [INFO] [1797171642.416218433] [local_costmap.local_costmap]: Initialized plugin "static_layer"
+[controller_server-1] [INFO] [1797171642.416319634] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-1] [INFO] [1797171642.423956682] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-1] [INFO] [1797171642.460671474] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-1] [INFO] [1797171642.460813183] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-1] [INFO] [1797171642.477390594] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-1] [INFO] [1797171642.861007115] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::PoseProgressChecker
+[controller_server-1] [INFO] [1797171642.875699639] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-1] [INFO] [1797171642.881608734] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-1] [INFO] [1797171642.882331456] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-1] [INFO] [1797171642.895926348] [controller_server]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1797171642.944319437] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-7] [INFO] [1797171643.028231210] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-2] [INFO] [1797171643.035229975] [planner_server]: Configuring
+[planner_server-2] [INFO] [1797171643.035349264] [global_costmap.global_costmap]: Configuring
+[planner_server-2] [INFO] [1797171643.214431359] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-2] [INFO] [1797171643.290730389] [global_costmap.global_costmap]: Subscribing to the map topic (/clean_map) with transient local durability
+[planner_server-2] [INFO] [1797171643.323563940] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-2] [INFO] [1797171643.323694684] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-2] [INFO] [1797171643.343283249] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-2] [INFO] [1797171643.403527913] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-2] [INFO] [1797171643.403666129] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-2] [INFO] [1797171643.417558617] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[twist_to_duty-8] [INFO] [1797171643.465177791] [twist_to_duty]: twist_to_duty: /cmd_vel_phys (m/s, rad/s) -> /cmd_vel (duty fractions), speed_per_duty=6.5, kick_duty=0.04, min_moving_speed=0.0
+[planner_server-2] [INFO] [1797171644.135928539] [planner_server]: Created global planner plugin GridBased of type nav2_smac_planner::SmacPlannerLattice
+[planner_server-2] [INFO] [1797171644.136097416] [planner_server]: Configuring GridBased of type SmacPlannerLattice
+[planner_server-2] [INFO] [1797171644.148456041] [planner_server]: Even sized heuristic lookup table size set 400.000000, increasing size by 1 to make odd
+[planner_server-2] [INFO] [1797171645.105576392] [planner_server]: Configured plugin GridBased of type SmacPlannerLattice with maximum iterations 1000000, max on approach iterations 1000, and not allowing unknown traversal. Tolerance 0.25. Using motion model: State Lattice. State lattice file: /opt/ros/jazzy/share/nav2_smac_planner/sample_primitives/5cm_resolution/1m_turning_radius/diff/output.json.
+[planner_server-2] [INFO] [1797171645.105818603] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-7] [INFO] [1797171645.203052537] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-3] [INFO] [1797171645.204258983] [behavior_server]: Configuring
+[behavior_server-3] [INFO] [1797171645.233835257] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-3] [INFO] [1797171645.238823839] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-3] [INFO] [1797171645.245346633] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-3] [INFO] [1797171645.255993228] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-3] [INFO] [1797171645.316829731] [behavior_server]: Configuring spin
+[behavior_server-3] [INFO] [1797171645.351145322] [behavior_server]: Configuring backup
+[behavior_server-3] [INFO] [1797171645.406672460] [behavior_server]: Configuring drive_on_heading
+[behavior_server-3] [INFO] [1797171645.463495790] [behavior_server]: Configuring wait
+[lifecycle_manager-7] [INFO] [1797171645.499132786] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-4] [INFO] [1797171645.501437561] [bt_navigator]: Configuring
+[bt_navigator-4] [INFO] [1797171645.585872519] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-4] [WARN] [1797171645.598136858] [bt_navigator]: Error_code parameters were not set. Using default values of: follow_path_error_code compute_path_error_code
+[bt_navigator-4] Make sure these match your BT and there are not other sources of error codes youreported to your application
+[bt_navigator-4] [INFO] [1797171645.884992068] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[lifecycle_manager-7] [INFO] [1797171646.023849548] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-5] [INFO] [1797171646.025986633] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-7] [INFO] [1797171646.040531931] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[collision_monitor-6] [INFO] [1797171646.043751074] [collision_monitor]: Configuring
+[collision_monitor-6] [INFO] [1797171646.082327217] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-6] [INFO] [1797171646.109821093] [collision_monitor]: [SlowdownZone]: Creating Polygon
+[collision_monitor-6] [INFO] [1797171646.110447154] [collision_monitor]: [SlowdownZone]: Creating VelocityPolygon
+[collision_monitor-6] [INFO] [1797171646.126751624] [collision_monitor]: [StopZone]: Creating Polygon
+[collision_monitor-6] [INFO] [1797171646.126870634] [collision_monitor]: [StopZone]: Creating VelocityPolygon
+[lifecycle_manager-7] [INFO] [1797171646.183712472] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-1] [INFO] [1797171646.186147292] [controller_server]: Activating
+[controller_server-1] [INFO] [1797171646.186263160] [local_costmap.local_costmap]: Activating
+[controller_server-1] [INFO] [1797171646.186288442] [local_costmap.local_costmap]: Checking transform
+[controller_server-1] [INFO] [1797171646.186682419] [local_costmap.local_costmap]: start
+[controller_server-1] [INFO] [1797171646.398503502] [controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1797171646.398882533] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797171646.528895542] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-7] [INFO] [1797171646.529053594] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-2] [INFO] [1797171646.535976790] [planner_server]: Activating
+[planner_server-2] [INFO] [1797171646.536132328] [global_costmap.global_costmap]: Activating
+[planner_server-2] [INFO] [1797171646.536167179] [global_costmap.global_costmap]: Checking transform
+[planner_server-2] [INFO] [1797171646.536583435] [global_costmap.global_costmap]: start
+[planner_server-2] [WARN] [1797171647.538667240] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171647.538853927] [global_costmap.global_costmap]: Sensor origin at (19.33, 0.80) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [INFO] [1797171647.548379424] [planner_server]: Activating plugin GridBased of type SmacPlannerLattice
+[planner_server-2] [INFO] [1797171647.578101808] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797171647.701375376] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-7] [INFO] [1797171647.701515687] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-3] [INFO] [1797171647.702438506] [behavior_server]: Activating
+[behavior_server-3] [INFO] [1797171647.702601726] [behavior_server]: Activating spin
+[behavior_server-3] [INFO] [1797171647.702638951] [behavior_server]: Activating backup
+[behavior_server-3] [INFO] [1797171647.702659624] [behavior_server]: Activating drive_on_heading
+[behavior_server-3] [INFO] [1797171647.702681904] [behavior_server]: Activating wait
+[behavior_server-3] [INFO] [1797171647.702715707] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797171647.839885883] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-7] [INFO] [1797171647.840024239] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-4] [INFO] [1797171647.840810657] [bt_navigator]: Activating
+[controller_server-1] [WARN] [1797171648.190630589] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[bt_navigator-4] [INFO] [1797171648.436341929] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[planner_server-2] [WARN] [1797171648.538096368] [global_costmap.global_costmap]: Sensor origin at (19.33, 0.80) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[lifecycle_manager-7] [INFO] [1797171648.587062579] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-7] [INFO] [1797171648.587201145] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-5] [INFO] [1797171648.587883149] [velocity_smoother]: Activating
+[velocity_smoother-5] [INFO] [1797171648.588083594] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797171648.752882580] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-7] [INFO] [1797171648.753021286] [lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[collision_monitor-6] [INFO] [1797171648.757163247] [collision_monitor]: Activating
+[collision_monitor-6] [INFO] [1797171648.757817594] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797171648.933886722] [lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[lifecycle_manager-7] [INFO] [1797171648.934061396] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-7] [INFO] [1797171648.934092825] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[planner_server-2] [WARN] [1797171649.538767633] [global_costmap.global_costmap]: Sensor origin at (19.33, 0.80) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171650.189917611] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171650.539306134] [global_costmap.global_costmap]: Sensor origin at (19.33, 0.80) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171651.539860772] [global_costmap.global_costmap]: Sensor origin at (19.33, 0.80) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[bt_navigator-4] [INFO] [1797171651.967152244] [bt_navigator]: Begin navigating from current location (19.21, 0.79) to (19.55, 2.14)
+[controller_server-1] [WARN] [1797171652.189185862] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171652.538437708] [global_costmap.global_costmap]: Sensor origin at (19.33, 0.80) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171652.993796737] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171652.994177165] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171653.014276134] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797171653.537378034] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171653.537454930] [global_costmap.global_costmap]: Sensor origin at (19.33, 0.80) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171654.021081404] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171654.021243506] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171654.036485336] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171654.041091604] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171654.050955345] [behavior_server]: Running backup
+[controller_server-1] [WARN] [1797171654.188828901] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171654.537740760] [global_costmap.global_costmap]: Sensor origin at (19.32, 0.80) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171655.539237021] [global_costmap.global_costmap]: Sensor origin at (19.23, 0.79) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171656.187985648] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171656.540839165] [global_costmap.global_costmap]: Sensor origin at (19.14, 0.78) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171656.541055325] [global_costmap.global_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171657.538526898] [global_costmap.global_costmap]: Sensor origin at (19.05, 0.77) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171658.190116410] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171658.540314340] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171658.540430278] [global_costmap.global_costmap]: Sensor origin at (18.96, 0.76) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171659.542101997] [global_costmap.global_costmap]: Sensor origin at (18.88, 0.76) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171660.190917334] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171660.538845901] [global_costmap.global_costmap]: Sensor origin at (18.78, 0.75) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171661.545989515] [global_costmap.global_costmap]: Sensor origin at (18.70, 0.75) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171662.188332837] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171662.541329399] [global_costmap.global_costmap]: Sensor origin at (18.60, 0.75) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1797171663.257798637] [behavior_server]: backup completed successfully
+[planner_server-2] [WARN] [1797171663.537776349] [global_costmap.global_costmap]: Sensor origin at (18.51, 0.75) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171664.189412671] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171664.279674528] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171664.279872878] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171664.297111552] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797171664.538087992] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171664.538212938] [global_costmap.global_costmap]: Sensor origin at (18.50, 0.75) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[twist_to_duty-8] [WARN] [1797171664.850058014] [twist_to_duty]: no command received - sent zero duty
+[planner_server-2] [WARN] [1797171665.308790421] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171665.309053165] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171665.321822530] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171665.323858345] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171665.335866994] [behavior_server]: Running backup
+[planner_server-2] [WARN] [1797171665.538817850] [global_costmap.global_costmap]: Sensor origin at (18.50, 0.75) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171666.189830073] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171666.539766388] [global_costmap.global_costmap]: Sensor origin at (18.43, 0.75) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171666.539915150] [global_costmap.global_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171667.540826466] [global_costmap.global_costmap]: Sensor origin at (18.35, 0.76) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171668.193342875] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171668.540011719] [global_costmap.global_costmap]: Sensor origin at (18.25, 0.76) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171669.540083685] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171669.540191241] [global_costmap.global_costmap]: Sensor origin at (18.17, 0.77) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171670.188473433] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171670.538433429] [global_costmap.global_costmap]: Sensor origin at (18.07, 0.78) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171671.540603588] [global_costmap.global_costmap]: Sensor origin at (17.98, 0.79) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171672.188027779] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171672.542677578] [global_costmap.global_costmap]: Sensor origin at (17.89, 0.80) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171673.537512970] [global_costmap.global_costmap]: Sensor origin at (17.81, 0.81) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171674.188132773] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171674.540879040] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171674.540985688] [global_costmap.global_costmap]: Sensor origin at (17.73, 0.82) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1797171674.558824373] [behavior_server]: backup completed successfully
+[planner_server-2] [WARN] [1797171675.541058447] [global_costmap.global_costmap]: Sensor origin at (17.69, 0.83) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171675.575965602] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171675.576205228] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171675.592433992] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1797171676.189303917] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[twist_to_duty-8] [WARN] [1797171676.199915384] [twist_to_duty]: no command received - sent zero duty
+[planner_server-2] [WARN] [1797171676.537483238] [global_costmap.global_costmap]: Sensor origin at (17.69, 0.83) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171676.537669157] [global_costmap.global_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171676.605872638] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171676.606086982] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171676.626890656] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171676.636215429] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171676.651410187] [behavior_server]: Running backup
+[planner_server-2] [WARN] [1797171677.538742755] [global_costmap.global_costmap]: Sensor origin at (17.66, 0.83) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171678.188190485] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171678.539957227] [global_costmap.global_costmap]: Sensor origin at (17.56, 0.85) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171679.537471142] [global_costmap.global_costmap]: Sensor origin at (17.47, 0.87) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171680.195140292] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171680.543241256] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171680.543315777] [global_costmap.global_costmap]: Sensor origin at (17.39, 0.89) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171681.538318891] [global_costmap.global_costmap]: Sensor origin at (17.30, 0.91) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171682.190282259] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171682.538770499] [global_costmap.global_costmap]: Sensor origin at (17.20, 0.94) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171683.540424435] [global_costmap.global_costmap]: Sensor origin at (17.13, 0.96) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171684.190232284] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171684.538592227] [global_costmap.global_costmap]: Sensor origin at (17.05, 0.98) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171685.537915414] [global_costmap.global_costmap]: Sensor origin at (16.96, 1.01) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1797171685.857227222] [behavior_server]: backup completed successfully
+[controller_server-1] [WARN] [1797171686.191342954] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171686.541302134] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171686.541439304] [global_costmap.global_costmap]: Sensor origin at (16.89, 1.04) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171686.541605387] [global_costmap.global_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171686.873950284] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171686.874104355] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171686.893642847] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[twist_to_duty-8] [WARN] [1797171687.452850388] [twist_to_duty]: no command received - sent zero duty
+[planner_server-2] [WARN] [1797171687.539381170] [global_costmap.global_costmap]: Sensor origin at (16.89, 1.04) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171687.905068351] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171687.905249800] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171687.921219801] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171687.933828740] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171687.949666950] [behavior_server]: Running backup
+[controller_server-1] [WARN] [1797171688.189151664] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171688.539886718] [global_costmap.global_costmap]: Sensor origin at (16.89, 1.04) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171689.539877119] [global_costmap.global_costmap]: Sensor origin at (16.84, 1.05) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171690.193083619] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171690.538187201] [global_costmap.global_costmap]: Sensor origin at (16.75, 1.09) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171691.545949593] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171691.546060152] [global_costmap.global_costmap]: Sensor origin at (16.67, 1.12) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171692.187905371] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171692.537679199] [global_costmap.global_costmap]: Sensor origin at (16.57, 1.16) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171693.539610865] [global_costmap.global_costmap]: Sensor origin at (16.49, 1.19) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171694.190082235] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171694.537515881] [global_costmap.global_costmap]: Sensor origin at (16.38, 1.24) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171695.542729555] [global_costmap.global_costmap]: Sensor origin at (16.30, 1.28) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171696.187996607] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171696.537607222] [global_costmap.global_costmap]: Sensor origin at (16.22, 1.32) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171696.537755705] [global_costmap.global_costmap]: Can't update static costmap layer, no map received
+[behavior_server-3] [INFO] [1797171697.152894799] [behavior_server]: backup completed successfully
+[planner_server-2] [WARN] [1797171697.539917584] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171697.540032963] [global_costmap.global_costmap]: Sensor origin at (16.15, 1.36) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171698.178919212] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171698.179166033] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [WARN] [1797171698.188323676] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [INFO] [1797171698.196071494] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797171698.537855651] [global_costmap.global_costmap]: Sensor origin at (16.14, 1.36) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[twist_to_duty-8] [WARN] [1797171698.745166261] [twist_to_duty]: no command received - sent zero duty
+[planner_server-2] [WARN] [1797171699.212146264] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171699.212367453] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171699.230138043] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171699.235963609] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171699.254183351] [behavior_server]: Running backup
+[planner_server-2] [WARN] [1797171699.537769124] [global_costmap.global_costmap]: Sensor origin at (16.14, 1.36) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171700.188511425] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171700.538189861] [global_costmap.global_costmap]: Sensor origin at (16.08, 1.40) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171701.538629529] [global_costmap.global_costmap]: Sensor origin at (16.00, 1.44) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171702.188893559] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171702.539961568] [global_costmap.global_costmap]: Sensor origin at (15.96, 1.47) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171703.537877095] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171703.538035496] [global_costmap.global_costmap]: Sensor origin at (15.91, 1.50) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171704.190041383] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171704.537924753] [global_costmap.global_costmap]: Sensor origin at (15.80, 1.56) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171705.540368613] [global_costmap.global_costmap]: Sensor origin at (15.71, 1.62) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171706.189631402] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171706.540722744] [global_costmap.global_costmap]: Sensor origin at (15.63, 1.67) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171706.540893856] [global_costmap.global_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171707.538256181] [global_costmap.global_costmap]: Sensor origin at (15.55, 1.73) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171708.189665281] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[behavior_server-3] [INFO] [1797171708.455012882] [behavior_server]: backup completed successfully
+[planner_server-2] [WARN] [1797171708.541897279] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171708.542003229] [global_costmap.global_costmap]: Sensor origin at (15.48, 1.78) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171709.481999967] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171709.482184000] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171709.494477186] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797171709.538083338] [global_costmap.global_costmap]: Sensor origin at (15.44, 1.81) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[twist_to_duty-8] [WARN] [1797171710.052656984] [twist_to_duty]: no command received - sent zero duty
+[controller_server-1] [WARN] [1797171710.187877214] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171710.499906029] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171710.500217244] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171710.518735770] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171710.524043390] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171710.528213498] [behavior_server]: Running backup
+[planner_server-2] [WARN] [1797171710.537479116] [global_costmap.global_costmap]: Sensor origin at (15.44, 1.81) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171711.537825723] [global_costmap.global_costmap]: Sensor origin at (15.40, 1.85) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171712.187938221] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171712.538610380] [global_costmap.global_costmap]: Sensor origin at (15.33, 1.90) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171713.541877564] [global_costmap.global_costmap]: Sensor origin at (15.26, 1.95) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171714.188199199] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171714.537748306] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171714.537846643] [global_costmap.global_costmap]: Sensor origin at (15.19, 2.01) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171715.538965574] [global_costmap.global_costmap]: Sensor origin at (15.12, 2.08) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171716.189040507] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171716.541358002] [global_costmap.global_costmap]: Sensor origin at (15.05, 2.13) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171716.541496219] [global_costmap.global_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171717.537482071] [global_costmap.global_costmap]: Sensor origin at (14.99, 2.20) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171718.188122796] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171718.537431514] [global_costmap.global_costmap]: Sensor origin at (14.92, 2.26) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171719.538264457] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171719.538412521] [global_costmap.global_costmap]: Sensor origin at (14.86, 2.32) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1797171719.730021617] [behavior_server]: backup completed successfully
+[controller_server-1] [WARN] [1797171720.187931454] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171720.537735840] [global_costmap.global_costmap]: Sensor origin at (14.83, 2.36) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171720.743912378] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171720.744097459] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171720.763344853] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[twist_to_duty-8] [WARN] [1797171721.308956451] [twist_to_duty]: no command received - sent zero duty
+[planner_server-2] [WARN] [1797171721.539169150] [global_costmap.global_costmap]: Sensor origin at (14.83, 2.36) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171721.766243932] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171721.766429501] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171721.784813722] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171721.789245667] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171721.791375839] [behavior_server]: Running drive_on_heading
+[controller_server-1] [WARN] [1797171722.187969556] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171722.537479073] [global_costmap.global_costmap]: Sensor origin at (14.85, 2.33) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171723.539515893] [global_costmap.global_costmap]: Sensor origin at (14.92, 2.26) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171724.192980332] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171724.537722946] [global_costmap.global_costmap]: Sensor origin at (14.98, 2.19) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171725.540024752] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171725.540268500] [global_costmap.global_costmap]: Sensor origin at (15.06, 2.12) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1797171726.091903535] [behavior_server]: drive_on_heading completed successfully
+[controller_server-1] [WARN] [1797171726.188175081] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171726.538458030] [global_costmap.global_costmap]: Sensor origin at (15.12, 2.05) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171726.538633473] [global_costmap.global_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171727.103492128] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171727.103636979] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171727.126131245] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797171727.537582745] [global_costmap.global_costmap]: Sensor origin at (15.12, 2.05) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[twist_to_duty-8] [WARN] [1797171727.693444837] [twist_to_duty]: no command received - sent zero duty
+[planner_server-2] [WARN] [1797171728.128932010] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171728.129024061] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171728.143031722] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171728.143645631] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171728.144572011] [behavior_server]: Running drive_on_heading
+[controller_server-1] [WARN] [1797171728.187888812] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171728.537361111] [global_costmap.global_costmap]: Sensor origin at (15.12, 2.05) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171729.537797739] [global_costmap.global_costmap]: Sensor origin at (15.19, 1.98) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171730.188112821] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171730.537389286] [global_costmap.global_costmap]: Sensor origin at (15.26, 1.91) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171731.537623939] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171731.537722975] [global_costmap.global_costmap]: Sensor origin at (15.33, 1.84) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171732.187876866] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[behavior_server-3] [INFO] [1797171732.444982820] [behavior_server]: drive_on_heading completed successfully
+[planner_server-2] [WARN] [1797171732.537404485] [global_costmap.global_costmap]: Sensor origin at (15.41, 1.77) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171733.464204296] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171733.464295789] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171733.482904761] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797171733.537555474] [global_costmap.global_costmap]: Sensor origin at (15.42, 1.75) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[twist_to_duty-8] [WARN] [1797171734.043729094] [twist_to_duty]: no command received - sent zero duty
+[controller_server-1] [WARN] [1797171734.187963315] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171734.484198155] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171734.484373458] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171734.503663876] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171734.504348883] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171734.505359004] [behavior_server]: Running drive_on_heading
+[planner_server-2] [WARN] [1797171734.537413202] [global_costmap.global_costmap]: Sensor origin at (15.42, 1.75) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171735.537626987] [global_costmap.global_costmap]: Sensor origin at (15.47, 1.71) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171736.187920012] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171736.537488144] [global_costmap.global_costmap]: Sensor origin at (15.54, 1.63) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171736.537625593] [global_costmap.global_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171737.537499185] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171737.537677701] [global_costmap.global_costmap]: Sensor origin at (15.61, 1.57) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171738.187956413] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171738.537405607] [global_costmap.global_costmap]: Sensor origin at (15.69, 1.50) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1797171738.805818450] [behavior_server]: drive_on_heading completed successfully
+[planner_server-2] [WARN] [1797171739.537408134] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171739.824291315] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171739.824378198] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171739.843064067] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1797171740.188037107] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[twist_to_duty-8] [WARN] [1797171740.393468938] [twist_to_duty]: no command received - sent zero duty
+[planner_server-2] [WARN] [1797171740.537356678] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171740.844127773] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171740.844225063] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171740.863125765] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171740.863928944] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171740.865194965] [behavior_server]: Running wait
+[planner_server-2] [WARN] [1797171741.537377301] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171742.188000831] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171742.537413572] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171743.537424215] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171743.537565296] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171744.187902828] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171744.537354474] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171745.537407169] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1797171745.865633502] [behavior_server]: wait completed successfully
+[controller_server-1] [WARN] [1797171746.187920847] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171746.537377663] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171746.537464686] [global_costmap.global_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171746.885760593] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171746.885925210] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171746.902649016] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797171747.537351513] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171747.903382327] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171747.903455870] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171747.923373118] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171747.924186634] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171747.925285594] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1797171748.187824409] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171748.537359240] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171749.537355936] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171749.537392673] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171750.187872277] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171750.537375682] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171751.537381185] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171752.187721040] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171752.537354144] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1797171752.925502505] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797171753.537375088] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171753.943126704] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171753.943205765] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171753.962798389] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1797171754.187957788] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171754.537369077] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171754.537405744] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171754.963989047] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171754.964088362] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171754.983516509] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171754.984457277] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171754.985747742] [behavior_server]: Running wait
+[planner_server-2] [WARN] [1797171755.537359088] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171756.187776477] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171756.537337300] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171756.537389401] [global_costmap.global_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171757.537349597] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171758.187829359] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171758.537377892] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171759.537388170] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171759.537476520] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1797171759.986196300] [behavior_server]: wait completed successfully
+[controller_server-1] [WARN] [1797171760.188016560] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171760.537403691] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171761.003306697] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171761.003488844] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171761.023004504] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797171761.537387017] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171762.024235205] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171762.024378799] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171762.043120752] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171762.043718807] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171762.044713283] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1797171762.187927131] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171762.537409528] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171763.539725505] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171764.187789106] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171764.537392192] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171764.537458053] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171765.537412059] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171766.187906086] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171766.537754598] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171766.537825767] [global_costmap.global_costmap]: Can't update static costmap layer, no map received
+[behavior_server-3] [INFO] [1797171767.044948104] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797171767.537363035] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171768.063053560] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171768.063137021] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171768.082789640] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1797171768.187925092] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171768.537363216] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171769.083800992] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171769.083872510] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171769.103057958] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171769.103983501] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171769.105217115] [behavior_server]: Running wait
+[planner_server-2] [WARN] [1797171769.537365846] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171770.187804078] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171770.537357304] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171770.537398860] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171771.537365807] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171772.188366060] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171772.537349100] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171773.537376327] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1797171774.105521894] [behavior_server]: wait completed successfully
+[controller_server-1] [WARN] [1797171774.187761139] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171774.537355995] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171775.123064590] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171775.123153289] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171775.142727895] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797171775.537344816] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171776.143551885] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171776.143628013] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171776.162784198] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171776.163211629] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171776.163935608] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1797171776.187773842] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171776.537329240] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171776.537364021] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171776.537394542] [global_costmap.global_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171777.537369471] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171778.187814494] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171778.537363190] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171779.537357192] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171780.187770581] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171780.537355876] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1797171781.164187702] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797171781.537346672] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171781.537380476] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171782.183270710] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171782.183399499] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [WARN] [1797171782.187957369] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [INFO] [1797171782.202668059] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797171782.537372043] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171783.203360700] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171783.203432287] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171783.222709020] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171783.223237791] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171783.224057663] [behavior_server]: Running wait
+[planner_server-2] [WARN] [1797171783.537356629] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171784.187743976] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171784.537361542] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171785.537357240] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171786.187748781] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171786.537353290] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171786.537388979] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171786.537427252] [global_costmap.global_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171787.537346409] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171788.187711066] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[behavior_server-3] [INFO] [1797171788.224356386] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797171788.537400434] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171789.243034335] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171789.243159840] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171789.262713705] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797171789.537363598] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171790.187856489] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171790.263435213] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171790.263516858] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171790.282715437] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171790.283175694] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171790.283663469] [behavior_server]: Running wait
+[planner_server-2] [WARN] [1797171790.537353235] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171791.537350838] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171792.188128896] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171792.537350399] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171792.537383085] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171793.537358763] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171794.187778677] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171794.537356026] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1797171795.283842735] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797171795.537354828] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171796.187780682] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171796.303165974] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171796.303254045] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171796.322782068] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797171796.537342738] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171796.537390859] [global_costmap.global_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171797.323663326] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171797.323730514] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171797.342715797] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171797.343280118] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171797.343958142] [behavior_server]: Running wait
+[planner_server-2] [WARN] [1797171797.537350626] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171798.187773831] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171798.537342034] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171798.537384708] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171799.537375281] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171800.187712445] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171800.537383178] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171801.537356298] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171802.187718748] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[behavior_server-3] [INFO] [1797171802.344162731] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797171802.537388157] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171803.363035165] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171803.363209280] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171803.382662504] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797171803.537348222] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171803.537381187] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171804.187874176] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171804.383470240] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171804.383556495] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171804.402716453] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171804.403328266] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171804.404120202] [behavior_server]: Running wait
+[planner_server-2] [WARN] [1797171804.537359554] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171805.537351263] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171806.187843977] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171806.537382227] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171806.537457377] [global_costmap.global_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171807.537419270] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171808.187932591] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171808.537405192] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171808.537461414] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1797171809.404415764] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797171809.537407809] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171810.187940410] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171810.423216073] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171810.423356595] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171810.442969896] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797171810.537384308] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171811.444752016] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171811.444861318] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171811.463253647] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171811.464194554] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171811.465058147] [behavior_server]: Running wait
+[planner_server-2] [WARN] [1797171811.537418500] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171812.188030794] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171812.537396402] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171813.537363691] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171814.187850973] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171814.537376800] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171814.537421499] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171815.537359950] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171816.187863997] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[behavior_server-3] [INFO] [1797171816.465288026] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797171816.537356093] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171816.537412804] [global_costmap.global_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171817.483462785] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171817.483573415] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171817.502817742] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797171817.537353566] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171818.187717165] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171818.503779313] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171818.503847269] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171818.522869780] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171818.523233446] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171818.523761170] [behavior_server]: Running wait
+[planner_server-2] [WARN] [1797171818.537367664] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171819.537458591] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171819.537565799] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171820.188002177] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171820.537443642] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171821.537379526] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171822.187971377] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171822.537389865] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1797171823.524013295] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797171823.537381071] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171824.187890931] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171824.537410552] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171824.543583792] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171824.543740377] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171824.562973251] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797171825.537381858] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171825.537437173] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171825.564439869] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171825.564713299] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171825.582988783] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171825.583625181] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171825.584506374] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1797171826.187981678] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171826.537399752] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171826.537497461] [global_costmap.global_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171827.537381541] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171828.187985276] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171828.537381281] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171829.537379279] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171830.187851296] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171830.537403540] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171830.537467445] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1797171830.585099362] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797171831.537361804] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171831.604064911] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171831.604159337] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171831.622980984] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1797171832.187990829] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171832.537338858] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171832.624115944] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171832.624184528] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171832.642682668] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171832.643159338] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171832.643792104] [behavior_server]: Running wait
+[planner_server-2] [WARN] [1797171833.537378772] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171834.187758047] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171834.537359324] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171835.537419219] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171836.187847527] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171836.537401942] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171836.537476463] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171836.538111673] [global_costmap.global_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171837.537361829] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1797171837.644012869] [behavior_server]: wait completed successfully
+[controller_server-1] [WARN] [1797171838.187702210] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171838.537359923] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171838.662926407] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171838.663004211] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171838.682641818] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797171839.537356344] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171839.683612950] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171839.683765904] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171839.702957642] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171839.703811387] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171839.705582224] [behavior_server]: Running wait
+[controller_server-1] [WARN] [1797171840.187711604] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171840.537384964] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171841.537359390] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171842.187744267] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171842.537339336] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171842.537375514] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171843.537357419] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171844.187861520] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171844.537359162] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1797171844.705911485] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797171845.537351060] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171845.723156944] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171845.723233630] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797171845.742743219] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1797171846.187856073] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171846.537350224] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171846.537400021] [global_costmap.global_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171846.743682593] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [WARN] [1797171846.743748454] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797171846.763249940] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797171846.764853227] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797171846.766056041] [behavior_server]: Running wait
+[planner_server-2] [WARN] [1797171847.537340731] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171847.537374465] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171848.187793925] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171848.537365603] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171849.537350179] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [WARN] [1797171850.187797509] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171850.537379247] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171851.537348183] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[behavior_server-3] [INFO] [1797171851.766345244] [behavior_server]: wait completed successfully
+[bt_navigator-4] [ERROR] [1797171851.983469280] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for compute_path_to_pose in node halt!
+[bt_navigator-4] [INFO] [1797171851.983791529] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-4] [INFO] [1797171851.984047709] [bt_navigator]: Goal canceled
+[controller_server-1] [WARN] [1797171852.187897557] [local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-2] [WARN] [1797171852.537346108] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[planner_server-2] [WARN] [1797171852.784108599] [planner_server]: GridBased plugin failed to plan from (0.00, 0.00) to (19.55, 2.14): "Costmap timed out waiting for update"
+[planner_server-2] [INFO] [1797171852.784184727] [planner_server]: [compute_path_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[planner_server-2] [WARN] [1797171853.537344943] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-2] [WARN] [1797171853.537377628] [global_costmap.global_costmap]: Sensor origin at (15.73, 1.46) is out of map bounds (0.00, 0.00) to (4.98, 4.98). The costmap cannot raytrace for it.
+[controller_server-1] [INFO] [1797171854.040421343] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-1] [INFO] [1797171854.040632824] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-1] [INFO] [1797171854.040733396] [controller_server]: Deactivating
+[controller_server-1] [INFO] [1797171854.040759726] [controller_server]: Deactivating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1797171854.040796812] [local_costmap.local_costmap]: Deactivating
+[planner_server-2] [INFO] [1797171854.050687099] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-2] [INFO] [1797171854.050804084] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-2] [INFO] [1797171854.050892713] [planner_server]: Deactivating
+[planner_server-2] [INFO] [1797171854.051530298] [global_costmap.global_costmap]: Deactivating
+[behavior_server-3] [INFO] [1797171854.059851033] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-3] [INFO] [1797171854.060032691] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-3] [INFO] [1797171854.060124463] [behavior_server]: Deactivating
+[behavior_server-3] [INFO] [1797171854.060175447] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[bt_navigator-4] [INFO] [1797171854.069857048] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-4] [INFO] [1797171854.069986255] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-4] [INFO] [1797171854.070097233] [bt_navigator]: Deactivating
+[bt_navigator-4] [INFO] [1797171854.070136135] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[behavior_server-3] [INFO] [1797171854.070690190] [behavior_server]: Cleaning up
+[velocity_smoother-5] [INFO] [1797171854.076052847] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-5] [INFO] [1797171854.076309515] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-5] [INFO] [1797171854.076413859] [velocity_smoother]: Deactivating
+[velocity_smoother-5] [INFO] [1797171854.076450666] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[bt_navigator-4] [INFO] [1797171854.082424159] [bt_navigator]: Cleaning up
+[collision_monitor-6] [INFO] [1797171854.084458788] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[collision_monitor-6] [INFO] [1797171854.084664542] [collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[collision_monitor-6] [INFO] [1797171854.084749819] [collision_monitor]: Deactivating
+[collision_monitor-6] [INFO] [1797171854.084782714] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[velocity_smoother-5] [INFO] [1797171854.088139657] [velocity_smoother]: Cleaning up
+[velocity_smoother-5] [INFO] [1797171854.088271867] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797171854.091997784] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-7] [INFO] [1797171854.092150528] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-7] [INFO] [1797171854.092208147] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[velocity_smoother-5] [INFO] [1797171854.094769872] [velocity_smoother]: Destroying
+[collision_monitor-6] [INFO] [1797171854.096977778] [collision_monitor]: Cleaning up
+[collision_monitor-6] [INFO] [1797171854.097512068] [collision_monitor]: [SlowdownZone]: Destroying VelocityPolygon
+[collision_monitor-6] [INFO] [1797171854.097535395] [collision_monitor]: [SlowdownZone]: Destroying Polygon
+[collision_monitor-6] [INFO] [1797171854.097575554] [collision_monitor]: [StopZone]: Destroying VelocityPolygon
+[collision_monitor-6] [INFO] [1797171854.097588474] [collision_monitor]: [StopZone]: Destroying Polygon
+[collision_monitor-6] [INFO] [1797171854.097604189] [collision_monitor]: [scan]: Destroying Scan
+[behavior_server-3] [INFO] [1797171854.097856387] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[collision_monitor-6] [INFO] [1797171854.113177218] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[collision_monitor-6] [INFO] [1797171854.136132099] [collision_monitor]: Destroying
+[behavior_server-3] [INFO] [1797171854.145444866] [behavior_server]: Destroying
+[controller_server-1] [INFO] [1797171854.187853252] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-1] [INFO] [1797171854.198800455] [controller_server]: Cleaning up
+[controller_server-1] [INFO] [1797171854.198903611] [controller_server]: Cleaning up controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1797171854.199066761] [local_costmap.local_costmap]: Cleaning up
+[lifecycle_manager-7] [INFO] [1797171854.207343425] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[twist_to_duty-8] Traceback (most recent call last):
+[twist_to_duty-8]   File "/home/roshan/vesc_ws/install/sabby_nav/lib/sabby_nav/twist_to_duty", line 33, in <module>
+[twist_to_duty-8]     sys.exit(load_entry_point('sabby-nav==0.1.0', 'console_scripts', 'twist_to_duty')())
+[twist_to_duty-8]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[twist_to_duty-8]   File "/home/roshan/vesc_ws/install/sabby_nav/lib/python3.12/site-packages/sabby_nav/twist_to_duty.py", line 215, in main
+[twist_to_duty-8]     rclpy.spin(node)
+[twist_to_duty-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[twist_to_duty-8]     executor.spin_once()
+[twist_to_duty-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+[twist_to_duty-8]     self._spin_once_impl(timeout_sec)
+[twist_to_duty-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 915, in _spin_once_impl
+[twist_to_duty-8]     handler, entity, node = self.wait_for_ready_callbacks(
+[twist_to_duty-8]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[twist_to_duty-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+[twist_to_duty-8]     return next(self._cb_iter)
+[twist_to_duty-8]            ^^^^^^^^^^^^^^^^^^^
+[twist_to_duty-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 765, in _wait_for_ready_callbacks
+[twist_to_duty-8]     wait_set = _rclpy.WaitSet(
+[twist_to_duty-8]                ^^^^^^^^^^^^^^^
+[twist_to_duty-8] rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130
+[INFO] [velocity_smoother-5]: process has finished cleanly [pid 294147]
+[controller_server-1] [INFO] [1797171854.265575084] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-1] [INFO] [1797171854.270594260] [local_costmap.local_costmap]: Destroying
+[bt_navigator-4] [INFO] [1797171854.285522651] [bt_navigator]: Completed Cleaning up
+[bt_navigator-4] [INFO] [1797171854.285675883] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [collision_monitor-6]: process has finished cleanly [pid 294148]
+[controller_server-1] [INFO] [1797171854.294943811] [controller_server]: Destroying
+[INFO] [behavior_server-3]: process has finished cleanly [pid 294143]
+[bt_navigator-4] [INFO] [1797171854.309202698] [bt_navigator]: Destroying
+[INFO] [lifecycle_manager-7]: process has finished cleanly [pid 294149]
+[INFO] [controller_server-1]: process has finished cleanly [pid 294141]
+[INFO] [bt_navigator-4]: process has finished cleanly [pid 294144]
+[ERROR] [twist_to_duty-8]: process has died [pid 294153, exit code 1, cmd '/home/roshan/vesc_ws/install/sabby_nav/lib/sabby_nav/twist_to_duty --ros-args -r __node:=twist_to_duty --params-file /home/roshan/vesc_ws/install/sabby_nav/share/sabby_nav/config/twist_to_duty.yaml'].
+[planner_server-2] [INFO] [1797171854.537413343] [planner_server]: Deactivating plugin GridBased of type SmacPlannerLattice
+[planner_server-2] [INFO] [1797171854.537463419] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-2] [INFO] [1797171854.547708712] [planner_server]: Cleaning up
+[planner_server-2] [INFO] [1797171854.552140519] [global_costmap.global_costmap]: Cleaning up
+[planner_server-2] [INFO] [1797171854.556202444] [planner_server]: Cleaning up plugin GridBased of type SmacPlannerLattice
+[planner_server-2] [INFO] [1797171854.556420560] [planner_server]: Destroying plugin GridBased of type SmacPlannerLattice
+[planner_server-2] [INFO] [1797171854.562935955] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-2] [INFO] [1797171854.568811600] [global_costmap.global_costmap]: Destroying
+[planner_server-2] [INFO] [1797171854.574676978] [planner_server]: Destroying
+[INFO] [planner_server-2]: process has finished cleanly [pid 294142]

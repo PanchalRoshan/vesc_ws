@@ -12,7 +12,7 @@ bt_navigator:
     robot_base_frame: base_footprint
     odom_topic: /odom
     transform_tolerance: 0.5          # odom TF is published at only 10 Hz
-    default_server_timeout: 20
+    default_server_timeout: 200       # [ms] 2026-12-13 W2 (was 20): under CPU load one slow clear-costmap reply made the WHOLE goal fail ("Goal failed", sim 2 of 77 runs)
     navigators: ["navigate_to_pose", "navigate_through_poses"]
     navigate_to_pose:
       plugin: "nav2_bt_navigator::NavigateToPoseNavigator"
@@ -162,6 +162,7 @@ planner_server:
       # 2026-12-12 (was SmacPlannerHybrid = car-like, no turning on the spot): Lattice with diff-drive moves = curves (1 m radius) AND turning on the spot
       plugin: "nav2_smac_planner::SmacPlannerLattice"
       lattice_filepath: "/opt/ros/jazzy/share/nav2_smac_planner/sample_primitives/5cm_resolution/1m_turning_radius/diff/output.json"   # same file on NUC + laptop (md5 checked)
+      rotation_penalty: 1.0              # 2026-12-13 W2 (default 5.0): planner less shy of turning on the spot (sim: diagonal 98 -> 30 s, goal beside 51 -> 29 s)
       allow_reverse_expansion: false     # forward only, no reversing in plans
       motion_model_for_search: "DUBIN"   # Hybrid only (unused by Lattice, kept for switching back)
       minimum_turning_radius: 0.90      # Hybrid only (Lattice: 1 m from the file) [m] 2026-11-30 (was 0.50): real tightest curve 0.73-0.91 m at 0.18 m/s + 0.30 rad/s (uturn_ramp_test 29 Nov)
@@ -178,7 +179,9 @@ behavior_server:
     local_footprint_topic: local_costmap/published_footprint
     global_footprint_topic: global_costmap/published_footprint
     cycle_frequency: 10.0
-    behavior_plugins: ["spin", "backup", "wait"]
+    behavior_plugins: ["spin", "backup", "drive_on_heading", "wait"]   # 2026-12-13 W2: + drive_on_heading (forward escape in the behavior tree)
+    drive_on_heading:                  # 2026-12-13 W2: back-up refused next to a wall -> drive straight ahead 0.4 m (navigate_to_pose_no_spin.xml)
+      plugin: "nav2_behaviors::DriveOnHeading"
     spin:
       plugin: "nav2_behaviors::Spin"
     backup:
@@ -274,8 +277,8 @@ collision_monitor:
         linear_max: 0.21
         theta_min: -2.0
         theta_max: -0.15
-      forward:
-        points: "[[1.5, 0.5], [1.5, -0.5], [0.17, -0.5], [0.17, 0.5]]"
+      forward:                          # 2026-12-13 W2: +-0.65 m wide (was +-0.5): slow down earlier for things beside the path
+        points: "[[1.5, 0.65], [1.5, -0.65], [0.17, -0.65], [0.17, 0.65]]"
         linear_min: 0.0
         linear_max: 1.0
         theta_min: -2.0
@@ -294,21 +297,27 @@ collision_monitor:
       polygon_pub_topic: "polygon_stop"
       enabled: True
       holonomic: false
-      velocity_polygons: ["turn_left", "turn_right", "forward", "backward"]   # first match wins
+      velocity_polygons: ["spin", "turn_left", "turn_right", "forward", "backward"]   # first match wins
+      spin:                            # 2026-12-13 W2: TURNING ON THE SPOT (|v| <= 0.02 m/s): no stop-zone stop (tiny box behind, like "backward").
+        points: "[[-0.60, 0.02], [-0.60, -0.02], [-0.62, -0.02], [-0.62, 0.02]]"   # The controller's own collision check (footprint vs costmap, 2 s ahead) still guards the spin.
+        linear_min: -0.02              # Sim: without it, the U-turn 10 cm from the right wall got stuck again (W3).
+        linear_max: 0.02
+        theta_min: -2.0
+        theta_max: 2.0
       turn_left:                       # 2026-11-29: TURNING (|w| >= 0.15 rad/s at <= 0.21 m/s, e.g. a U-turn): stop for anything within 0.80 m (incl. the camera blind zone, reported at ~0.75 m)
-        points: "[[0.80, 0.4], [0.80, -0.4], [0.17, -0.4], [0.17, 0.4]]"
+        points: "[[0.80, 0.35], [0.80, -0.35], [0.17, -0.35], [0.17, 0.35]]"   # 2026-12-13 W2: +-0.35 (was +-0.4; robot +-0.30): pass closer by obstacles
         linear_min: 0.0
         linear_max: 0.21
         theta_min: 0.15
         theta_max: 2.0
       turn_right:                       # 2026-11-29: TURNING (|w| >= 0.15 rad/s at <= 0.21 m/s, e.g. a U-turn): stop for anything within 0.80 m (incl. the camera blind zone, reported at ~0.75 m)
-        points: "[[0.80, 0.4], [0.80, -0.4], [0.17, -0.4], [0.17, 0.4]]"
+        points: "[[0.80, 0.35], [0.80, -0.35], [0.17, -0.35], [0.17, 0.35]]"   # 2026-12-13 W2: +-0.35 (was +-0.4)
         linear_min: 0.0
         linear_max: 0.21
         theta_min: -2.0
         theta_max: -0.15
       forward:
-        points: "[[0.95, 0.4], [0.95, -0.4], [0.17, -0.4], [0.17, 0.4]]"
+        points: "[[0.95, 0.35], [0.95, -0.35], [0.17, -0.35], [0.17, 0.35]]"   # 2026-12-13 W2: +-0.35 (was +-0.4)
         linear_min: 0.0
         linear_max: 1.0
         theta_min: -2.0

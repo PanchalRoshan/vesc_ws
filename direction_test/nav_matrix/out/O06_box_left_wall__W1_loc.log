@@ -1,0 +1,46 @@
+[INFO] [launch]: All log files can be found below /home/roshan/.ros/log/2026-12-13-15-33-01-576108-Panchal-390919
+[INFO] [launch]: Default logging verbosity is set to INFO
+/opt/ros/jazzy/lib/python3.12/site-packages/launch/conditions/launch_configuration_equals.py:53: UserWarning: The 'LaunchConfigurationEquals' and 'LaunchConfigurationNotEquals' Conditions are  deprecated. Use the 'EqualsSubstitution' and 'NotEqualsSubstitution' substitutions instead! E.g.:
+  IfCondition(
+  	EqualsSubstitution(LaunchConfiguration('some_launch_arg'), "some_equality_check")
+  )
+  warnings.warn(
+[INFO] [map_server-1]: process started with pid [391133]
+[INFO] [lifecycle_manager-2]: process started with pid [391134]
+[INFO] [static_transform_publisher-3]: process started with pid [391135]
+[map_server-1] [INFO] [1797172382.376638611] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1797172382.376976994] [map_server]: Creating
+[static_transform_publisher-3] [INFO] [1797172382.438887344] [static_map_to_odom]: Spinning until stopped - publishing transform
+[static_transform_publisher-3] translation: ('14.104000', '1.388000', '0.000000')
+[static_transform_publisher-3] rotation: ('0.000000', '0.000000', '0.059315', '0.998239')
+[static_transform_publisher-3] from 'map' to 'odom'
+[lifecycle_manager-2] [INFO] [1797172382.531773996] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-2] [INFO] [1797172382.546575777] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[lifecycle_manager-2] [INFO] [1797172382.564070239] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-2] [INFO] [1797172382.564260837] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-1] [INFO] [1797172382.570684536] [map_server]: Configuring
+[map_server-1] [INFO] [1797172382.570881140] [map_io]: Loading yaml file: /home/roshan/vesc_ws/install/sabby_nav/share/sabby_nav/maps/my_nav_map_corridor_res050.yaml
+[map_server-1] [INFO] [1797172382.571319537] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1797172382.571345379] [map_io]: origin[0]: -0.525
+[map_server-1] [INFO] [1797172382.571351036] [map_io]: origin[1]: -4.087
+[map_server-1] [INFO] [1797172382.571359627] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1797172382.571366401] [map_io]: free_thresh: 0.196
+[map_server-1] [INFO] [1797172382.571373036] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1797172382.571380649] [map_io]: mode: trinary
+[map_server-1] [INFO] [1797172382.571388192] [map_io]: negate: 0
+[map_server-1] [INFO] [1797172382.571710442] [map_io]: Loading image_file: /home/roshan/vesc_ws/install/sabby_nav/share/sabby_nav/maps/my_nav_map_corridor_res050.pgm
+[map_server-1] [INFO] [1797172382.599791383] [map_io]: Read map /home/roshan/vesc_ws/install/sabby_nav/share/sabby_nav/maps/my_nav_map_corridor_res050.pgm: 778 X 217 map @ 0.05 m/cell
+[map_server-1] [WARN] [1797172382.768068410] [map_server.rclcpp]: failed to send response to /map_server/change_state (timeout): client will not receive response, at ./src/rmw_response.cpp:153, at ./src/rcl/service.c:400
+[map_server-1] [INFO] [1797172593.352688347] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-1] [INFO] [1797172593.352999914] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-1] [INFO] [1797172593.353113966] [map_server]: Cleaning up
+[map_server-1] [INFO] [1797172593.353172633] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[lifecycle_manager-2] [INFO] [1797172593.361229501] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-2] [INFO] [1797172593.361437910] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[static_transform_publisher-3] [INFO] [1797172593.378910705] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-1] [INFO] [1797172593.385595660] [map_server]: Destroying
+[INFO] [static_transform_publisher-3]: process has finished cleanly [pid 391135]
+[INFO] [map_server-1]: process has finished cleanly [pid 391133]
