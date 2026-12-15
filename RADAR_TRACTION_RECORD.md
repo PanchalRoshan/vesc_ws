@@ -760,3 +760,124 @@ ros2_vesc_drv/launch/joy_teleop.launch.py:27 scale_linear x 0.05 -> 0.062 (teleo
 duty 0.062 x speed_per_duty 6.50 = 0.40 m/s = Nav2 cruise duty 0.4/6.50 = 0.0615). Turning (scale_angular 0.15) unchanged.
 Backup: direction_test/backup_2026-12-15_joy_speed/. Laptop: plain colcon build ros2_vesc_drv OK, install md5 = src (7744713d).
 NUC: NOT yet (off) -> copy + build there with N26. Not yet driven.
+
+## N31 — 2026-12-15 NUC updated + git
+NUC: N26 (nav2_params, BT) + N30 (joy_teleop) copied from the laptop, plain colcon build sabby_nav ros2_vesc_drv, install md5 = laptop
+(cc23269b / ac9662ea / 7744713d); NUC originals in direction_test/backup_2026-12-15_nuc_N26_N30/ (NUC only). Laptop commit 6486e47
+pushed to PanchalRoshan/vesc_ws main (user: "yes commit and push"); NUC git reset --hard origin/main (user: "yes do it") after checking
+all overlapping files byte-identical -> NUC at 6486e47, 0 modified, its own 19 untracked files kept. Not yet driven with N26/N30.
+
+## N32 — 2026-12-15 17:05-17:27 REAL Nav2 drives with N26/N30 + AMCL loss analysis (bag direction_test/bags/20261215_170528_nav_tests_N26)
+User drove ~116 m: 19 m straight goal 51 s (avg 0.37 m/s, side within +-0.5 m, heading +-6 deg) OK; U-turn + back OK; far end with
+weaving (+-40 deg) OK but ~80 s of turning near the goal; back OK (3-4 brief stops ~12 m); far end OK; back -> AMCL LOST at along ~12-13
+(t=1021-1041 s: heading sd 4 -> 20 deg, side sd 0.07 -> 0.89 m, pose jumped into the right wall, Nav2 stopped). The pose
+(13.61,-2.55) seen later was a 2D Pose Estimate click, not AMCL. Along-corridor sd grew 0.09 -> 0.3-0.5 m over the drives.
+Scan-vs-map at the AMCL pose (scan_match.py, /scan 2 Hz): outbound (looking down the corridor) only 36-350 beams within 4 m, 18-81 %
+on map walls; drives BACK through the test boxes (along 9-14): 50-90 % of beams > 0.3 m from any map wall (box faces seen head-on,
+scan_plot.py), 98 % just before the loss. Some points ~0.3 m behind the walls at along 12.6-14.3 (door recesses missing in the clean
+map? or heading error - not checked). Nothing changed. Options (user to choose): relocalise at the lab end before each obstacle test;
+AMCL likelihood_field_prob + do_beamskip; alpha3 0.05 -> 0.02; later map recesses / EKF. AMCL not in the sim -> test by replaying this bag.
+
+## N33 — 2026-12-15 EKF request (user: "Use the EKF (wheels + radar + camera turn rate) ... lets do this") - readiness check, nothing changed
+vesc_driver_node_phase2.launch.py has use_ekf:=true (ekf_node with ekf_phase2.yaml, odometry_estimator publish_tf off), BUT
+ekf_phase2.yaml is NOT in the package (src/install, laptop+NUC) - only drafts direction_test/phase2_draft(_v2)/ekf_phase2.yaml
+(odom0 /odom, twist0 /radar/twist, imu0 /oak/imu/data, 30 Hz, two_d). Live 18:2x: /radar/twist, /radar/ego_velocity,
+/cloud_radar_rawtarget NO data; /oak/imu/data NO data (no imu setting in oak_rgbd_params.yaml); /sensors/imu_left 50 Hz (VESC IMU)
+= possible yaw-rate source. Radar low-speed bias (radar/wheels 0.74 @0.2 m/s, 1.00 @0.4) must be handled before fusing radar vx.
+
+## N34 — 2026-12-15 18:30-18:33 EKF sensor check (joystick: still, 1 spin, ~2 m @0.3, ~2 m @0.14; bag 20261215_183039_ekf_sensor_check)
+Radar was offline before (NUC enp86s0 NO-CARRIER, ping fail) -> user fixed cable/power -> link UP, raw targets/ego/twist 10 Hz.
+Spin (80.7-91.7 s): wheel odom -367.5 deg, AMCL -352.2 deg, VESC gyro z (/sensors/imu_*/raw) -20672 / -20699 "deg" = values are
+deg/s labelled rad/s -> /57.3 = -360.8 / -361.2 deg. Standstill gyro z bias +0.113 (L) / -0.403 (R) deg/s (7-24 deg per minute
+if not removed), noise 0.07 deg/s. Radar/wheel distance: 0.87 at 0.306 m/s (2.19 m), 0.68 at 0.139 m/s (2.58 m) -> radar reads
+low at low speed (same as 12-12: 0.74 @0.2). -> EKF proposal: wheels vx + VESC gyro yaw rate (needs unit fix + bias removal);
+radar NOT fused for distance until its low-speed bias is solved. Nothing changed.
+
+## N35 — 2026-12-15 ~18:50 user report: real obstacle tests with N26 done - one box, 1.1 m gap, zig-zag 1.5/1.2 m, sketch course 0.95 m gap
+(user: "phase 1 - 2.a 2.b 2.c and 2.d is done"; drives partly in bag 20261215_172728_nav_tests_N26b, not analysed). Open: 0.85/0.75 m gap, person step-in.
+(~18:55 user: "e also done" -> 0.85 / 0.75 m gap tests done too, details not reported.)
+
+## N36 — 2026-12-15 ~19:15 EXPERIMENTS with obstacles (user: obstacles are part of the thesis) - pre-run check before baseline 1
+Bringup vesc_driver_node_phase2 gui:=false (arm default = baseline, launch :69), loc amcl, nav running. AMCL start pose: along 1.32 m,
+side +0.34 m, heading -13.0 deg vs corridor; sd x 0.082 / y 0.111 m, 4.2 deg (last AMCL update 383 s old). Battery 26.3 V (both VESCs).
+/scan 19.8 Hz, /radar/twist ~8 Hz. Plan: 15 bags via direction_test/tools/record_run.sh, fixed goal along 16 m (x 25.097 y 2.095),
+order B1-3 T1 1-3 IT2 1-3 / IT2 4-5 T1 4-5 B4-5, return by joystick (unrecorded).
+Baseline 1 start pose (~19:25): along 0.80 side +0.07 heading +0.1 deg (TF); AMCL sd 0.071/0.082 m, 3.0 deg -> GO given. Start mark for all runs = along ~0.8 m, side ~0, facing down the corridor.
+19:1x baseline 1: duplicate recorders (Claude 191506 + user rec 191551) -> Claude's stopped (191506 = standstill only, ignore). Laptop 'ros2 topic pub --once' goal NEVER reached goal_keeper (published after matching only the recorder) -> resend on NUC with -w 2 --keep-alive 2.
+
+## N37 — baseline run 1 (bag 20261215_191551_baseline_run1, goal along 16, obstacle course along ~7-15.5) - tool direction_test/experiments_1215/run_ana.py
+SUCCEEDED 79.3 s, along 0.80 -> 15.76 (side +0.02, heading -16 deg); driven 16.42 m (back 0.36); avg 0.19 m/s along; 22.1 s at v>0.30, vmax 0.41.
+Obstacles (camera points, plot baseline_run1.png): right ~7.5, centre-left ~8.6, left ~10.3, board left ~11.4, right ~11.1 & ~12.3, right wall 13-14, left wall ~15.5.
+35-45 s along 10.4-10.7: dithering turn on the spot (w -0.3 -> +0.4 -> -0.3, 2 re-plans), collision StopZone 0.2 s @41.9 s -> "failed to make progress" @45.5 s (no back-up, re-plan, went on).
+65-69 s at along 15.72 (0.32 m before goal, heading -16): cmd v 0.06 -> 0.00, w +0.17..0.25, robot turned only ~0.1-0.16 rad/s -> < 0.5 rad in 5 s ->
+"failed to make progress" @69.5 s -> BackUp 0.33 m (3.9 s) -> turn -> reached @79.3 s. Cause (likely, not proven): slow approach (min_approach_linear_velocity 0.05)
++ rotate-to-heading close to goal after the curve from the right side. radar/wheel 0.75 @<0.2, 0.93 @0.2-0.3, 0.97 @>0.3 m/s; slip_ratio (v>0.3) mean +0.093, p95 0.318.
+Battery 26.3 -> 26.4 V. AMCL end sd 0.21/0.05 m 3.6 deg. FLC note: FLC ignores slip < 0.33 m/s -> with this course T1/IT2 can act only in ~22 s/run.
+User 19:3x: keep goal at 16 m as is (no change), baseline 1 counts -> next run baseline 2.
+
+## N38 — baseline run 2 (bag 20261215_193034_baseline_run2; start along 0.78, AMCL sd along 0.15 - user started without the extra wall turn)
+SUCCEEDED 72.6 s, along 0.78 -> 15.82 (side -0.01, heading +1.4); driven 16.21 m (back 0.34); avg 0.207 m/s; 24.3 s at v>0.30.
+STOP 9.9 s at along 6.10 (collision StopZone 18.2-28.4 s) -> "failed to make progress" x2 -> BackUp 0.33 m -> went on straight (side 0) -> no stall at the goal this time.
+Camera points show a NEW object at along ~6.7-6.9, side +0.4..+0.9 (not seen in run 1, where the robot passed there at side -0.1) -> course changed or person/object in the way? (asked user).
+radar/wheel 0.71 @<0.2, 0.89 @0.2-0.3, 0.97 @>0.3; slip (v>0.3) mean +0.062 p95 0.293; battery 26.3 V; AMCL end sd 0.36/0.06 m 2.6 deg.
+N38 CORRECTION (user: "everything was as it is nothing changed"): the object at along 6.5-7.1 side +0.3..+1.0 WAS there in run 1 too - seen from
+along 3.0-4.2 (35-99 pts/scan, /scan and /scan_raw, region_pts.py); my run-1 plot cut camera points at 2.5 m range -> it was missing (run_ana.py
+now plots up to 4.0 m). Beside the robot it leaves the 58 deg FOV. Run 1 passed it at side -0.2 (no stop); run 2 drifted left to side +0.08 at
+6.2 (RPP cutting toward the next left turn) -> box 0.45-0.65 m ahead inside the StopZone -> 10 s stop, back-up, then passed at side 0 (~0.1 m gap).
+Run 2 is VALID (same course, no person).
+
+## N39 — baseline run 3 (bag 20261215_193627_baseline_run3; start along 0.80 sd 0.12/0.05 m 2.6 deg)
+SUCCEEDED 51.8 s CLEAN: no stops, no turning on the spot, no reversing; along 0.76 -> 15.79 (side +0.03, heading +0.2); avg 0.290 m/s; 28.3 s at v>0.30.
+Collision: SlowdownZone 18.5-20.5 s and 33.7-34.7 s only. radar/wheel 0.73 @<0.2, 0.85 @0.2-0.3, 0.98 @>0.3; slip (v>0.3) mean +0.048 p95 0.249; 26.3 V.
+Round 1 baseline 1-3 DONE (79.3 / 72.6 / 51.8 s). Next: T1 1-3 (bringup arm:=t1; restart loc+nav too, initialpose at start mark x 10.004 y 0.295).
+
+## N40 — T1 run 1 (bag 20261215_194412_t1_run1; full restart arm:=t1 + loc + nav, /initialpose at mark; start sd 0.07/0.07 m 3.0 deg)
+SUCCEEDED 61.8 s; along 0.72 -> 15.83; driven 16.07 m (back 0.36); avg 0.245 m/s; 27.3 s at v>0.30. No stops >= 1 s.
+Back-up 0.34 m at along 10.63-10.7 side +0.76..+0.91 (robot took the LEFT line between left-wall box ~10.3 and board ~11.4): planner
+"no valid path found" from (19.74, 2.37) (start inside inflation) -> clear costmap -> BackUp -> re-plan -> reached.
+T1 output on the normal floor: delta_d max 0.006, > 0.005 for only 0.1 s (= practically no correction, as expected without slip).
+radar/wheel 0.67 @<0.2, 0.92 @0.2-0.3, 0.97 @>0.3; slip (v>0.3) mean +0.051 p95 0.280; 26.3 V; AMCL end sd 0.14/0.05 m 3.0 deg.
+
+## N41 — T1 run 2 (bag 20261215_194805_t1_run2; start along 0.75 sd 0.10/0.06 m 3.4 deg)
+SUCCEEDED 80.9 s; driven 17.17 m (back 0.72); avg 0.187 m/s; 22.2 s at v>0.30. StopZone 1.3 s at along 6.88 side -0.38 (right box ~7.5).
+2 back-ups (0.34 + 0.33 m) at along 11.6-11.8 side +0.2..+0.3: RPP "detected collision ahead" -> controller patience exceeded -> BackUp, twice
+(board ~11.4 left). Area 10.3-11.8 = hardest part of the course (baseline 1 dithering, T1 1 no-valid-path, T1 2 two back-ups).
+T1 delta_d max 0.004 (never > 0.005). radar/wheel 0.65 @<0.2, 0.86 @0.2-0.3, 0.96 @>0.3; slip mean +0.056 p95 0.266; 26.3 V.
+
+## N42 — T1 run 3 (bag 20261215_195412_t1_run3; start along 0.70 sd 0.07/0.07 m 2.9 deg, after an extra /initialpose + wall turn)
+SUCCEEDED 79.4 s; driven 17.20 m (back 0.70); avg 0.189 m/s; 24.4 s at v>0.30. StopZone 8.1 s at along 7.50 side -0.30 (right box ~7.5) -> BackUp 0.34;
+2nd BackUp 0.35 m at along 10.78 side -0.05 (RPP controller patience exceeded). T1 delta_d max 0.016, > 0.005 for 0.3 s.
+radar/wheel 0.69 @<0.2, 0.84 @0.2-0.3, 0.96 @>0.3; slip mean +0.069 p95 0.263; 26.3 V. Round 1 T1 1-3 DONE (61.8 / 80.9 / 79.4 s). Next IT2 1-3 (full restart arm:=it2).
+
+## N43 — IT2 run 1 (bag 20261215_200058_it2_run1; full restart arm:=it2 + loc + nav + /initialpose; start sd 0.09/0.06 m 2.5 deg)
+SUCCEEDED 58.0 s, NO reversing; stop 3.2 s at along 15.57 (0.3 m before goal; "Failed to make progress" once, then reached without back-up);
+driven 15.97 m; avg 0.260 m/s; 29.4 s at v>0.30; collision monitor no change. radar/wheel 0.73/0.87/0.97; slip (v>0.3) mean +0.057 p95 0.272; 26.3 V.
+IT2 delta_d = 0.000 in all 3510 msgs. Checked offline (slip + core erpm from the bag, same gate as the node: wheels >= 2.3 rad/s for >= 1 s AND
+slip >= 0.05): 0 of 662 slip samples pass in IT2 run 1, 2 of 983 in T1 run 3 (slip 0.13 -> T1 max 0.016), 0 of 731 in baseline 3 -> zero output
+is the 12-13 gate/deadband working as designed (big slip values only at low speed / speed-up = radar under-read). On the normal floor all arms
+drive the same; a traction difference can only show where there is real slip.
+
+## N44 — IT2 run 2 (bag 20261215_200615_it2_run2; start along 0.75 sd 0.14/0.09 m 3.8 deg)
+SUCCEEDED 67.2 s; driven 16.67 m (back 0.35); avg 0.224 m/s; 21.7 s at v>0.30. Back-up 0.34 m at along 9.84 side -0.16 (RPP controller
+patience exceeded, collision ahead, tight left section); StopZone 0.3+0.4 s right after. IT2 delta_d 0.000 (all). radar/wheel 0.73/0.87/0.96;
+slip (v>0.3) mean +0.079 p95 0.285; 26.3 V; AMCL end sd 0.17/0.05 m 3.3 deg.
+
+## N45 — IT2 run 3 (bag 20261215_201001_it2_run3; start along 0.80 sd 0.10/0.07 m 3.1 deg)
+SUCCEEDED 55.5 s CLEAN (no stops, no reversing, only short SlowdownZones); avg 0.270 m/s; 24.9 s at v>0.30. IT2 delta_d max 0.002.
+radar/wheel 0.73/0.86/0.97; slip (v>0.3) mean +0.067 p95 0.295; 26.3 V. ROUND 1 COMPLETE (B 79/73/52 s, T1 62/81/79 s, IT2 58/67/56 s).
+User asked: make the TYRES slippery instead of the floor? (answered, nothing changed).
+
+## N46 — SLIPPERY TYRES (user taped the wheels), IT2 Nav2 run with obstacles (bag 20261215_202457_it2_runtyre1, recording started/stopped by Claude)
+Before: AMCL spread got loose after joystick moves (sd along 0.36 / side 0.14 m), user re-sent /initialpose (0.24/0.24 m 11 deg) and started without wall turn.
+SUCCEEDED 59.1 s CLEAN (no stops, no reversing); avg 0.254 m/s; 23.4 s at v>0.30. radar/wheel 0.70 @<0.2, 0.87 @0.2-0.3, 0.97 @>0.3 (= normal tyres
+0.96-0.98); slip (v>0.3) mean +0.073 p95 0.308 (normal tyres 0.05-0.09 / 0.25-0.32); IT2 delta_d 0.000; AMCL end sd 0.22/0.07 m 3.2 deg.
+-> the tape made NO measurable extra slip at 0.4 m/s cruise.
+
+## N47 — SLIPPERY TYRES run 2, IT2 (bag 20261215_203312_it2_runtyre2; tape ON confirmed by user; start after /initialpose, sd 0.26/0.27 m 11 deg)
+SUCCEEDED 55.6 s, no reversing; StopZone 1.7 s at along 5.95 (box ~6.8 left); avg 0.271 m/s; 28.4 s at v>0.30. radar/wheel 0.77 / 0.96 / 0.98;
+slip (v>0.3) mean +0.038 p95 0.233 (lower than normal tyres); IT2 delta_d max 0.002; AMCL end sd along 0.52 m (loose) / 0.08 m / 3.4 deg.
+-> 2nd tape run again shows NO extra slip at cruise.
+
+## N48 — 2026-12-15 ~20:40 TESTING FINISHED (user: "we dont need any more tests finished all testing over here")
+Done: round 1 (baseline/T1/IT2 x3) + 2 IT2 taped-tyre runs, 11/11 goals. Round 2 (x2 per arm), person step-in test, EKF, AMCL beamskip replay,
+slippery patch = NOT done (no more tests). Report: direction_test/experiments_1215/REPORT_experiments_2026-12-15.md + overview_all_runs.png.
