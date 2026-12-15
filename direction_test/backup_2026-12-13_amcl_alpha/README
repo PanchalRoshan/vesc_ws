@@ -1,0 +1,6 @@
+2026-12-13 ~20:50 backup before the AMCL alpha change (record N21/N22).
+nav2_params.yaml = src/sabby_robby_hardware/sabby_nav/config/nav2_params.yaml as it was (already with raytrace_min_range 0.6,
+N19), identical on laptop + NUC (src + install), md5 930688896c92fdbf22e097a341c7b36f.
+Change: AMCL section + alpha1 0.05, alpha2 0.05, alpha3 0.05, alpha4 0.02 (were unset = Nav2 default 0.2).
+Reason: spin test N21 - AMCL moved the robot 0.68 / 0.77 m during 360 deg turns on the spot (wheels: 1-6 cm).
+Restore: cp nav2_params.yaml ~/vesc_ws/src/sabby_robby_hardware/sabby_nav/config/ && colcon build --packages-select sabby_nav

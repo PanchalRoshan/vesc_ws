@@ -56,7 +56,7 @@
               <Sequence name="BackUpUpTo6Times">
                 <ScriptCondition code="backups &lt; 6"/>
                 <Script code="backups := backups + 1"/>
-                <BackUp backup_dist="0.8" backup_speed="0.09" time_allowance="25.0" error_code_id="{backup_code_id}"/>
+                <BackUp backup_dist="0.3" backup_speed="0.09" time_allowance="25.0" error_code_id="{backup_code_id}"/>
               </Sequence>
               <Sequence name="ForwardEscapeUpTo3Times">  <!-- W2 2026-12-13: back-up refused (wall behind the tail) -> drive STRAIGHT ahead 0.4 m, then re-plan -->
                 <ScriptCondition code="forwards &lt; 3"/>

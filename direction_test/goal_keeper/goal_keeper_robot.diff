@@ -1,0 +1,303 @@
+--- launch/navigation.launch.py	2026-11-28 14:54:17.611175663 +0100
++++ navigation.launch.py	2026-12-13 17:53:44.036827366 +0100
+@@ -5,6 +5,7 @@
+   ros2 launch sabby_nav navigation.launch.py             # no RViz: use the one the bringup opens
+   ros2 launch sabby_nav navigation.launch.py rviz:=true  # extra RViz with the Nav2 default view
+ 
++Goals: RViz /goal_pose -> goal_keeper (moves goals too close to a wall, 2026-12-13) -> /goal_pose_checked -> bt_navigator
+ Velocity chain:
+   controller/behaviors -> /cmd_vel_nav -> velocity_smoother -> /cmd_vel_smoothed
+   -> collision_monitor (safety stop/slowdown zones, 2026-11-26) -> /cmd_vel_phys
+@@ -60,7 +61,10 @@
+         Node(package='nav2_behaviors', executable='behavior_server', name='behavior_server',
+              output='screen', parameters=[params], remappings=[('cmd_vel', 'cmd_vel_nav')]),
+         Node(package='nav2_bt_navigator', executable='bt_navigator', name='bt_navigator',
+-             output='screen', parameters=[params, {'default_nav_to_pose_bt_xml': bt_xml}]),
++             output='screen', parameters=[params, {'default_nav_to_pose_bt_xml': bt_xml}],
++             remappings=[('goal_pose', '/goal_pose_checked')]),   # 2026-12-13: RViz goals come via goal_keeper
++        # RViz "2D Goal Pose" (/goal_pose) -> goal moved away from walls if needed -> /goal_pose_checked (2026-12-13)
++        Node(package='sabby_nav', executable='goal_keeper', name='goal_keeper', output='screen'),
+         Node(package='nav2_velocity_smoother', executable='velocity_smoother',
+              name='velocity_smoother', output='screen', parameters=[params],
+              remappings=[('cmd_vel', 'cmd_vel_nav')]),          # output: /cmd_vel_smoothed
+--- setup.py	2026-11-28 13:31:28.410784429 +0100
++++ setup.py	2026-12-13 17:53:44.037047296 +0100
+@@ -27,6 +27,7 @@
+         'console_scripts': [
+             'twist_to_duty = sabby_nav.twist_to_duty:main',
+             'scan_cleaner = sabby_nav.scan_cleaner:main',      # 2026-11-28: camera scan for the costmaps
++            'goal_keeper = sabby_nav.goal_keeper:main',        # 2026-12-13: RViz goals kept away from walls
+         ],
+     },
+ )
+--- package.xml	2026-11-28 13:31:28.452786143 +0100
++++ package.xml	2026-12-13 17:53:44.037212401 +0100
+@@ -12,6 +12,7 @@
+   <exec_depend>nav_msgs</exec_depend>
+   <exec_depend>sensor_msgs</exec_depend>
+   <exec_depend>python3-numpy</exec_depend>
++  <exec_depend>python3-scipy</exec_depend>
+   <exec_depend>rcl_interfaces</exec_depend>
+   <exec_depend>launch_ros</exec_depend>
+   <exec_depend>ament_index_python</exec_depend>
+--- /dev/null	2026-12-13 12:42:38.076136814 +0100
++++ sabby_nav/goal_core.py	2026-12-13 17:43:50.848116021 +0100
+@@ -0,0 +1,85 @@
++"""2026-12-13 goal keeper core (no ROS). Map = OccupancyGrid-like: data[row][col] in 0..100 or -1, row 0 = origin y.
++Clearance = shortest distance from the robot OUTLINE (footprint at the goal pose) to an occupied/unknown map cell [m]."""
++import math
++import numpy as np
++from scipy.ndimage import distance_transform_edt
++
++FOOTPRINT = ((0.162, 0.30), (0.162, -0.30), (-0.498, -0.30), (-0.498, 0.30))   # nav2_params.yaml:85 (same as costmaps)
++
++
++class ClearanceMap:
++    def __init__(self, data, width, height, resolution, origin_x, origin_y, occupied=65, unknown_blocks=True):
++        g = np.asarray(data, dtype=np.int16).reshape(height, width)
++        blocked = g >= occupied
++        if unknown_blocks:
++            blocked |= g < 0
++        self.res, self.ox, self.oy = resolution, origin_x, origin_y
++        self.w, self.h = width, height
++        # distance [m] from every cell centre to the nearest blocked cell centre, minus half a cell = to its edge
++        self.dist = distance_transform_edt(~blocked) * resolution - resolution / 2.0
++        self.dist[blocked] = 0.0
++
++    def _sample(self, xs, ys):
++        c = np.floor((xs - self.ox) / self.res).astype(int)
++        r = np.floor((ys - self.oy) / self.res).astype(int)
++        out = np.zeros(xs.shape)
++        ok = (c >= 0) & (c < self.w) & (r >= 0) & (r < self.h)
++        out[ok] = np.maximum(self.dist[r[ok], c[ok]], 0.0)
++        return out                               # outside the map = 0 (blocked)
++
++
++def outline_points(step=0.025, footprint=FOOTPRINT):
++    """Points on the footprint edge and inside it (robot frame)."""
++    xs = [p[0] for p in footprint]; ys = [p[1] for p in footprint]
++    gx = np.arange(min(xs), max(xs) + 1e-9, step); gy = np.arange(min(ys), max(ys) + 1e-9, step)
++    X, Y = np.meshgrid(np.append(gx, max(xs)), np.append(gy, max(ys)))
++    return np.stack([X.ravel(), Y.ravel()], axis=1)
++
++
++_PTS = outline_points()
++
++
++def clearance(cm, x, y, yaw, pts=_PTS):
++    c, s = math.cos(yaw), math.sin(yaw)
++    wx = x + c * pts[:, 0] - s * pts[:, 1]
++    wy = y + s * pts[:, 0] + c * pts[:, 1]
++    return float(cm._sample(wx, wy).min())
++
++
++def centre_distance(cm, x, y):
++    """Distance from the rotation centre (base_footprint) to the nearest blocked cell [m]."""
++    return float(cm._sample(np.array([x]), np.array([y]))[0])
++
++
++SPIN_RADIUS = math.hypot(0.498, 0.30)   # 0.581 m: circle swept by the rear corners when turning on the spot
++
++
++def adjust_goal(cm, x, y, yaw, spin_margin=0.10, need_outline=0.25, search=1.0, step=0.05):
++    """Move a goal (same heading) to the NEAREST position within `search` m that is
++       tier 1 "spin-safe":  rotation centre >= SPIN_RADIUS + spin_margin from any wall cell (the robot can turn on the
++                            spot there afterwards, e.g. for the next U-turn), else
++       tier 2 "clear":      robot outline >= need_outline from any wall cell, else
++       tier 3:              the position with the largest outline clearance (never worse than the click).
++    Returns dict(x, y, moved, tier, clear_before, clear_after, centre_before, centre_after)."""
++    need_centre = SPIN_RADIUS + spin_margin
++    cb, kb = clearance(cm, x, y, yaw), centre_distance(cm, x, y)
++    n = int(round(search / step))
++    cands = sorted(((i * step) ** 2 + (j * step) ** 2, i, j) for i in range(-n, n + 1) for j in range(-n, n + 1))
++    cands = [(math.sqrt(d2), x + i * step, y + j * step) for d2, i, j in cands if d2 <= search * search + 1e-9]
++    found = {1: None, 2: None}; best3 = (cb, 0.0, x, y)
++    for d, cx, cy in cands:                      # nearest first (the click itself is first, d = 0)
++        cl = clearance(cm, cx, cy, yaw)
++        if found[1] is None and cl > 0.0 and centre_distance(cm, cx, cy) >= need_centre:
++            found[1] = (d, cx, cy); break
++        if found[2] is None and cl >= need_outline:
++            found[2] = (d, cx, cy)
++        if cl > best3[0] + 1e-6:
++            best3 = (cl, d, cx, cy)
++    if found[1]:
++        tier, (d, nx, ny) = 1, found[1]
++    elif found[2]:
++        tier, (d, nx, ny) = 2, found[2]
++    else:
++        tier, d, nx, ny = 3, best3[1], best3[2], best3[3]
++    return dict(x=nx, y=ny, moved=d, tier=tier, clear_before=cb, clear_after=clearance(cm, nx, ny, yaw),
++                centre_before=kb, centre_after=centre_distance(cm, nx, ny))
+--- /dev/null	2026-12-13 12:42:38.076136814 +0100
++++ sabby_nav/goal_keeper.py	2026-12-13 17:45:01.074205606 +0100
+@@ -0,0 +1,100 @@
++#!/usr/bin/env python3
++"""goal_keeper (2026-12-13): RViz goal -> wall check -> Nav2.
++
++    RViz "2D Goal Pose" --/goal_pose--> goal_keeper --/goal_pose_checked--> bt_navigator
++
++Why: a goal clicked too close to a wall made Nav2 fail or get stuck (robot 13 Dec 16:06: goal touching the wall ->
++"no valid path" + back-up; 16:12: goal 8 cm from the wall + robot parked 13 cm from the wall -> wrong-way spin, stuck).
++What: same arrow direction; if the robot could not turn on the spot at the clicked place, the goal is moved to the
++NEAREST place (<= search m) where it can (rotation centre >= 0.581 m + spin_margin from any wall on /clean_map),
++else to the nearest place with need_outline clearance around the robot outline, else to the clearest place found.
++Uses only the fixed map (walls), not people/boxes: those stay Nav2's job.  enabled:=false -> goals pass unchanged.
++"""
++import math
++
++import rclpy
++from geometry_msgs.msg import PoseStamped
++from nav_msgs.msg import OccupancyGrid
++from rclpy.node import Node
++from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
++
++from sabby_nav.goal_core import ClearanceMap, adjust_goal
++
++
++class GoalKeeper(Node):
++    def __init__(self):
++        super().__init__('goal_keeper')
++        self.declare_parameter('input_topic', '/goal_pose')
++        self.declare_parameter('output_topic', '/goal_pose_checked')
++        self.declare_parameter('map_topic', '/clean_map')
++        self.declare_parameter('enabled', True)
++        self.declare_parameter('spin_margin', 0.10)     # [m] beyond the 0.581 m turning circle (AMCL was 10-20 cm off 13 Dec)
++        self.declare_parameter('need_outline', 0.25)    # [m] fallback: outline-to-wall gap (0.28 passed in all sims)
++        self.declare_parameter('search', 1.0)           # [m] never move a goal further than this
++        self.declare_parameter('step', 0.05)            # [m] search grid (= map cell)
++        self._map = None
++        self._frame = 'map'
++        latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL,
++                             reliability=ReliabilityPolicy.RELIABLE)
++        self.create_subscription(OccupancyGrid, self.get_parameter('map_topic').value, self._on_map, latched)
++        self.create_subscription(PoseStamped, self.get_parameter('input_topic').value, self._on_goal, 10)
++        self._pub = self.create_publisher(PoseStamped, self.get_parameter('output_topic').value, 10)
++        self.get_logger().info(f"goal_keeper: {self.get_parameter('input_topic').value} -> "
++                               f"{self.get_parameter('output_topic').value}, walls from "
++                               f"{self.get_parameter('map_topic').value}")
++
++    def _on_map(self, msg: OccupancyGrid):
++        i = msg.info
++        self._map = ClearanceMap(msg.data, i.width, i.height, i.resolution,
++                                 i.origin.position.x, i.origin.position.y)
++        self._frame = msg.header.frame_id or 'map'
++        self.get_logger().info(f'map received: {i.width} x {i.height} cells, {i.resolution:.3f} m')
++
++    def _on_goal(self, msg: PoseStamped):
++        p, q = msg.pose.position, msg.pose.orientation
++        if not self.get_parameter('enabled').value:
++            self._pub.publish(msg)
++            return
++        if self._map is None or (msg.header.frame_id and msg.header.frame_id != self._frame):
++            self.get_logger().warn(f'goal NOT checked (no map yet, or frame {msg.header.frame_id!r} != '
++                                   f'{self._frame!r}) - passed on unchanged')
++            self._pub.publish(msg)
++            return
++        yaw = math.atan2(2.0 * (q.w * q.z + q.x * q.y), 1.0 - 2.0 * (q.y * q.y + q.z * q.z))
++        r = adjust_goal(self._map, p.x, p.y, yaw,
++                        spin_margin=float(self.get_parameter('spin_margin').value),
++                        need_outline=float(self.get_parameter('need_outline').value),
++                        search=float(self.get_parameter('search').value),
++                        step=float(self.get_parameter('step').value))
++        out = PoseStamped()
++        out.header = msg.header
++        out.pose.orientation = q                          # arrow direction unchanged
++        out.pose.position.x, out.pose.position.y, out.pose.position.z = r['x'], r['y'], p.z
++        what = {1: 'robot can turn on the spot there', 2: 'cannot turn on the spot within reach, '
++                'but the outline is clear', 3: 'NO clear place within reach - clearest one taken'}[r['tier']]
++        if r['moved'] > 0.0:
++            self.get_logger().warn(
++                f"goal ({p.x:.2f}, {p.y:.2f}) too close to a wall (outline {r['clear_before']:.2f} m, centre "
++                f"{r['centre_before']:.2f} m) -> moved {r['moved']:.2f} m to ({r['x']:.2f}, {r['y']:.2f}), "
++                f"outline {r['clear_after']:.2f} m: {what}")
++        else:
++            self.get_logger().info(f"goal ({p.x:.2f}, {p.y:.2f}) ok (outline {r['clear_before']:.2f} m, "
++                                   f"{what}) - unchanged")
++        self._pub.publish(out)
++
++
++def main(args=None):
++    rclpy.init(args=args)
++    node = GoalKeeper()
++    try:
++        rclpy.spin(node)
++    except KeyboardInterrupt:
++        pass
++    finally:
++        node.destroy_node()
++        if rclpy.ok():
++            rclpy.shutdown()
++
++
++if __name__ == '__main__':
++    main()
+--- /dev/null	2026-12-13 12:42:38.076136814 +0100
++++ test/test_goal_core.py	2026-12-13 17:45:01.076205601 +0100
+@@ -0,0 +1,67 @@
++"""Run:  cd sabby_nav && python3 -m pytest test/test_goal_core.py   (no ROS needed)"""
++import math
++import os
++import sys
++import unittest
++
++import numpy as np
++
++sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
++from sabby_nav.goal_core import SPIN_RADIUS, ClearanceMap, adjust_goal, centre_distance, clearance  # noqa: E402
++
++
++def corridor(width, length=8.0, res=0.05):
++    """Walls along x at y = 0 and y = width (1 cell thick), free between; origin (0, -0.5)."""
++    h = int(round((width + 1.0) / res)); w = int(round(length / res))
++    g = np.full((h, w), -1, dtype=int)
++    ys = -0.5 + (np.arange(h) + 0.5) * res
++    g[(ys > 0.0) & (ys < width)] = 0
++    g[(ys > -0.05) & (ys <= 0.0)] = 100
++    g[(ys >= width) & (ys < width + 0.05)] = 100
++    return ClearanceMap(g.ravel(), w, h, res, 0.0, -0.5)
++
++
++class TestClearance(unittest.TestCase):
++    def test_middle_of_3m_corridor(self):
++        cm = corridor(3.0)
++        self.assertAlmostEqual(clearance(cm, 4.0, 1.5, 0.0), 1.2, delta=0.05)   # 1.5 - 0.30 half width
++        self.assertAlmostEqual(centre_distance(cm, 4.0, 1.5), 1.5, delta=0.05)
++
++    def test_touching_wall_is_zero(self):
++        self.assertEqual(clearance(corridor(3.0), 4.0, 0.2, 0.0), 0.0)
++
++    def test_outside_map_is_blocked(self):
++        self.assertEqual(clearance(corridor(3.0), -5.0, 1.5, 0.0), 0.0)
++
++
++class TestAdjustGoal(unittest.TestCase):
++    def test_clear_goal_unchanged(self):
++        r = adjust_goal(corridor(3.0), 4.0, 1.5, 0.3)
++        self.assertEqual((r['x'], r['y'], r['moved'], r['tier']), (4.0, 1.5, 0.0, 1))
++
++    def test_goal_at_wall_moved_to_spin_safe_spot(self):
++        cm = corridor(3.0)
++        r = adjust_goal(cm, 4.0, 2.65, math.pi)            # side 8 cm from the left wall, facing back
++        self.assertEqual(r['tier'], 1)
++        self.assertGreaterEqual(r['centre_after'], SPIN_RADIUS + 0.10)
++        self.assertAlmostEqual(r['x'], 4.0)                 # moved straight away from the wall
++        self.assertLess(r['y'], 2.65)
++        self.assertLessEqual(r['moved'], 0.40)
++
++    def test_narrow_corridor_falls_back_to_outline(self):
++        r = adjust_goal(corridor(1.2), 4.0, 0.35, 0.0)     # 1.2 m: nowhere to turn on the spot
++        self.assertEqual(r['tier'], 2)
++        self.assertGreaterEqual(r['clear_after'], 0.25 - 1e-9)
++
++    def test_no_clear_place_never_worse(self):
++        r = adjust_goal(corridor(0.7), 4.0, 0.30, 0.0)     # robot 0.6 m wide in 0.7 m
++        self.assertEqual(r['tier'], 3)
++        self.assertGreaterEqual(r['clear_after'], r['clear_before'])
++
++    def test_never_further_than_search(self):
++        r = adjust_goal(corridor(3.0), 4.0, 0.1, 0.0, search=0.5)
++        self.assertLessEqual(r['moved'], 0.5 + 1e-9)
++
++
++if __name__ == '__main__':
++    unittest.main()

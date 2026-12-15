@@ -1,0 +1,489 @@
+[INFO] [launch]: All log files can be found below /home/roshan/.ros/log/2026-12-14-02-32-39-550336-Panchal-200925
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [controller_server-1]: process started with pid [200945]
+[INFO] [planner_server-2]: process started with pid [200946]
+[INFO] [behavior_server-3]: process started with pid [200947]
+[INFO] [bt_navigator-4]: process started with pid [200948]
+[INFO] [velocity_smoother-5]: process started with pid [200949]
+[INFO] [collision_monitor-6]: process started with pid [200950]
+[INFO] [lifecycle_manager-7]: process started with pid [200951]
+[INFO] [twist_to_duty-8]: process started with pid [200952]
+[velocity_smoother-5] [INFO] [1797211959.706950631] [velocity_smoother]: 
+[velocity_smoother-5] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-5] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1797211959.726271789] [controller_server]: 
+[controller_server-1] 	controller_server lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1797211959.732912001] [controller_server]: Creating controller server
+[lifecycle_manager-7] [INFO] [1797211959.735305782] [lifecycle_manager_navigation]: Creating
+[behavior_server-3] [INFO] [1797211959.737233234] [behavior_server]: 
+[behavior_server-3] 	behavior_server lifecycle node launched. 
+[behavior_server-3] 	Waiting on external lifecycle transitions to activate
+[behavior_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1797211959.738534736] [planner_server]: 
+[planner_server-2] 	planner_server lifecycle node launched. 
+[planner_server-2] 	Waiting on external lifecycle transitions to activate
+[planner_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1797211959.740965457] [planner_server]: Creating
+[lifecycle_manager-7] [INFO] [1797211959.742172581] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[bt_navigator-4] [INFO] [1797211959.747810575] [bt_navigator]: 
+[bt_navigator-4] 	bt_navigator lifecycle node launched. 
+[bt_navigator-4] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-4] [INFO] [1797211959.750335824] [bt_navigator]: Creating
+[collision_monitor-6] [INFO] [1797211959.759226116] [collision_monitor]: 
+[collision_monitor-6] 	collision_monitor lifecycle node launched. 
+[collision_monitor-6] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1797211959.765980103] [global_costmap.global_costmap]: 
+[planner_server-2] 	global_costmap lifecycle node launched. 
+[planner_server-2] 	Waiting on external lifecycle transitions to activate
+[planner_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1797211959.766148761] [local_costmap.local_costmap]: 
+[controller_server-1] 	local_costmap lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1797211959.766724586] [global_costmap.global_costmap]: Creating Costmap
+[controller_server-1] [INFO] [1797211959.766804577] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-7] [INFO] [1797211960.002225784] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-7] [INFO] [1797211960.002274896] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-1] [INFO] [1797211960.002585992] [controller_server]: Configuring controller interface
+[controller_server-1] [INFO] [1797211960.002612252] [controller_server]: getting progress checker plugins..
+[controller_server-1] [INFO] [1797211960.002789616] [controller_server]: getting goal checker plugins..
+[controller_server-1] [INFO] [1797211960.002873083] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-1] [INFO] [1797211960.002918028] [local_costmap.local_costmap]: Configuring
+[controller_server-1] [INFO] [1797211960.012046369] [local_costmap.local_costmap]: Using plugin "static_layer"
+[controller_server-1] [INFO] [1797211960.016028543] [local_costmap.local_costmap]: Subscribing to the map topic (/clean_map) with transient local durability
+[controller_server-1] [INFO] [1797211960.018105807] [local_costmap.local_costmap]: Initialized plugin "static_layer"
+[controller_server-1] [INFO] [1797211960.018139501] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-1] [INFO] [1797211960.018581804] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-1] [INFO] [1797211960.022436297] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-1] [INFO] [1797211960.022472135] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-1] [INFO] [1797211960.023022802] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-1] [INFO] [1797211960.049578974] [local_costmap.local_costmap]: StaticLayer: Resizing static layer to 778 X 217 at 0.050000 m/pix
+[controller_server-1] [INFO] [1797211960.049946757] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::PoseProgressChecker
+[controller_server-1] [INFO] [1797211960.050543231] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-1] [INFO] [1797211960.052062003] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-1] [INFO] [1797211960.052676741] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-1] [INFO] [1797211960.054727916] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-1] [INFO] [1797211960.056343731] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-1] [INFO] [1797211960.058241116] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-1] [INFO] [1797211960.058291411] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-1] [INFO] [1797211960.058976241] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[controller_server-1] [INFO] [1797211960.059015475] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[controller_server-1] [INFO] [1797211960.059255437] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-1] [INFO] [1797211960.059277329] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-1] [INFO] [1797211960.059557527] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[controller_server-1] [INFO] [1797211960.059588295] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-1] [INFO] [1797211960.060057409] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-1] [INFO] [1797211960.060095731] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-1] [INFO] [1797211960.060435261] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-1] [INFO] [1797211960.060913231] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[controller_server-1] [INFO] [1797211960.060995025] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-1] [INFO] [1797211960.061269873] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-1] [INFO] [1797211960.061297205] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[controller_server-1] [INFO] [1797211960.062885658] [controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1797211960.067061697] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-1] [INFO] [1797211960.067108125] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-7] [INFO] [1797211960.075986104] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-2] [INFO] [1797211960.076201189] [planner_server]: Configuring
+[planner_server-2] [INFO] [1797211960.076231416] [global_costmap.global_costmap]: Configuring
+[planner_server-2] [INFO] [1797211960.083921657] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-2] [INFO] [1797211960.087448974] [global_costmap.global_costmap]: Subscribing to the map topic (/clean_map) with transient local durability
+[planner_server-2] [INFO] [1797211960.089866770] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-2] [INFO] [1797211960.089929989] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-2] [INFO] [1797211960.090989656] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-2] [INFO] [1797211960.095348950] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-2] [INFO] [1797211960.095395638] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-2] [INFO] [1797211960.096121546] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-2] [INFO] [1797211960.128926703] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 778 X 217 at 0.050000 m/pix
+[planner_server-2] [INFO] [1797211960.134167959] [planner_server]: Created global planner plugin GridBased of type nav2_smac_planner::SmacPlannerLattice
+[planner_server-2] [INFO] [1797211960.134241037] [planner_server]: Configuring GridBased of type SmacPlannerLattice
+[planner_server-2] [INFO] [1797211960.136804828] [planner_server]: Even sized heuristic lookup table size set 400.000000, increasing size by 1 to make odd
+[twist_to_duty-8] [INFO] [1797211960.172469683] [twist_to_duty]: twist_to_duty: /cmd_vel_phys (m/s, rad/s) -> /cmd_vel (duty fractions), speed_per_duty=6.5, kick_duty=0.04, min_moving_speed=0.0
+[planner_server-2] [INFO] [1797211960.495621956] [planner_server]: Configured plugin GridBased of type SmacPlannerLattice with maximum iterations 1000000, max on approach iterations 1000, and not allowing unknown traversal. Tolerance 0.25. Using motion model: State Lattice. State lattice file: /opt/ros/jazzy/share/nav2_smac_planner/sample_primitives/5cm_resolution/1m_turning_radius/diff/output.json.
+[planner_server-2] [INFO] [1797211960.495729649] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-7] [INFO] [1797211960.507473358] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-3] [INFO] [1797211960.507723018] [behavior_server]: Configuring
+[behavior_server-3] [INFO] [1797211960.512082543] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-3] [INFO] [1797211960.512941782] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-3] [INFO] [1797211960.513695833] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-3] [INFO] [1797211960.514313677] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-3] [INFO] [1797211960.522634857] [behavior_server]: Configuring spin
+[behavior_server-3] [INFO] [1797211960.530575380] [behavior_server]: Configuring backup
+[behavior_server-3] [INFO] [1797211960.537003693] [behavior_server]: Configuring drive_on_heading
+[behavior_server-3] [INFO] [1797211960.542869256] [behavior_server]: Configuring wait
+[lifecycle_manager-7] [INFO] [1797211960.548794672] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-4] [INFO] [1797211960.549009256] [bt_navigator]: Configuring
+[bt_navigator-4] [INFO] [1797211960.555419114] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-4] [WARN] [1797211960.559354500] [bt_navigator]: Error_code parameters were not set. Using default values of: follow_path_error_code compute_path_error_code
+[bt_navigator-4] Make sure these match your BT and there are not other sources of error codes youreported to your application
+[bt_navigator-4] [INFO] [1797211960.615475792] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[lifecycle_manager-7] [INFO] [1797211960.641352884] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-5] [INFO] [1797211960.641626459] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-7] [INFO] [1797211960.647759777] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[collision_monitor-6] [INFO] [1797211960.648106981] [collision_monitor]: Configuring
+[collision_monitor-6] [INFO] [1797211960.653919524] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-6] [INFO] [1797211960.656440615] [collision_monitor]: [SlowdownZone]: Creating Polygon
+[collision_monitor-6] [INFO] [1797211960.656509414] [collision_monitor]: [SlowdownZone]: Creating VelocityPolygon
+[collision_monitor-6] [INFO] [1797211960.660112784] [collision_monitor]: [StopZone]: Creating Polygon
+[collision_monitor-6] [INFO] [1797211960.660209036] [collision_monitor]: [StopZone]: Creating VelocityPolygon
+[lifecycle_manager-7] [INFO] [1797211960.673548462] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-1] [INFO] [1797211960.673679699] [controller_server]: Activating
+[controller_server-1] [INFO] [1797211960.673704927] [local_costmap.local_costmap]: Activating
+[controller_server-1] [INFO] [1797211960.673711579] [local_costmap.local_costmap]: Checking transform
+[controller_server-1] [INFO] [1797211960.673841364] [local_costmap.local_costmap]: start
+[controller_server-1] [WARN] [1797211960.925352279] [controller_server]: Parameter controller_server.verbose not found
+[controller_server-1] [INFO] [1797211960.927936769] [controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1797211960.928197350] [MPPIController]: Activated MPPI Controller: FollowPath
+[controller_server-1] [INFO] [1797211960.928229230] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797211961.034491375] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-7] [INFO] [1797211961.034571837] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-2] [INFO] [1797211961.035051881] [planner_server]: Activating
+[planner_server-2] [INFO] [1797211961.035125380] [global_costmap.global_costmap]: Activating
+[planner_server-2] [INFO] [1797211961.035139276] [global_costmap.global_costmap]: Checking transform
+[planner_server-2] [INFO] [1797211961.035413803] [global_costmap.global_costmap]: start
+[planner_server-2] [INFO] [1797211962.087486698] [planner_server]: Activating plugin GridBased of type SmacPlannerLattice
+[planner_server-2] [INFO] [1797211962.090697248] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797211962.202013577] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-7] [INFO] [1797211962.202089810] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-3] [INFO] [1797211962.202568031] [behavior_server]: Activating
+[behavior_server-3] [INFO] [1797211962.202605512] [behavior_server]: Activating spin
+[behavior_server-3] [INFO] [1797211962.202620891] [behavior_server]: Activating backup
+[behavior_server-3] [INFO] [1797211962.202631020] [behavior_server]: Activating drive_on_heading
+[behavior_server-3] [INFO] [1797211962.202640157] [behavior_server]: Activating wait
+[behavior_server-3] [INFO] [1797211962.202654885] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797211962.309399139] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-7] [INFO] [1797211962.309470112] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-4] [INFO] [1797211962.309961468] [bt_navigator]: Activating
+[bt_navigator-4] [INFO] [1797211962.450555416] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797211962.563787074] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-7] [INFO] [1797211962.563903955] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-5] [INFO] [1797211962.564672693] [velocity_smoother]: Activating
+[velocity_smoother-5] [INFO] [1797211962.564842804] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797211962.679961287] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-7] [INFO] [1797211962.680064161] [lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[collision_monitor-6] [INFO] [1797211962.680697565] [collision_monitor]: Activating
+[collision_monitor-6] [INFO] [1797211962.681017107] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797211962.794761711] [lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[lifecycle_manager-7] [INFO] [1797211962.794852362] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-7] [INFO] [1797211962.794870006] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[bt_navigator-4] [INFO] [1797211966.703291549] [bt_navigator]: Begin navigating from current location (13.18, 0.67) to (21.52, 1.67)
+[controller_server-1] [INFO] [1797211966.735043581] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN] [1797211966.735131537] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-1] [WARN] [1797211966.735152657] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[controller_server-1] [INFO] [1797211969.835338111] [controller_server]: Passing new path to controller.
+[collision_monitor-6] [INFO] [1797211974.029616446] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797211974.183154383] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-6] [INFO] [1797211974.387892669] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797211974.809203731] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-6] [INFO] [1797211975.024071755] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797211975.392810022] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-6] [INFO] [1797211975.596834102] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[controller_server-1] [INFO] [1797211975.885402401] [controller_server]: Passing new path to controller.
+[collision_monitor-6] [INFO] [1797211976.015660902] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-6] [INFO] [1797211976.066471376] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[controller_server-1] [INFO] [1797211976.935366635] [controller_server]: Passing new path to controller.
+[collision_monitor-6] [INFO] [1797211977.128700621] [collision_monitor]: Robot to continue normal operation
+[controller_server-1] [INFO] [1797211977.935408668] [controller_server]: Passing new path to controller.
+[collision_monitor-6] [INFO] [1797211978.172681649] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797211985.849125084] [collision_monitor]: Robot to stop due to StopZone polygon
+[collision_monitor-6] [INFO] [1797211985.900771982] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797211986.003705663] [collision_monitor]: Robot to stop due to StopZone polygon
+[collision_monitor-6] [INFO] [1797211986.167892951] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797211986.270600897] [collision_monitor]: Robot to stop due to StopZone polygon
+[twist_to_duty-8] [WARN] [1797211988.758988060] [twist_to_duty]: no command received - sent zero duty
+[controller_server-1] [ERROR] [1797211991.285807538] [controller_server]: Failed to make progress
+[controller_server-1] [INFO] [1797211991.288176791] [controller_server]: Optimizer reset
+[controller_server-1] [WARN] [1797211991.288343264] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797211991.304362335] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[controller_server-1] [INFO] [1797211991.306795178] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN] [1797211991.483737768] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 5.6641 Hz.
+[controller_server-1] [ERROR] [1797211996.484120289] [controller_server]: Failed to make progress
+[controller_server-1] [INFO] [1797211996.485833419] [controller_server]: Optimizer reset
+[controller_server-1] [WARN] [1797211996.485967281] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797211996.504241902] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797211996.505332282] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797211996.508642885] [behavior_server]: Running backup
+[collision_monitor-6] [INFO] [1797211996.793897089] [collision_monitor]: Robot to continue normal operation
+[behavior_server-3] [INFO] [1797212000.409088141] [behavior_server]: backup completed successfully
+[controller_server-1] [INFO] [1797212000.444141794] [controller_server]: Received a goal, begin computing control effort.
+[collision_monitor-6] [INFO] [1797212000.695916592] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797212004.593268938] [collision_monitor]: Robot to stop due to StopZone polygon
+[collision_monitor-6] [INFO] [1797212004.645247528] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797212004.850373813] [collision_monitor]: Robot to stop due to StopZone polygon
+[collision_monitor-6] [INFO] [1797212004.953006261] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797212005.067166009] [collision_monitor]: Robot to stop due to StopZone polygon
+[collision_monitor-6] [INFO] [1797212005.487480417] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797212005.590459006] [collision_monitor]: Robot to stop due to StopZone polygon
+[twist_to_duty-8] [WARN] [1797212008.109039012] [twist_to_duty]: no command received - sent zero duty
+[collision_monitor-6] [INFO] [1797212008.169119122] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797212008.271914099] [collision_monitor]: Robot to stop due to StopZone polygon
+[controller_server-1] [ERROR] [1797212009.294598426] [controller_server]: Failed to make progress
+[controller_server-1] [INFO] [1797212009.296121570] [controller_server]: Optimizer reset
+[controller_server-1] [WARN] [1797212009.296258968] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797212009.314121296] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[controller_server-1] [INFO] [1797212009.315296245] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN] [1797212009.483343244] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 5.9568 Hz.
+[collision_monitor-6] [INFO] [1797212009.548170489] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-6] [INFO] [1797212009.599489680] [collision_monitor]: Robot to stop due to StopZone polygon
+[twist_to_duty-8] [WARN] [1797212012.108548267] [twist_to_duty]: no command received - sent zero duty
+[controller_server-1] [ERROR] [1797212014.483611795] [controller_server]: Failed to make progress
+[controller_server-1] [INFO] [1797212014.484704398] [controller_server]: Optimizer reset
+[controller_server-1] [WARN] [1797212014.484869319] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797212014.504231567] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797212014.505339870] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797212014.507535999] [behavior_server]: Running backup
+[collision_monitor-6] [INFO] [1797212014.783329002] [collision_monitor]: Robot to continue normal operation
+[behavior_server-3] [INFO] [1797212018.407834041] [behavior_server]: backup completed successfully
+[controller_server-1] [INFO] [1797212018.444138469] [controller_server]: Received a goal, begin computing control effort.
+[collision_monitor-6] [INFO] [1797212018.687875268] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797212022.224291001] [collision_monitor]: Robot to stop due to StopZone polygon
+[controller_server-1] [ERROR] [1797212023.444470090] [controller_server]: Failed to make progress
+[controller_server-1] [INFO] [1797212023.445891843] [controller_server]: Optimizer reset
+[controller_server-1] [WARN] [1797212023.446044781] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797212023.464134167] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[controller_server-1] [INFO] [1797212023.464809447] [controller_server]: Received a goal, begin computing control effort.
+[twist_to_duty-8] [WARN] [1797212024.708378588] [twist_to_duty]: no command received - sent zero duty
+[controller_server-1] [ERROR] [1797212028.515138218] [controller_server]: Failed to make progress
+[controller_server-1] [INFO] [1797212028.516185787] [controller_server]: Optimizer reset
+[controller_server-1] [WARN] [1797212028.516293179] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797212028.533880122] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797212028.534249476] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797212028.535228907] [behavior_server]: Running backup
+[collision_monitor-6] [INFO] [1797212028.830014331] [collision_monitor]: Robot to continue normal operation
+[behavior_server-3] [INFO] [1797212032.435438998] [behavior_server]: backup completed successfully
+[controller_server-1] [INFO] [1797212032.475028115] [controller_server]: Received a goal, begin computing control effort.
+[collision_monitor-6] [INFO] [1797212032.748336330] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797212036.296921671] [collision_monitor]: Robot to stop due to StopZone polygon
+[twist_to_duty-8] [WARN] [1797212038.808224292] [twist_to_duty]: no command received - sent zero duty
+[controller_server-1] [ERROR] [1797212041.375346297] [controller_server]: Failed to make progress
+[controller_server-1] [INFO] [1797212041.375748734] [controller_server]: Optimizer reset
+[controller_server-1] [WARN] [1797212041.375792306] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797212041.394346408] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[controller_server-1] [INFO] [1797212041.395537277] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN] [1797212041.481651726] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 11.6349 Hz.
+[controller_server-1] [ERROR] [1797212046.481939568] [controller_server]: Failed to make progress
+[controller_server-1] [INFO] [1797212046.483019820] [controller_server]: Optimizer reset
+[controller_server-1] [WARN] [1797212046.483106533] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797212046.494186894] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797212046.494987449] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797212046.497482641] [behavior_server]: Running backup
+[collision_monitor-6] [INFO] [1797212046.801984868] [collision_monitor]: Robot to continue normal operation
+[behavior_server-3] [INFO] [1797212050.397866400] [behavior_server]: backup completed successfully
+[controller_server-1] [INFO] [1797212050.434098510] [controller_server]: Received a goal, begin computing control effort.
+[collision_monitor-6] [INFO] [1797212050.724755655] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797212054.278925513] [collision_monitor]: Robot to stop due to StopZone polygon
+[collision_monitor-6] [INFO] [1797212054.329766551] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797212054.381007601] [collision_monitor]: Robot to stop due to StopZone polygon
+[twist_to_duty-8] [WARN] [1797212056.858548704] [twist_to_duty]: no command received - sent zero duty
+[controller_server-1] [ERROR] [1797212059.284466757] [controller_server]: Failed to make progress
+[controller_server-1] [INFO] [1797212059.285992416] [controller_server]: Optimizer reset
+[controller_server-1] [WARN] [1797212059.286119575] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797212059.303961440] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[controller_server-1] [INFO] [1797212059.304753510] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN] [1797212059.479975815] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 5.7101 Hz.
+[controller_server-1] [ERROR] [1797212064.480153055] [controller_server]: Failed to make progress
+[controller_server-1] [INFO] [1797212064.480479359] [controller_server]: Optimizer reset
+[controller_server-1] [WARN] [1797212064.480517801] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797212064.494051427] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797212064.494574059] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797212064.496241996] [behavior_server]: Running backup
+[collision_monitor-6] [INFO] [1797212064.777077900] [collision_monitor]: Robot to continue normal operation
+[behavior_server-3] [INFO] [1797212068.396670667] [behavior_server]: backup completed successfully
+[controller_server-1] [INFO] [1797212068.434244293] [controller_server]: Received a goal, begin computing control effort.
+[collision_monitor-6] [INFO] [1797212068.680131203] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797212071.978954735] [collision_monitor]: Robot to stop due to StopZone polygon
+[collision_monitor-6] [INFO] [1797212073.018929372] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797212073.121262453] [collision_monitor]: Robot to stop due to StopZone polygon
+[controller_server-1] [ERROR] [1797212073.434647824] [controller_server]: Failed to make progress
+[controller_server-1] [INFO] [1797212073.435428461] [controller_server]: Optimizer reset
+[controller_server-1] [WARN] [1797212073.435506168] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797212073.454062478] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[controller_server-1] [INFO] [1797212073.454967890] [controller_server]: Received a goal, begin computing control effort.
+[twist_to_duty-8] [WARN] [1797212075.608388766] [twist_to_duty]: no command received - sent zero duty
+[controller_server-1] [ERROR] [1797212078.505207838] [controller_server]: Failed to make progress
+[controller_server-1] [INFO] [1797212078.505949933] [controller_server]: Optimizer reset
+[controller_server-1] [WARN] [1797212078.505993114] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797212078.523971749] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797212078.524339841] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797212078.525473353] [behavior_server]: Running backup
+[collision_monitor-6] [INFO] [1797212078.800255327] [collision_monitor]: Robot to continue normal operation
+[behavior_server-3] [INFO] [1797212082.425683604] [behavior_server]: backup completed successfully
+[controller_server-1] [INFO] [1797212082.464608103] [controller_server]: Received a goal, begin computing control effort.
+[collision_monitor-6] [INFO] [1797212082.743098638] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797212086.418496568] [collision_monitor]: Robot to stop due to StopZone polygon
+[collision_monitor-6] [INFO] [1797212087.550299863] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797212087.702932592] [collision_monitor]: Robot to stop due to StopZone polygon
+[twist_to_duty-8] [WARN] [1797212090.208282596] [twist_to_duty]: no command received - sent zero duty
+[collision_monitor-6] [INFO] [1797212090.667711510] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797212090.770235991] [collision_monitor]: Robot to stop due to StopZone polygon
+[controller_server-1] [ERROR] [1797212091.515167671] [controller_server]: Failed to make progress
+[controller_server-1] [INFO] [1797212091.516150018] [controller_server]: Optimizer reset
+[controller_server-1] [WARN] [1797212091.516291053] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797212091.534185121] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[controller_server-1] [INFO] [1797212091.535497769] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN] [1797212091.679542263] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 6.9508 Hz.
+[twist_to_duty-8] [WARN] [1797212093.258717281] [twist_to_duty]: no command received - sent zero duty
+[controller_server-1] [ERROR] [1797212096.679818232] [controller_server]: Failed to make progress
+[controller_server-1] [INFO] [1797212096.680556390] [controller_server]: Optimizer reset
+[controller_server-1] [WARN] [1797212096.680620441] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797212096.694125075] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797212096.694785376] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797212096.696260911] [behavior_server]: Running drive_on_heading
+[behavior_server-3] [WARN] [1797212106.696536082] [behavior_server]: Exceeded time allowance before reaching the DriveOnHeading goal - Exiting DriveOnHeading
+[behavior_server-3] [WARN] [1797212106.696604551] [behavior_server]: drive_on_heading failed
+[behavior_server-3] [WARN] [1797212106.696621423] [behavior_server]: [drive_on_heading] [ActionServer] Aborting handle.
+[behavior_server-3] [INFO] [1797212106.713984623] [behavior_server]: Running wait
+[collision_monitor-6] [INFO] [1797212107.044719890] [collision_monitor]: Robot to continue normal operation
+[twist_to_duty-8] [WARN] [1797212108.258718463] [twist_to_duty]: no command received - sent zero duty
+[behavior_server-3] [INFO] [1797212111.714192475] [behavior_server]: wait completed successfully
+[controller_server-1] [INFO] [1797212111.754586765] [controller_server]: Received a goal, begin computing control effort.
+[collision_monitor-6] [INFO] [1797212111.866560998] [collision_monitor]: Robot to stop due to StopZone polygon
+[twist_to_duty-8] [WARN] [1797212114.358659289] [twist_to_duty]: no command received - sent zero duty
+[controller_server-1] [ERROR] [1797212116.755085564] [controller_server]: Failed to make progress
+[controller_server-1] [INFO] [1797212116.755851034] [controller_server]: Optimizer reset
+[controller_server-1] [WARN] [1797212116.755909103] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797212116.773851583] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[controller_server-1] [INFO] [1797212116.774375098] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN] [1797212116.878777506] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 9.5834 Hz.
+[controller_server-1] [ERROR] [1797212121.878949032] [controller_server]: Failed to make progress
+[controller_server-1] [INFO] [1797212121.879786597] [controller_server]: Optimizer reset
+[controller_server-1] [WARN] [1797212121.879831802] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797212121.894029902] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797212121.894496189] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797212121.895795302] [behavior_server]: Running drive_on_heading
+[behavior_server-3] [WARN] [1797212131.895994896] [behavior_server]: Exceeded time allowance before reaching the DriveOnHeading goal - Exiting DriveOnHeading
+[behavior_server-3] [WARN] [1797212131.896041484] [behavior_server]: drive_on_heading failed
+[behavior_server-3] [WARN] [1797212131.896049028] [behavior_server]: [drive_on_heading] [ActionServer] Aborting handle.
+[behavior_server-3] [INFO] [1797212131.913873348] [behavior_server]: Running wait
+[collision_monitor-6] [INFO] [1797212132.270273777] [collision_monitor]: Robot to continue normal operation
+[behavior_server-3] [INFO] [1797212136.914104456] [behavior_server]: wait completed successfully
+[controller_server-1] [INFO] [1797212136.953962242] [controller_server]: Received a goal, begin computing control effort.
+[collision_monitor-6] [INFO] [1797212137.025323575] [collision_monitor]: Robot to stop due to StopZone polygon
+[twist_to_duty-8] [WARN] [1797212139.558420090] [twist_to_duty]: no command received - sent zero duty
+[controller_server-1] [ERROR] [1797212141.954327226] [controller_server]: Failed to make progress
+[controller_server-1] [INFO] [1797212141.955399452] [controller_server]: Optimizer reset
+[controller_server-1] [WARN] [1797212141.955480435] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797212141.974036291] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[controller_server-1] [INFO] [1797212141.974696924] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN] [1797212142.079177303] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 9.5775 Hz.
+[controller_server-1] [ERROR] [1797212147.079400495] [controller_server]: Failed to make progress
+[controller_server-1] [INFO] [1797212147.080086645] [controller_server]: Optimizer reset
+[controller_server-1] [WARN] [1797212147.080122984] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797212147.093999060] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797212147.094526832] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797212147.095917548] [behavior_server]: Running drive_on_heading
+[collision_monitor-6] [INFO] [1797212152.642931322] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797212152.744799984] [collision_monitor]: Robot to stop due to StopZone polygon
+[twist_to_duty-8] [WARN] [1797212155.208280361] [twist_to_duty]: no command received - sent zero duty
+[behavior_server-3] [WARN] [1797212157.096093405] [behavior_server]: Exceeded time allowance before reaching the DriveOnHeading goal - Exiting DriveOnHeading
+[behavior_server-3] [WARN] [1797212157.096139432] [behavior_server]: drive_on_heading failed
+[behavior_server-3] [WARN] [1797212157.096146435] [behavior_server]: [drive_on_heading] [ActionServer] Aborting handle.
+[behavior_server-3] [INFO] [1797212157.114134947] [behavior_server]: Running wait
+[collision_monitor-6] [INFO] [1797212157.441494745] [collision_monitor]: Robot to continue normal operation
+[twist_to_duty-8] [WARN] [1797212158.708310882] [twist_to_duty]: no command received - sent zero duty
+[behavior_server-3] [INFO] [1797212162.114376974] [behavior_server]: wait completed successfully
+[controller_server-1] [INFO] [1797212162.154252218] [controller_server]: Received a goal, begin computing control effort.
+[collision_monitor-6] [INFO] [1797212162.276676386] [collision_monitor]: Robot to stop due to StopZone polygon
+[twist_to_duty-8] [WARN] [1797212164.808260969] [twist_to_duty]: no command received - sent zero duty
+[bt_navigator-4] [ERROR] [1797212166.734454080] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-4] [INFO] [1797212166.734779482] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-4] [INFO] [1797212166.735146102] [bt_navigator]: Goal canceled
+[controller_server-1] [INFO] [1797212166.754454185] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-1] [INFO] [1797212166.754512635] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-1] [INFO] [1797212166.755408019] [controller_server]: Optimizer reset
+[collision_monitor-6] [INFO] [1797212166.974941749] [collision_monitor]: Robot to continue normal operation
+[twist_to_duty-8] [WARN] [1797212168.308425714] [twist_to_duty]: no command received - sent zero duty
+[controller_server-1] [INFO] [1797212170.385890266] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-1] [INFO] [1797212170.386105751] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-1] [INFO] [1797212170.386210378] [controller_server]: Deactivating
+[controller_server-1] [INFO] [1797212170.386264831] [MPPIController]: Deactivated MPPI Controller: FollowPath
+[controller_server-1] [INFO] [1797212170.386288184] [local_costmap.local_costmap]: Deactivating
+[planner_server-2] [INFO] [1797212170.390957136] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-2] [INFO] [1797212170.391668333] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-2] [INFO] [1797212170.391802175] [planner_server]: Deactivating
+[planner_server-2] [INFO] [1797212170.391834345] [global_costmap.global_costmap]: Deactivating
+[behavior_server-3] [INFO] [1797212170.398486447] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-3] [INFO] [1797212170.398653601] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-3] [INFO] [1797212170.398822739] [behavior_server]: Deactivating
+[behavior_server-3] [INFO] [1797212170.398897169] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[bt_navigator-4] [INFO] [1797212170.407836422] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-4] [INFO] [1797212170.408273123] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-4] [INFO] [1797212170.408441660] [bt_navigator]: Deactivating
+[bt_navigator-4] [INFO] [1797212170.408496092] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[behavior_server-3] [INFO] [1797212170.412984324] [behavior_server]: Cleaning up
+[velocity_smoother-5] [INFO] [1797212170.415534761] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-5] [INFO] [1797212170.415885310] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-5] [INFO] [1797212170.415990257] [velocity_smoother]: Deactivating
+[velocity_smoother-5] [INFO] [1797212170.416022448] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[behavior_server-3] [INFO] [1797212170.416054448] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[bt_navigator-4] [INFO] [1797212170.419080249] [bt_navigator]: Cleaning up
+[collision_monitor-6] [INFO] [1797212170.423062859] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[collision_monitor-6] [INFO] [1797212170.423356271] [collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[collision_monitor-6] [INFO] [1797212170.423460177] [collision_monitor]: Deactivating
+[collision_monitor-6] [INFO] [1797212170.423548663] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[velocity_smoother-5] [INFO] [1797212170.426568944] [velocity_smoother]: Cleaning up
+[velocity_smoother-5] [INFO] [1797212170.426635318] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797212170.427930785] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-7] [INFO] [1797212170.428084213] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-7] [INFO] [1797212170.428129188] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[velocity_smoother-5] [INFO] [1797212170.432504006] [velocity_smoother]: Destroying
+[collision_monitor-6] [INFO] [1797212170.434215405] [collision_monitor]: Cleaning up
+[collision_monitor-6] [INFO] [1797212170.434707751] [collision_monitor]: [SlowdownZone]: Destroying VelocityPolygon
+[collision_monitor-6] [INFO] [1797212170.434726646] [collision_monitor]: [SlowdownZone]: Destroying Polygon
+[collision_monitor-6] [INFO] [1797212170.434751142] [collision_monitor]: [StopZone]: Destroying VelocityPolygon
+[collision_monitor-6] [INFO] [1797212170.434759007] [collision_monitor]: [StopZone]: Destroying Polygon
+[collision_monitor-6] [INFO] [1797212170.434769557] [collision_monitor]: [scan]: Destroying Scan
+[collision_monitor-6] [INFO] [1797212170.443049540] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[behavior_server-3] [INFO] [1797212170.449988210] [behavior_server]: Destroying
+[collision_monitor-6] [INFO] [1797212170.454360253] [collision_monitor]: Destroying
+[controller_server-1] [INFO] [1797212170.474181392] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-1] [INFO] [1797212170.484631156] [controller_server]: Cleaning up
+[controller_server-1] [INFO] [1797212170.486358184] [MPPIController]: Cleaned up MPPI Controller: FollowPath
+[controller_server-1] [INFO] [1797212170.486819191] [local_costmap.local_costmap]: Cleaning up
+[lifecycle_manager-7] [INFO] [1797212170.510796456] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[controller_server-1] [INFO] [1797212170.521362849] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-1] [INFO] [1797212170.528564955] [local_costmap.local_costmap]: Destroying
+[controller_server-1] [INFO] [1797212170.537521851] [controller_server]: Destroying
+[twist_to_duty-8] Traceback (most recent call last):
+[twist_to_duty-8]   File "/home/roshan/vesc_ws/install/sabby_nav/lib/sabby_nav/twist_to_duty", line 33, in <module>
+[twist_to_duty-8]     sys.exit(load_entry_point('sabby-nav==0.1.0', 'console_scripts', 'twist_to_duty')())
+[twist_to_duty-8]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[twist_to_duty-8]   File "/home/roshan/vesc_ws/install/sabby_nav/lib/python3.12/site-packages/sabby_nav/twist_to_duty.py", line 230, in main
+[twist_to_duty-8]     rclpy.spin(node)
+[twist_to_duty-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[twist_to_duty-8]     executor.spin_once()
+[twist_to_duty-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+[twist_to_duty-8]     self._spin_once_impl(timeout_sec)
+[twist_to_duty-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 915, in _spin_once_impl
+[twist_to_duty-8]     handler, entity, node = self.wait_for_ready_callbacks(
+[twist_to_duty-8]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[twist_to_duty-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+[twist_to_duty-8]     return next(self._cb_iter)
+[twist_to_duty-8]            ^^^^^^^^^^^^^^^^^^^
+[twist_to_duty-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 793, in _wait_for_ready_callbacks
+[twist_to_duty-8]     raise ExternalShutdownException()
+[twist_to_duty-8] rclpy.executors.ExternalShutdownException
+[bt_navigator-4] [INFO] [1797212170.540579382] [bt_navigator]: Completed Cleaning up
+[bt_navigator-4] [INFO] [1797212170.540674320] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-4] [INFO] [1797212170.552237438] [bt_navigator]: Destroying
+[INFO] [velocity_smoother-5]: process has finished cleanly [pid 200949]
+[INFO] [collision_monitor-6]: process has finished cleanly [pid 200950]
+[INFO] [behavior_server-3]: process has finished cleanly [pid 200947]
+[INFO] [lifecycle_manager-7]: process has finished cleanly [pid 200951]
+[INFO] [controller_server-1]: process has finished cleanly [pid 200945]
+[INFO] [bt_navigator-4]: process has finished cleanly [pid 200948]
+[ERROR] [twist_to_duty-8]: process has died [pid 200952, exit code 1, cmd '/home/roshan/vesc_ws/install/sabby_nav/lib/sabby_nav/twist_to_duty --ros-args -r __node:=twist_to_duty --params-file /home/roshan/vesc_ws/install/sabby_nav/share/sabby_nav/config/twist_to_duty.yaml'].
+[planner_server-2] [INFO] [1797212171.035716263] [planner_server]: Deactivating plugin GridBased of type SmacPlannerLattice
+[planner_server-2] [INFO] [1797212171.035774593] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-2] [INFO] [1797212171.045923080] [planner_server]: Cleaning up
+[planner_server-2] [INFO] [1797212171.048766217] [global_costmap.global_costmap]: Cleaning up
+[planner_server-2] [INFO] [1797212171.050303078] [planner_server]: Cleaning up plugin GridBased of type SmacPlannerLattice
+[planner_server-2] [INFO] [1797212171.050448351] [planner_server]: Destroying plugin GridBased of type SmacPlannerLattice
+[planner_server-2] [INFO] [1797212171.054229061] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-2] [INFO] [1797212171.055709586] [global_costmap.global_costmap]: Destroying
+[planner_server-2] [INFO] [1797212171.057710249] [planner_server]: Destroying
+[INFO] [planner_server-2]: process has finished cleanly [pid 200946]

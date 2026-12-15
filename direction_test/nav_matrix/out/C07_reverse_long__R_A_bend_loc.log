@@ -1,0 +1,56 @@
+[INFO] [launch]: All log files can be found below /home/roshan/.ros/log/2026-12-14-04-26-12-694615-Panchal-307057
+[INFO] [launch]: Default logging verbosity is set to INFO
+/opt/ros/jazzy/lib/python3.12/site-packages/launch/conditions/launch_configuration_equals.py:53: UserWarning: The 'LaunchConfigurationEquals' and 'LaunchConfigurationNotEquals' Conditions are  deprecated. Use the 'EqualsSubstitution' and 'NotEqualsSubstitution' substitutions instead! E.g.:
+  IfCondition(
+  	EqualsSubstitution(LaunchConfiguration('some_launch_arg'), "some_equality_check")
+  )
+  warnings.warn(
+[INFO] [map_server-1]: process started with pid [307088]
+[INFO] [lifecycle_manager-2]: process started with pid [307091]
+[INFO] [static_transform_publisher-3]: process started with pid [307096]
+[lifecycle_manager-2] [INFO] [1797218772.947316637] [lifecycle_manager_localization]: Creating
+[static_transform_publisher-3] [INFO] [1797218772.950111786] [static_map_to_odom]: Spinning until stopped - publishing transform
+[static_transform_publisher-3] translation: ('30.459000', '2.734000', '0.000000')
+[static_transform_publisher-3] rotation: ('-0.000000', '0.000000', '0.998239', '-0.059319')
+[static_transform_publisher-3] from 'map' to 'odom'
+[lifecycle_manager-2] [INFO] [1797218772.957998510] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[lifecycle_manager-2] [INFO] [1797218772.972004662] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-2] [INFO] [1797218772.972114159] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-1] [INFO] [1797218772.984968866] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1797218772.985236401] [map_server]: Creating
+[map_server-1] [INFO] [1797218773.089467799] [map_server]: Configuring
+[map_server-1] [INFO] [1797218773.089601702] [map_io]: Loading yaml file: /home/roshan/vesc_ws/install/sabby_nav/share/sabby_nav/maps/my_nav_map_corridor_res050.yaml
+[map_server-1] [INFO] [1797218773.090064145] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1797218773.090104762] [map_io]: origin[0]: -0.525
+[map_server-1] [INFO] [1797218773.090108679] [map_io]: origin[1]: -4.087
+[map_server-1] [INFO] [1797218773.090115432] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1797218773.090119359] [map_io]: free_thresh: 0.196
+[map_server-1] [INFO] [1797218773.090124840] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1797218773.090132394] [map_io]: mode: trinary
+[map_server-1] [INFO] [1797218773.090139137] [map_io]: negate: 0
+[map_server-1] [INFO] [1797218773.090426369] [map_io]: Loading image_file: /home/roshan/vesc_ws/install/sabby_nav/share/sabby_nav/maps/my_nav_map_corridor_res050.pgm
+[map_server-1] [INFO] [1797218773.094095940] [map_io]: Read map /home/roshan/vesc_ws/install/sabby_nav/share/sabby_nav/maps/my_nav_map_corridor_res050.pgm: 778 X 217 map @ 0.05 m/cell
+[lifecycle_manager-2] [INFO] [1797218773.104548580] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-1] [INFO] [1797218773.104847565] [map_server]: Activating
+[map_server-1] [INFO] [1797218773.105311821] [map_server]: Creating bond (map_server) to lifecycle manager.
+[lifecycle_manager-2] [INFO] [1797218773.211934625] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-2] [INFO] [1797218773.211985091] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-2] [INFO] [1797218773.211992605] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[map_server-1] [INFO] [1797218830.088645099] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-1] [INFO] [1797218830.088903837] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-1] [INFO] [1797218830.089007212] [map_server]: Deactivating
+[map_server-1] [INFO] [1797218830.089030336] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[lifecycle_manager-2] [INFO] [1797218830.094159912] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-2] [INFO] [1797218830.094329923] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-2] [INFO] [1797218830.094381861] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[map_server-1] [INFO] [1797218830.099472112] [map_server]: Cleaning up
+[map_server-1] [INFO] [1797218830.099552504] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[static_transform_publisher-3] [INFO] [1797218830.103366245] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-1] [INFO] [1797218830.113200894] [map_server]: Destroying
+[lifecycle_manager-2] [INFO] [1797218830.115115529] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[INFO] [static_transform_publisher-3]: process has finished cleanly [pid 307096]
+[INFO] [lifecycle_manager-2]: process has finished cleanly [pid 307091]
+[INFO] [map_server-1]: process has finished cleanly [pid 307088]

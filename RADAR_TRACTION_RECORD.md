@@ -540,3 +540,223 @@ Checks: pytest sabby_nav 30/30; colcon build sabby_nav sabby_robby OK (laptop); 
 goal_keeper, scan_cleaner, twist_to_duty start from the install (isolated domain), heading_hold_gain 2.0 loaded from yaml.
 Robot checks still to do: /scan_costmap ~20/s; door shuttle at 0.4 m/s (V8 ghosts); drift_test (target +-3 deg/m);
 near-wall goal moved + spin-safe.
+
+## N14 — 2026-12-13 19:31-19:35 door shuttle at Nav2 speed after dc409b1 (V8 camera + cleaner fix + B/C/D live)
+Live check 19:27: oak min_range 400, /scan_costmap 19.3-20.0/s (was 15.6), heading_hold 2.0/0.15, goal_keeper in the goal path
+(/goal_pose -> goal_keeper -> /goal_pose_checked -> bt_navigator), BT forward escape 0.15. Pose set by the student at along 18.42.
+6 goals sent like RViz (direction_test door_shuttle.py): B = along 22.0 mid facing doors (~1.8 m before the glass), A = 14.0 facing lab end.
+| leg | result | s | final along / side / heading error |
+| 1 B | OK | 15 | 21.93 / +0.11 / -20 deg (outside +-14: unexplained, probe started after) |
+| 2 A | OK | 35 | 14.14 / -0.02 / -3 |  3 B OK 31 21.87/+0.01/-1 | 4 A OK 33 14.13/-0.08/+7 | 5 B OK 31 21.86/-0.01/+4 | 6 A OK 35 14.14/+0.00/-6 |
+Glass-door ghosts: 0 STOP / 0 SLOW on 3 drives toward the doors (V4 run 3: 11 false events in 4 min).
+3 SLOWDOWN events (fakes_1213b) = the RIGHT WALL while turning on the spot at B (robot yaw -93..-132 deg vs corridor,
+points 1.30-1.50 m ahead, 48-139 points) -> real, correct. goal_keeper: all 6 mid-corridor goals passed unchanged.
+Scan rates during the run: /scan_raw, /scan, /scan_costmap >= 19.9/s.
+
+## N15 — 2026-12-13 19:38-19:41 C (heading hold) robot test: PASS
+Tool direction_test/heading_hold/drift_test2.py (Nav2 BackUp / DriveOnHeading, 1.5 m steps, robot at along ~14 facing the lab end).
+Heading measured 3 ways because heading hold steers with /odom itself: odom, AMCL (map TF), CAMERA = floor-tile vanishing point
+(heading_hold/vp_heading.py, no odometry; at A it read -5.6 deg vs AMCL -5.8 deg). Run 1 crashed before moving (TF lookup timeout,
+same rclpy wait problem as N12) -> lookup without timeout + retry.
+| step | before C (16:40, odom) | odom | CAMERA | AMCL  [deg/m] |
+| fwd 1.5 @0.10 | -12.8 / -19.2 | -0.4 | -2.1 | -3.2 |
+| back 1.5 @0.09 | -1.7 / -7.2 | -0.3 | +1.0 | +2.2 |
+| fwd 1.5 @0.15 | -10.2 / -11.6 | +0.1 | -1.0 | -3.7 |
+| back 1.5 @0.15 | -6.0 | +0.2 | +0.9 | +2.8 |
+| back 1.5 @0.20 | -8.1 | -0.3 | +1.2 | +2.4 |
+| fwd 1.5 @0.15 | - | -0.6 | -2.0 | -0.4 |
+Camera within +-2.1 deg/m on every step (target +-3). Remaining real drift: forward ~1-2 deg/m clockwise, backward ~1 deg/m
+counter-clockwise while odom says ~0 -> sign flips with direction = small left/right wheel-size error in the odometry (~1 %);
+heading hold cannot see it. Not changed (would affect AMCL and all odometry users).
+
+## N16 — 2026-12-13 19:42-19:46 B (goal keeper) robot test: PASS  + AMCL heading finding
+4 goals sent like RViz (gk_test.py). Predicted offline with the same code/map, robot result:
+| goal (clicked) | keeper sent (predicted) | Nav2 | robot parked (AMCL) |
+| G1 along 10 side +1.40 (outline in the LEFT wall) face lab end | side +0.78, moved 0.63 m (same) | OK 19 s | side +0.73, heading err 19 deg* |
+| G2 same spot face doors (turn 180 on the spot 0.77 m from the wall) | side +0.78 (same) | OK 10 s | side +0.76, err 19 deg*; no stop/scrape/back-up |
+| G3 along 10 side -1.40 (RIGHT wall) face lab end | side -0.79, moved 0.61 m (same) | OK 31 s | side -0.77, err 3 deg |
+| G4 along 12 middle face doors | unchanged (same) | OK 18 s | side -0.03, err 14 deg (AMCL) / 6.4 deg (CAMERA) |
+Slow-downs (5): walls seen while turning/parking near a wall (3), one object 0.34 m off the left wall at along ~11.1 (student?), none fake.
+*AMCL HEADING: at G4 AMCL said -14 at arrival, -11.1 at standstill 30 s later; camera vanishing point (33/38 lines, 0.7 px) said
+-6.4 -> AMCL heading off by ~5 deg. AMCL sigma yaw 6 deg, along 0.6 m; /scan_raw saw only 14 wall beams (3.5-3.7 m, one wall):
+the camera sees the side walls only between ~2.8 m (57 deg FOV) and 4 m (range_max). At A (after the shuttle) AMCL and camera
+agreed (-5.8 vs -5.6). So the ~19 deg goal headings (B leg 1, G1, G2) are probably mostly AMCL heading error, not the robot.
+
+## N17 — 2026-12-13 19:49-19:55 AMCL wall points beyond 4 m (listen-only measurement at G4, robot still)
+Test camera file direction_test/camera_test/V10_400P_min400_max6000.yaml (= robot config, only i_threshold_filter_max_range
+4000 -> 6000) + temporary 2nd converter claude_test_scan6m -> /scan_amcl_test (range_max 6.0, else = robot converter).
+Tool camera_test/range_test.py: all points of 15 s pooled, fitted to the saved map walls (side +-0.5 m, heading +-12 deg).
+| band | robot /scan_raw (4 m) pts/scan, wall dist | /scan_amcl_test (6 m) |
+| 0.3-2.8 | 0 (max 27), 75 cm = stray | same |
+| 2.8-4.0 | 21, 15 cm median, 38 % < 10 cm | same |
+| 4.0-5.0 | - | 56, 5 cm median, 66 % < 10 cm |
+| 5.0-6.0 | - | 116, 10 cm median, 48 % < 10 cm |
+Best-fit heading: 4 m -9.1 deg (score 0.37), 6 m -5.6 deg (score 0.52); CAMERA vanishing point -6.5 deg.
+Robot /scan_raw identical under V10 (21 pts/scan) -> camera max 6000 alone does not change costmaps / collision monitor.
+One spot only (G4, along 11.85, facing the glass doors ~12 m away = beyond 6 m).
+Second spot ~20:00, ~3 m before the glass doors, facing them (camera heading +0.7 deg; fit also searches along +-1.5 m):
+  robot 4 m scan: 123 pts/scan at 2.8-4 m (= door assembly), fit along 20.20 side +0.24 heading -7.4 deg (score 0.69) -> 8 deg off the camera
+  6 m test scan:  +497 pts/scan at 4-5 m (stairs seen THROUGH the glass, not in the map), fit along 19.90 side -0.32 heading +2.0 (score 0.36)
+  -> near the doors BOTH are unreliable (4 m fit 8 deg off; 6 m fit side/along disagree by 0.56 m / 0.3 m). Map has only a
+     DASHED line at along 24.25 (doors) and at 0.0 (lab end). 6 m for AMCL NOT recommended (through-glass points); test converter stopped.
+
+## N18 — 2026-12-13 20:04-20:14 box/chair run: ROBOT HIT THE CUPBOARD (obstacle vanished from camera + costmap)
+Setup: bringup back to normal camera (V8: min 400 / max 4000), loc + nav restarted. AMCL start pose was 1 m short
+(user click along 19.26; scan-to-map fit with camera heading +0.6 deg: along 20.25) -> /initialpose x 29.327 y 2.519
+yaw 0.1292 (sigma 0.15 m / 3 deg) published 20:07:18 -> AMCL along 20.24 side -0.07 head +0.8, sigma 0.13 m / 2.8 deg.
+Obstacles (user): cupboard/box in the middle of the corridor (seen at along ~12.3, side ~+0.3), chair ~5 m before the lab end
+(seen along ~5.0-5.6, side ~-0.3). Goal from RViz 20:12:00 (goal_keeper: (11.40, 0.64) = along ~2.2, unchanged).
+Loggers: /var/tmp/nav_probe_1213_boxchair.log, /var/tmp/fakes_1213c/ (event_*.npz = 40 depth frames + 60 scans).
+Timeline: spin + drive toward the lab end at 0.18-0.4 m/s; 20:12:51 + 20:12:55 STOP (cupboard 0.60 / 0.59 m from robot
+centre = 0.44 m from camera); STOP released within 0.2 s each time (points < 30), robot crept on at 0.18 m/s;
+front +-25 deg of /scan: 39 beams @0.45 m (20:12:53.0) -> 0 of 1006 beams (20:12:53.8) = cupboard INVISIBLE;
+20:12:57-20:13:00 robot accelerated to 0.4 m/s through the cupboard spot -> contact (user: "it collided");
+20:13:05 AMCL jump (side 0.36 -> 0.87 -> -0.40, heading 48 deg). Chair passed with ~0.6 m clearance (SLOW only).
+Goal cancelled by me at 20:13:50 (robot at along ~2.9, still driving) after the user reported the collision.
+CAUSE (measured):
+ 1. blind zone: camera gives no depth < 0.40 m (oak i_threshold_filter_min_range 400; OAK-D stereo limit at 400P ~0.35 m:
+    441 px * 0.075 m / 95 px). Camera sits at the front face -> first ~0.40 m in front of the robot is unseen.
+ 2. empty = free: scan_cleaner turns empty beams into +inf (nan_to_inf, scan_cleaner.py:21-22,63) and both costmaps
+    clear along them (nav2_params.yaml:97/100, :135/:138; raytrace_min_range 0.0 at :105/:144) -> the cupboard mark
+    was ERASED once inside the blind zone. Global costmap after the run: cupboard area (along 10.5-14) 0 lethal cells;
+    chair area (robot never got close) 17 lethal cells along 5.00-5.35 still there.
+ 3. collision monitor has no memory: STOP needs >= 30 points; no points in the blind zone -> STOP released.
+ V8 (min 300 -> 400) widened the blind zone ~0.35 -> 0.40 m; the erase-on-empty behaviour existed before.
+ Camera = plain OAK-D (launch log "Device type: OAK-D") -> no IR dot projector.
+Nav2 check: raytraceLine min_length starts the clearing ray at raytrace_min_range from the sensor
+(/opt/ros/jazzy/include/nav2_costmap_2d/nav2_costmap_2d/costmap_2d.hpp:443-459); RPP use_collision_detection true,
+2.0 s look-ahead (nav2_params.yaml:58-59) -> a kept mark would make RPP refuse to drive into it.
+NOTHING CHANGED yet (fix options proposed to the user).
+
+## N19 — 2026-12-13 ~20:25 APPLIED (user: "ok do it"): costmap clearing starts 0.6 m from the camera
+nav2_params.yaml:105 (local) and :144 (global) obstacle_layer scan raytrace_min_range 0.0 -> 0.6 (marking unchanged,
+obstacle_min_range 0.0). Backup: direction_test/backup_2026-12-13_raytrace/ (laptop + NUC, md5 7e6805e6...; new file
+md5 93068889...). Plain colcon build --packages-select sabby_nav on NUC + laptop; NUC install file carries 0.6 on both lines.
+Live after the user restarts nav. Test plan: standstill mark check, then Nav2 goals through the chair and cupboard spots;
+pass = obstacle cells stay in the costmap the whole approach and the robot never touches anything.
+
+## N20 — 2026-12-13 20:25-20:31 first drives with raytrace_min_range 0.6 (user sent goals from RViz; I only watched)
+Loggers: /var/tmp/cm_watch_1213.log (lethal cells per region, local+global, + footprint gap), nav_probe_1213_raytrace.log,
+fakes_1213d/ (events + stuck_depth.png + topdown.png).
+Goal 1 20:25:58 (along ~19, past chair + cupboard): SUCCEEDED 20:27:04. Chair passed at gap ~0.9 m; cupboard marked from
+20:26:29 (10-11 cells, along 11.8-12.1, side -0.3..0.0), stayed marked while passing at footprint gap 0.50 m. 3 slow, 0 stop.
+Goal 2 20:27:45 (along ~2.8, back to the lab end): cupboard passed again at gap 0.41-0.50 m with marks KEPT (local 8 cells
+steady) -> the N19 fix works for the cupboard. Then STUCK near the chair (along 7.7-9.2) 20:28:50-20:30:51: RPP "detected
+collision ahead" -> "Controller patience exceeded" -> 6 back-ups (20:28:28 ... 20:30:24), 5 STOPs (robot turned toward
+walls / chair at 0.57-0.81 m); global costmap cleared by the BT recovery at 20:28:54 (cupboard 10 -> 0 cells).
+User stopped nav 20:30:51 ("cannot even pass a simple gap between chair and a wall").
+KEY: AMCL jumps (sideways moves impossible for wheels, >5 cm per 0.1 s): goal 1: 0; goal 2 up to the cupboard: 0;
+stuck part: 27 jumps, biggest 2.27 m (20:29:13), total 6.74 m. "Chair" marks smeared over along 5.25-7.27,
+side -1.09..+0.70 (global, 62 cells at 20:29:06) -> the gap looked closed. AMCL motion noise alpha1-5 not set (Nav2
+defaults 0.2). Not yet known: physical chair position and gap width (asked the user).
+
+## N21 — 2026-12-13 20:41-20:43 spin test (user: "ready"): 2 x 360 deg on the spot, Nav2 Spin, along ~7.6 facing the doors
+Tool /var/tmp/spin_test.py (logs /var/tmp/spin_1213_ccw.log, spin_1213_cw.log), camera vanishing point before/after.
+| | turn 1 left (+360) | turn 2 right (-360) |
+| odometry turned | +363.8 deg | -363.2 deg |
+| camera: really turned | +356.2 deg (+1.72 -> -2.11) | -351.4 deg (-2.11 -> +6.51) |
+| odometry error | +7.6 deg = 2.1 % too much | +11.8 deg = 3.4 % too much |
+| wheels: robot centre moved | 0.018 m (max 0.020) | 0.010 m (max 0.058) |
+| AMCL: robot centre moved | 0.683 m (max 0.700) | 0.771 m (max 0.875) |
+| AMCL turned | +361.1 deg | -356.1 deg |
+Both SUCCEEDED (24.5 s / 27.0 s), no STOP/SLOW. -> wheels hold position to 1-6 cm per full turn; AMCL loses 0.7-0.9 m
+per turn in OPEN corridor (= the chair-run jumps, N20). AMCL alpha1-4 unset = Nav2 default 0.2 (per 0.1 rad step: +-4.5 cm
+position, +-2.6 deg; per 360 deg: +-36 cm, +-20 deg). Odometry turning over-reads 2.7 % avg: VEHICLE_TRACK 0.534
+(ros2_odometry_estimation/include/node/odometry_estimation_node.h:24, vehicle_models.h:11); ~0.549 would match the camera.
+
+## N22 — 2026-12-13 ~20:50 APPLIED (user: "ok do it"): AMCL wheel-noise alphas from the spin test
+nav2_params.yaml amcl (lines 234-239): + alpha1 0.05, alpha2 0.05, alpha3 0.05, alpha4 0.02 (were unset = 0.2).
+Basis: alpha1 <- odometry turn error 2.1-3.4 % (N21); alpha2 <- heading drift 2.1 deg/m (N15); alpha3 <- wheel size ~1 %;
+alpha4 <- centre moved 1-6 cm per 360 deg (N21). Expected per 360 deg turn: +-11 cm / +-10 deg (was +-36 cm / +-20 deg).
+Backup direction_test/backup_2026-12-13_amcl_alpha/ (laptop + NUC, md5 93068889...); new md5 760e3474... on laptop + NUC
+src + install. Plain colcon build sabby_nav (NUC + laptop). Live after the user restarts loc.
+Test: same 2 x 360 deg spin; pass = AMCL centre moves < 0.15 m per turn (was 0.68 / 0.77); then the chair test again.
+
+## N23 — 2026-12-13 20:54-20:56 spin test REPEAT with the new AMCL alphas (N22): PASS
+Spot: near the lab end, facing the doors; start pose = user's RViz pose (along 1.35, sigma 0.48 m / 11.5 deg); camera -0.99 deg.
+| | turn 1 left | turn 2 right |
+| odometry turned | +365.3 deg | -363.0 deg |
+| camera: really turned | +355.8 deg (-0.99 -> -5.22) | -350.6 deg (-5.22 -> +4.22) |
+| odometry error | +9.5 deg (2.7 %) | +12.4 deg (3.4 %) |
+| wheels: centre moved | 0.025 m | 0.014 m (max 0.056) |
+| AMCL: centre moved | 0.218 m (max 0.232) = settling from the 0.48 m click | 0.034 m (max 0.082) |  (before N21: 0.683 / 0.771)
+| AMCL turn vs camera | +0.8 deg off | -3.9 deg off |   (before: 4.9 / 4.7 deg off)
+After: AMCL along 1.59 side 0.00 heading +2.5 (camera +4.2), sigma 0.08 m / 0.07 m / 2.9 deg (was 0.48 / 0.46 / 11.5).
+Lab-end distance check: no straight-ahead returns while facing the lab end (doorway open / > 4 m) -> along not checked independently.
+Odometry turning over-read, all 4 turns: +7.6 / +11.8 / +9.5 / +12.4 deg per 360 = 2.9 % mean (VEHICLE_TRACK, option B, not changed).
+
+## N24 — 2026-12-14 00:15-01:19 SIM: close passing / zig-zag (user: "robot takes very long curves, reverses in zig-zag, hits while reversing")
+Sim nav_matrix (fake_base_real, robot nav2_params md5 760e3474, robot BT), 3 in parallel. New courses Z1_zigzag15 (boxes 8 +0.4 /
+9.5 -0.4 / 11 +0.4) and Z2_zigzag20 (8 / 10 / 12). Variants (direction_test/nav_matrix/params_Z*.yaml, run_Z*.sh):
+| | Z0 robot | Z1 lattice 0.5 m | Z2 csf 8 | Z3 Z1+Z2 | Z7 bend | Z5 bend+csf5 | Z6 Z5+lat0.5 | Z7 repeat | Z7 + BackUp 0.3 |
+| OK | 10/12 | 11/12 | 11/12 | 10/12 | 12/12 | 11/12 | 11/12 | 14/16 | 15/16 |
+| zig-zag 1.5 | FAIL b6 | 194 s b5 | 89 s b2 | 89 s b2 | 53 s b0 | 66 s b1 | 113 s b3 | FAIL b6 | 79 s b3 |
+| staggered 1.2 | FAIL b6 | FAIL | FAIL | FAIL | 56 s b1 | FAIL | FAIL | 176 s b5 | 106 s b4 |
+Z2 csf 8 passed too close (gaps 0.02-0.13 m, box centre 0.05 m). Z0 stops: next box in the FAR OUTER CORNER of the StopZone turn
+polygons (x 0.78-0.95, |y| 0.31-0.35, robot turning AWAY from it). Z7 "bend" = StopZone turn_left points
+[[0.80,0.60],[0.80,-0.10],[0.17,-0.35],[0.17,0.35]], turn_right mirrored (nav2_params.yaml:314/320). Zig-zag-type courses total
+(O07+Z1+Z2): Z0 23 stops / 12 back-ups / 110 s reversing; Z7 0/1/9 s; Z7 repeat 19/11/53 s (stuck wedged at 62 deg next to box2,
+box corner 0.33-0.42 m ahead at the front-right corner, RPP collision-ahead 259); Z7+BackUp 0.3 12/7/26 s, no failure.
+Person courses with bend: steps-in / 0.8 m -> STOP 1-2, gaps 0.21-0.35 m (safety kept). O11 box-at-goal fails in ALL variants
+(also W2 on 12-13) = old, separate. Sim runs vary a lot run to run (Z7 vs Z7 repeat). Nothing changed on the robot.
+
+## N25 — 2026-12-14 02:06-07:42 SIM overnight (user: "keep testing every possibilities till 8AM", less reversing, pass close, 0.75 m gap must pass)
+Laptop simulator only, max 3 sims at once (load 1-4; the 01:51-02:04 runs with 5-6 sims, load 42, were discarded and repeated).
+Focus courses: zig-zag O07/Z1/Z2 + user sketch K1 a/b/c + K1 with 0.75 m gap K2 a/b/c. Each option 2-3 rounds. "bend" = N24 Z7 turn
+polygons; all options except "robot now" use BackUp 0.3 m (bt_Z4_backup03.xml). Scripts: direction_test/nav_matrix/run_N/O/P2/Q/R.sh,
+per-run table N_report.txt.
+| option (focus courses) | drives | goal | back-ups | reversing | touch-drives |
+| robot now (Z0) | 18 | 10 | 67 | 608 s | 5 |
+| bend + BackUp 0.3 (A) | 27 | 20 | 55 | 199 s | 4 |
+| A + inflation csf 5.0 both costmaps (Q2) | 27 | 21 | 61 | 223 s | 1 |
+| A + RPP collision time 1.0 s | 18 | 14 | 50 | 185 s | 2 |
+| A + footprint_padding 0.05 | 18 | 10 | 71 | 230 s | 2 |
+| MPPI / MPPI with reverse | 18 / 18 | 8 / 7 | 71 / 79 | 264 / 315 s | 1 / 0 |
+| A + shadow 0.30 m behind hits | 18 | 12 | 46 | 164 s | 3 |
+| A + StopZone +-0.32 | 18 | 13 | 47 | 177 s | 1 |
+| A + RPP lookahead 0.4 | 18 | 12 | 39 | 141 s | 4 (zig-zag 6/6 1 s, but 0.75 gap 0/6) |
+| A + padding 0.0 / + local res 0.025 | 18 / 18 | 13 / 11 | 48 / 62 | 180 / 202 s | 2 / 1 |
+| A + RPP cost-regulated speed | 18 | 14 | 36 | 132 s | 1 |
+Per group, A vs Q2 (csf5): zig-zag 7/9 50 s vs 9/9 40 s; sketch 9/9 8 s vs 9/9 39 s; 0.75 gap 4/9 vs 3/9 (robot now 0/6).
+Regression on 42 courses (all 36 old + the 6 sketch courses; "42 old" in the first report was wrong): robot now 35/41 goal, 445 s reversing, 4 touch-drives; A 36/42, 166 s, 1; Q2 39/42, 135 s, 1.
+Turn-factor check (fake base TURNF 1.0 instead of 0.75 from 11-29): A 15/18 125 s, robot now 11/18 565 s -> ranking does not depend on it.
+0.75 m gap NOT solved in sim: most K2 successes went LEFT of the 15 cm dot (wide side); when lined up for the gap the robot passed 2 of 3
+(stuck once 1 cm from the dot, RPP collision-ahead 99). Failure = arrives a few cm off-centre -> collision-ahead -> back-up -> route
+flips -> stuck next to the cupboard corner. Earlier csf5 result (K1 1/3) was under overload -> discarded. Nothing changed on the robot.
+
+## N26 — 2026-12-14 ~08:00 APPLIED (user: "yes make all 3 changes"): sim winner Q2 from N25 on the robot config
+Backup of originals: direction_test/backup_2026-12-14_bend_backup_csf5/ (nav2_params md5 760e3474, BT md5 3921e077).
+1) nav2_params.yaml:314/:320 StopZone turn_left [[0.80,0.60],[0.80,-0.10],[0.17,-0.35],[0.17,0.35]], turn_right mirrored (was +-0.35).
+2) navigate_to_pose_no_spin.xml:59 BackUp backup_dist 0.8 -> 0.3.
+3) nav2_params.yaml:108/:147 inflation cost_scaling_factor 3.0 -> 5.0 (local + global).
+Values now equal the sim file params_Q2_bend_csf5.yaml. Laptop: plain colcon build sabby_nav OK, install md5 = src (params cc23269b,
+BT ac9662ea). NUC was off (no ping) -> NOT yet copied/built there. Not yet tested on the real robot.
+
+## N27 — 2026-12-14 08:10-08:25 SIM: regression found after N26 + BackUp 0.5 test
+N25 regression detail: tight U-turn starting 0.1 m from a side wall (U12/U13: start side +-1.1, goal behind): robot-now (BackUp 0.8)
+passed both (62 s / 98 s, 3 / 5 back-ups); BackUp 0.3 (bend, and bend+csf5) FAILED U12 (and U13 with bend), 6 back-ups, RPP
+collision-ahead 454-492, collision-monitor stops 0 -> back-ups too short to make room for the U-turn (likely cause, not proven).
+Test BackUp 0.5 (+bend+csf5, bt_T_backup05.xml): U12 2/2 (62-63 s, 4 back-ups), U13 2/2 (84-95 s, 6 back-ups = the limit, borderline).
+Focus 1 round: zig-zag 3/3 + sketch 3/3 (1 back-up each group, 6 s), 0.75 gap 2/3 (2 touch-drives). Robot still has BackUp 0.3 (N26).
+
+## N28 — 2026-12-14 08:28-08:49 SIM: BackUp 0.5 (+bend+csf5) on all 42 courses vs BackUp 0.3 (N25 R_Q_csf5)
+All 42: 0.3 -> 39 goal, 41 back-ups, 135 s reversing, 1 touch-drive; 0.5 -> 38 goal, 55 back-ups, 303 s, 2 (robot before 0.8: 35/41, 445 s, 4).
+Without the 0.75 gap courses (39): 0.3 -> 36 goal, 33 back-ups, 106 s, 0 touches (U12 tight U-turn FAILED); 0.5 -> 37 goal, 39 back-ups, 208 s,
+1 touch (O07 first box gap 0.00; O07 was clean in T1_bu05) - U-turns OK. 0.75 gap: 0.3 3/3, 0.5 1/3 (both ~3/9 overall = noise).
+Robot NOT changed (still BackUp 0.3 from N26): user's yes was "once the re-run looks good"; reversing doubled -> shown to user first.
+
+## N29 — 2026-12-14 10:30-11:22 SIM: straightened map (user: "map is little tilted, can we make it straight?" -> "B test in sim first")
+Copy only: direction_test/straight_map/make_straight_map.py -> my_nav_map_corridor_straight.{pgm,yaml} (rotated -0.1187 rad about
+END (9.21,0.20): x = 9.21 + along, y = side; origin [-1.0,-7.75]; walls at y ~ -1.53/+1.48, no holes). Sim copies: scen.py MAPSTRAIGHT=1,
+fake_cam_multi_s.py, obst_metrics_s.py, run_sim_s.sh, matrix_s.sh. Config = laptop robot config (bend + csf5 + BackUp 0.3).
+| map | focus 27 drives: goal / back-ups / reversing / touches | zig-zag | sketch | 0.75 gap | all 42: goal / reversing / touches |
+| tilted (now) | 21 / 61 / 223 s / 1 | 9/9 | 9/9 | 3/9 | 39 / 135 s / 1 |
+| straight | 17 / 80 / 299 s / 1 | 7/9 | 9/9 | 1/9 | 37 / 157 s / 3 |
+Straight-map failures: O07 staggered 2x (collision-monitor stops 10-16, progress failures 18-19), U06 (collision-ahead 31).
+-> no gain in sim, slightly worse. Robot map NOT changed.
+
+## N30 — 2026-12-15 APPLIED (user: "lets increase the joystick speed" -> "same as Nav2"): joystick top speed 0.33 -> 0.40 m/s
+ros2_vesc_drv/launch/joy_teleop.launch.py:27 scale_linear x 0.05 -> 0.062 (teleop /cmd_vel linear.x = duty in cmdv_mapper; full stick
+duty 0.062 x speed_per_duty 6.50 = 0.40 m/s = Nav2 cruise duty 0.4/6.50 = 0.0615). Turning (scale_angular 0.15) unchanged.
+Backup: direction_test/backup_2026-12-15_joy_speed/. Laptop: plain colcon build ros2_vesc_drv OK, install md5 = src (7744713d).
+NUC: NOT yet (off) -> copy + build there with N26. Not yet driven.

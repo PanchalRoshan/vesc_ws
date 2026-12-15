@@ -1,0 +1,207 @@
+--- sabby_nav/duty_model.py	2026-11-28 16:56:05.934920080 +0100
++++ new/duty_model.py
+@@ -9,7 +9,7 @@
+ """
+ import math
+ from dataclasses import dataclass
+-from typing import Tuple
++from typing import Optional, Tuple
+ 
+ 
+ @dataclass(frozen=True)
+@@ -62,3 +62,40 @@
+         d_right *= scale
+ 
+     return (d_left + d_right) / 2.0, (d_right - d_left) / 2.0
++
++
++def wrap_angle(a: float) -> float:
++    """Angle difference into (-pi, pi]."""
++    return math.atan2(math.sin(a), math.cos(a))
++
++
++class HeadingHold:
++    """2026-12-13: keep the heading during a DEAD-STRAIGHT move (angular request exactly 0).
++
++    Nav2's BackUp and DriveOnHeading (forward escape) drive "blind" with angular = 0.  At their slow
++    speeds the motors are not matched (robot test 13 Dec, drift_test.py, wheel odometry): back-up
++    0.09-0.20 m/s turned -9 to -12 deg/m, forward 0.10-0.15 m/s -9 to -19 deg/m, both clockwise -> the
++    tail swung into the wall.  A fixed trim cannot fit every speed (the 12-12 trims are right at
++    0.24 m/s).  So: while the request is straight and the robot moves, remember the heading at the
++    start and steer back to it:  angular = gain * (start heading - heading), at most max_correction.
++    Any real turn request (|angular| > straight_eps) or standing still resets it, so normal Nav2
++    driving (the controller always sends some angular) is unchanged.  gain 0 = off."""
++
++    def __init__(self, gain: float = 0.0, max_correction: float = 0.15,
++                 straight_eps: float = 1e-6, min_linear: float = 0.02):
++        self.gain = gain                      # [1/s]: angular [rad/s] per rad of heading error
++        self.max_correction = max_correction  # [rad/s]
++        self.straight_eps = straight_eps      # [rad/s] |angular| at or below this = "straight" (behaviours send exactly 0)
++        self.min_linear = min_linear          # [m/s] slower = standing -> no hold
++        self.start_yaw: Optional[float] = None
++
++    def update(self, linear: float, angular: float, yaw: Optional[float]) -> float:
++        """Angular request [rad/s] to send instead of `angular`."""
++        straight = abs(angular) <= self.straight_eps and abs(linear) >= self.min_linear
++        if self.gain <= 0.0 or not straight or yaw is None or not math.isfinite(yaw):
++            self.start_yaw = None
++            return angular
++        if self.start_yaw is None:
++            self.start_yaw = yaw
++        correction = self.gain * wrap_angle(self.start_yaw - yaw)
++        return _clamp(correction, -self.max_correction, self.max_correction)
+--- sabby_nav/twist_to_duty.py	2026-11-28 16:56:05.935033644 +0100
++++ new/twist_to_duty.py
+@@ -11,6 +11,9 @@
+ Start kick (off while kick_duty = 0.0): a wheel needs more duty to START than to KEEP
+ moving.  While a wheel is asked to move at least kick_speed but /odom says it is almost
+ standing still, it gets at least kick_duty, for at most kick_max_time seconds.
++Heading hold (2026-12-13, off while heading_hold_gain = 0.0): during a dead-straight request
++(angular exactly 0, e.g. Nav2 BackUp / DriveOnHeading) steer back to the heading of the start
++(wheel odometry), because the slow-speed motor mismatch curved those moves ~10 deg/m.
+ """
+ import math
+ 
+@@ -20,7 +23,7 @@
+ from rcl_interfaces.msg import SetParametersResult
+ from rclpy.node import Node
+ 
+-from sabby_nav.duty_model import DutyModel, speed_to_duty, twist_to_duty_twist
++from sabby_nav.duty_model import DutyModel, HeadingHold, speed_to_duty, twist_to_duty_twist
+ 
+ ODOM_TIMEOUT = 0.5   # [s] older /odom is not trusted -> no kick
+ 
+@@ -40,6 +43,8 @@
+     'kick_speed': lambda x: x > 0.0,
+     'min_moving_speed': lambda x: 0.0 <= x <= 0.2,
+     'kick_max_time': lambda x: x > 0.0,
++    'heading_hold_gain': lambda x: 0.0 <= x <= 5.0,
++    'heading_hold_max': lambda x: 0.0 <= x <= 0.5,
+ }
+ 
+ 
+@@ -77,6 +82,8 @@
+         self.declare_parameter('kick_duty', 0.0)
+         self.declare_parameter('kick_speed', 0.03)
+         self.declare_parameter('kick_max_time', 1.0)
++        self.declare_parameter('heading_hold_gain', 0.0)   # 2026-12-13: 0 = off (see HeadingHold in duty_model.py)
++        self.declare_parameter('heading_hold_max', 0.15)   # [rad/s] largest steering correction
+ 
+         in_topic = self.get_parameter('input_topic').value
+         out_topic = self.get_parameter('output_topic').value
+@@ -99,6 +106,8 @@
+         self._wheel_speed = {'left': 0.0, 'right': 0.0}   # [m/s] from /odom
+         self._odom_rx = None                              # when /odom last arrived [s]
+         self._kicks = {'left': _Kick(), 'right': _Kick()}
++        self._yaw = None                                  # [rad] heading from /odom (wheel odometry)
++        self._hold = HeadingHold()
+ 
+         self.get_logger().info(
+             f'twist_to_duty: {in_topic} (m/s, rad/s) -> {out_topic} (duty fractions), '
+@@ -175,13 +184,19 @@
+         v, w = msg.twist.twist.linear.x, msg.twist.twist.angular.z
+         self._wheel_speed = {'left': v - w * half, 'right': v + w * half}
+         self._odom_rx = self._now()
++        q = msg.pose.pose.orientation
++        self._yaw = math.atan2(2.0 * (q.w * q.z + q.x * q.y), 1.0 - 2.0 * (q.y * q.y + q.z * q.z))
+ 
+     def _on_cmd(self, msg: Twist):
+         m = self._model()
+-        linear, angular = twist_to_duty_twist(msg.linear.x, msg.angular.z, m)
++        now = self._now()
++        self._hold.gain = float(self.get_parameter('heading_hold_gain').value)
++        self._hold.max_correction = float(self.get_parameter('heading_hold_max').value)
++        odom_ok = self._odom_rx is not None and now - self._odom_rx < ODOM_TIMEOUT
++        request_w = self._hold.update(msg.linear.x, msg.angular.z, self._yaw if odom_ok else None)
++        linear, angular = twist_to_duty_twist(msg.linear.x, request_w, m)
+         # cmdv_mapper drives left = linear - angular, right = linear + angular
+         left, right = linear - angular, linear + angular
+-        now = self._now()
+         kick_left = self._apply_kick('left', left, m, now)
+         kick_right = self._apply_kick('right', right, m, now)
+         if (kick_left, kick_right) != (left, right):
+--- config/twist_to_duty.yaml	2026-12-06 18:34:06.959554396 +0100
++++ new/twist_to_duty.yaml
+@@ -35,3 +35,11 @@
+     kick_speed: 0.03             # [m/s] a wheel slower than this counts as stopped;
+                                  # a wheel asked to go slower than this is never kicked
+     kick_max_time: 1.0           # [s] stop kicking if the wheel still has not moved
++
++    # --- heading hold (2026-12-13) ----------------------------------------------
++    # Nav2's back-up and forward escape drive dead straight (angular = 0) without looking.  Robot test
++    # 13 Dec (direction_test/reverse_trim/drift_test.py): back 0.09-0.20 m/s -9..-12 deg/m, forward
++    # 0.10-0.15 m/s -9..-19 deg/m, both clockwise (the 12-12 trims in cmdv_mapper fit 0.24 m/s, not slow).
++    # While the request is straight, steer back to the start heading: angular = gain x error.
++    heading_hold_gain: 2.0       # [1/s]  0.0 = off.  2.0: a -0.025 rad/s drift leaves ~0.7 deg error
++    heading_hold_max: 0.15       # [rad/s] largest correction
+--- test/test_duty_model.py	2026-11-28 16:56:05.938607888 +0100
++++ new/test_duty_model.py
+@@ -5,7 +5,7 @@
+ import unittest
+ 
+ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+-from sabby_nav.duty_model import DutyModel, speed_to_duty, twist_to_duty_twist  # noqa: E402
++from sabby_nav.duty_model import DutyModel, HeadingHold, speed_to_duty, twist_to_duty_twist  # noqa: E402
+ 
+ 
+ def diamond_steer(x, y):
+@@ -82,8 +82,6 @@
+         self.assertAlmostEqual(right, 0.18)
+ 
+ 
+-if __name__ == '__main__':
+-    unittest.main()
+ 
+ 
+ class TestMinMovingSpeed(unittest.TestCase):
+@@ -107,3 +105,50 @@
+ 
+     def test_off_by_default(self):
+         self.assertEqual(DutyModel().min_moving_speed, 0.0)
++
++
++class TestHeadingHold(unittest.TestCase):
++    """2026-12-13: steer back to the start heading during a dead-straight request."""
++
++    def test_off_by_default(self):
++        h = HeadingHold()
++        self.assertEqual(h.update(-0.09, 0.0, 0.0), 0.0)
++        self.assertEqual(h.update(-0.09, 0.0, -0.2), 0.0)
++
++    def test_steers_back_both_directions(self):
++        for v in (-0.09, 0.10):
++            h = HeadingHold(gain=2.0)
++            self.assertEqual(h.update(v, 0.0, 1.0), 0.0)          # start heading remembered
++            self.assertAlmostEqual(h.update(v, 0.0, 0.95), 0.10)  # turned clockwise -> steer counter-clockwise
++            self.assertAlmostEqual(h.update(v, 0.0, 1.02), -0.04)
++
++    def test_correction_is_limited(self):
++        h = HeadingHold(gain=2.0, max_correction=0.15)
++        h.update(0.1, 0.0, 0.0)
++        self.assertAlmostEqual(h.update(0.1, 0.0, -1.0), 0.15)
++
++    def test_turn_request_passes_and_resets(self):
++        h = HeadingHold(gain=2.0)
++        h.update(0.1, 0.0, 0.0)
++        self.assertEqual(h.update(0.1, 0.3, -0.5), 0.3)          # real turn: unchanged
++        self.assertEqual(h.update(0.1, 0.0, -0.5), 0.0)          # new straight move starts from here
++        self.assertAlmostEqual(h.update(0.1, 0.0, -0.55), 0.10)
++
++    def test_standing_and_spinning_unchanged(self):
++        h = HeadingHold(gain=2.0)
++        self.assertEqual(h.update(0.0, 0.0, 0.3), 0.0)
++        self.assertEqual(h.update(0.0, 0.4, 0.3), 0.4)
++
++    def test_no_odometry_no_hold(self):
++        h = HeadingHold(gain=2.0)
++        h.update(0.1, 0.0, 0.0)
++        self.assertEqual(h.update(0.1, 0.0, None), 0.0)
++
++    def test_angle_wrap(self):
++        h = HeadingHold(gain=2.0)
++        h.update(0.1, 0.0, math.pi - 0.01)
++        self.assertAlmostEqual(h.update(0.1, 0.0, -math.pi + 0.01), -0.04)   # 0.02 rad past +-pi, not 6.26
++
++
++if __name__ == '__main__':
++    unittest.main()

@@ -1,0 +1,26 @@
+[INFO] [1797214573.937761787] [scan_cleaner]: scan_cleaner: seen in 2 of last 3 frames, min_cluster=8, angles -21.0..+180.0 deg, tol=0.1+0.02*r nan_to_inf=True
+[INFO] [1797214603.921093530] [scan_cleaner]: last 30 s: 224 scans, readings in 88160, confirmed 81777 (93 %), scans without odom pose 0
+[INFO] [1797214633.921948629] [scan_cleaner]: last 30 s: 225 scans, readings in 59233, confirmed 55893 (94 %), scans without odom pose 0
+[INFO] [1797214663.921898025] [scan_cleaner]: last 30 s: 225 scans, readings in 49489, confirmed 45975 (93 %), scans without odom pose 0
+[INFO] [1797214693.922077432] [scan_cleaner]: last 30 s: 225 scans, readings in 50145, confirmed 46803 (93 %), scans without odom pose 0
+[INFO] [1797214723.924756037] [scan_cleaner]: last 30 s: 225 scans, readings in 50997, confirmed 47728 (94 %), scans without odom pose 0
+[INFO] [1797214753.921503022] [scan_cleaner]: last 30 s: 225 scans, readings in 50693, confirmed 47722 (94 %), scans without odom pose 0
+[INFO] [1797214783.921391963] [scan_cleaner]: last 30 s: 225 scans, readings in 50400, confirmed 47506 (94 %), scans without odom pose 0
+Traceback (most recent call last):
+  File "/home/roshan/vesc_ws/direction_test/scan_cleaner/scan_cleaner.py", line 183, in <module>
+    main()
+  File "/home/roshan/vesc_ws/direction_test/scan_cleaner/scan_cleaner.py", line 174, in main
+    rclpy.spin(node)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+    executor.spin_once()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 915, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 793, in _wait_for_ready_callbacks
+    raise ExternalShutdownException()
+rclpy.executors.ExternalShutdownException

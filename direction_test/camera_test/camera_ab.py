@@ -16,6 +16,8 @@ sys.path.insert(0, os.path.expanduser('~/vesc_ws/direction_test/scan_cleaner'))
 from scan_cleaner import ScanCleanerCore  # noqa: E402
 
 LABEL, EMPTY_S, PERSON_S, OUT = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), sys.argv[4]
+STOP_FILE = '/var/tmp/camera_ab_stop'   # touch it to end the current phase early (2026-12-13)
+if os.path.exists(STOP_FILE): os.remove(STOP_FILE)
 rclpy.init(); n = rclpy.create_node('claude_listen_camera_ab'); buf = Buffer(); TransformListener(buf, n)
 Q = {'/scan': [], '/scan_raw': []}; IM = {}
 for t in Q: n.create_subscription(LaserScan, t, lambda m, t=t: Q[t].append((time.monotonic(), m)), qos_profile_sensor_data)
@@ -26,6 +28,8 @@ def spin(sec):
     t0 = time.monotonic()
     while time.monotonic() - t0 < sec:
         rclpy.spin_once(n, timeout_sec=0.02)
+        if os.path.exists(STOP_FILE):          # 2026-12-13: 'done' -> end this phase NOW and print the result
+            os.remove(STOP_FILE); print(f'   (stopped early after {time.monotonic() - t0:.0f} s)', flush=True); break
 
 
 def frame_tf(frame):

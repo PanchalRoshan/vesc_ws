@@ -1,0 +1,539 @@
+[INFO] [launch]: All log files can be found below /home/roshan/.ros/log/2026-12-14-01-47-05-894367-Panchal-137048
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [controller_server-1]: process started with pid [137065]
+[INFO] [planner_server-2]: process started with pid [137066]
+[INFO] [behavior_server-3]: process started with pid [137067]
+[INFO] [bt_navigator-4]: process started with pid [137068]
+[INFO] [velocity_smoother-5]: process started with pid [137069]
+[INFO] [collision_monitor-6]: process started with pid [137070]
+[INFO] [lifecycle_manager-7]: process started with pid [137071]
+[INFO] [twist_to_duty-8]: process started with pid [137072]
+[velocity_smoother-5] [INFO] [1797209226.101970406] [velocity_smoother]: 
+[velocity_smoother-5] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-5] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1797209226.108768072] [planner_server]: 
+[planner_server-2] 	planner_server lifecycle node launched. 
+[planner_server-2] 	Waiting on external lifecycle transitions to activate
+[planner_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1797209226.112839200] [planner_server]: Creating
+[lifecycle_manager-7] [INFO] [1797209226.134499791] [lifecycle_manager_navigation]: Creating
+[controller_server-1] [INFO] [1797209226.145175771] [controller_server]: 
+[controller_server-1] 	controller_server lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-7] [INFO] [1797209226.148952685] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[controller_server-1] [INFO] [1797209226.159286332] [controller_server]: Creating controller server
+[planner_server-2] [INFO] [1797209226.160988573] [global_costmap.global_costmap]: 
+[planner_server-2] 	global_costmap lifecycle node launched. 
+[planner_server-2] 	Waiting on external lifecycle transitions to activate
+[planner_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1797209226.162575849] [global_costmap.global_costmap]: Creating Costmap
+[bt_navigator-4] [INFO] [1797209226.172962044] [bt_navigator]: 
+[bt_navigator-4] 	bt_navigator lifecycle node launched. 
+[bt_navigator-4] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-4] [INFO] [1797209226.178843968] [bt_navigator]: Creating
+[collision_monitor-6] [INFO] [1797209226.190126238] [collision_monitor]: 
+[collision_monitor-6] 	collision_monitor lifecycle node launched. 
+[collision_monitor-6] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[behavior_server-3] [INFO] [1797209226.191823451] [behavior_server]: 
+[behavior_server-3] 	behavior_server lifecycle node launched. 
+[behavior_server-3] 	Waiting on external lifecycle transitions to activate
+[behavior_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1797209226.222702601] [local_costmap.local_costmap]: 
+[controller_server-1] 	local_costmap lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1797209226.224079711] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-7] [INFO] [1797209226.344762273] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-7] [INFO] [1797209226.344840089] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-1] [INFO] [1797209226.345528123] [controller_server]: Configuring controller interface
+[controller_server-1] [INFO] [1797209226.345579279] [controller_server]: getting progress checker plugins..
+[controller_server-1] [INFO] [1797209226.345810644] [controller_server]: getting goal checker plugins..
+[controller_server-1] [INFO] [1797209226.345908488] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-1] [INFO] [1797209226.345963582] [local_costmap.local_costmap]: Configuring
+[controller_server-1] [INFO] [1797209226.357017914] [local_costmap.local_costmap]: Using plugin "static_layer"
+[controller_server-1] [INFO] [1797209226.361446895] [local_costmap.local_costmap]: Subscribing to the map topic (/clean_map) with transient local durability
+[controller_server-1] [INFO] [1797209226.363793789] [local_costmap.local_costmap]: Initialized plugin "static_layer"
+[controller_server-1] [INFO] [1797209226.363832832] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-1] [INFO] [1797209226.364295703] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-1] [INFO] [1797209226.368800065] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-1] [INFO] [1797209226.368866761] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-1] [INFO] [1797209226.369383823] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-1] [INFO] [1797209226.405194239] [local_costmap.local_costmap]: StaticLayer: Resizing static layer to 778 X 217 at 0.050000 m/pix
+[controller_server-1] [INFO] [1797209226.405625931] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::PoseProgressChecker
+[controller_server-1] [INFO] [1797209226.406081417] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-1] [INFO] [1797209226.406953307] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-1] [INFO] [1797209226.407338081] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-1] [INFO] [1797209226.408963518] [controller_server]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1797209226.420830259] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-7] [INFO] [1797209226.444528402] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-2] [INFO] [1797209226.444984971] [planner_server]: Configuring
+[planner_server-2] [INFO] [1797209226.445068388] [global_costmap.global_costmap]: Configuring
+[planner_server-2] [INFO] [1797209226.461430964] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-2] [INFO] [1797209226.466185297] [global_costmap.global_costmap]: Subscribing to the map topic (/clean_map) with transient local durability
+[planner_server-2] [INFO] [1797209226.469813591] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-2] [INFO] [1797209226.469896908] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-2] [INFO] [1797209226.470463123] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-2] [INFO] [1797209226.475694943] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-2] [INFO] [1797209226.475764444] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-2] [INFO] [1797209226.476294691] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-2] [INFO] [1797209226.516386470] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 778 X 217 at 0.050000 m/pix
+[planner_server-2] [INFO] [1797209226.521766018] [planner_server]: Created global planner plugin GridBased of type nav2_smac_planner::SmacPlannerLattice
+[planner_server-2] [INFO] [1797209226.521832483] [planner_server]: Configuring GridBased of type SmacPlannerLattice
+[planner_server-2] [INFO] [1797209226.524551858] [planner_server]: Even sized heuristic lookup table size set 400.000000, increasing size by 1 to make odd
+[twist_to_duty-8] [INFO] [1797209226.707585355] [twist_to_duty]: twist_to_duty: /cmd_vel_phys (m/s, rad/s) -> /cmd_vel (duty fractions), speed_per_duty=6.5, kick_duty=0.04, min_moving_speed=0.0
+[planner_server-2] [INFO] [1797209226.870793593] [planner_server]: Configured plugin GridBased of type SmacPlannerLattice with maximum iterations 1000000, max on approach iterations 1000, and not allowing unknown traversal. Tolerance 0.25. Using motion model: State Lattice. State lattice file: /opt/ros/jazzy/share/nav2_smac_planner/sample_primitives/5cm_resolution/0.5m_turning_radius/diff/output.json.
+[planner_server-2] [INFO] [1797209226.870856992] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-7] [INFO] [1797209226.884676405] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-3] [INFO] [1797209226.885034578] [behavior_server]: Configuring
+[behavior_server-3] [INFO] [1797209226.889584456] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-3] [INFO] [1797209226.890480612] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-3] [INFO] [1797209226.891236143] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-3] [INFO] [1797209226.891983378] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-3] [INFO] [1797209226.900372367] [behavior_server]: Configuring spin
+[behavior_server-3] [INFO] [1797209226.909031634] [behavior_server]: Configuring backup
+[behavior_server-3] [INFO] [1797209226.915012083] [behavior_server]: Configuring drive_on_heading
+[behavior_server-3] [INFO] [1797209226.921236841] [behavior_server]: Configuring wait
+[lifecycle_manager-7] [INFO] [1797209226.927558181] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-4] [INFO] [1797209226.927773897] [bt_navigator]: Configuring
+[bt_navigator-4] [INFO] [1797209226.935268233] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-4] [WARN] [1797209226.939439689] [bt_navigator]: Error_code parameters were not set. Using default values of: follow_path_error_code compute_path_error_code
+[bt_navigator-4] Make sure these match your BT and there are not other sources of error codes youreported to your application
+[bt_navigator-4] [INFO] [1797209227.015164469] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[lifecycle_manager-7] [INFO] [1797209227.039653570] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-5] [INFO] [1797209227.039920773] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-7] [INFO] [1797209227.044226251] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[collision_monitor-6] [INFO] [1797209227.044428000] [collision_monitor]: Configuring
+[collision_monitor-6] [INFO] [1797209227.049433305] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-6] [INFO] [1797209227.052075034] [collision_monitor]: [SlowdownZone]: Creating Polygon
+[collision_monitor-6] [INFO] [1797209227.052119638] [collision_monitor]: [SlowdownZone]: Creating VelocityPolygon
+[collision_monitor-6] [INFO] [1797209227.055278289] [collision_monitor]: [StopZone]: Creating Polygon
+[collision_monitor-6] [INFO] [1797209227.055326810] [collision_monitor]: [StopZone]: Creating VelocityPolygon
+[lifecycle_manager-7] [INFO] [1797209227.069668846] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-1] [INFO] [1797209227.070036217] [controller_server]: Activating
+[controller_server-1] [INFO] [1797209227.070073647] [local_costmap.local_costmap]: Activating
+[controller_server-1] [INFO] [1797209227.070081412] [local_costmap.local_costmap]: Checking transform
+[controller_server-1] [INFO] [1797209227.070222066] [local_costmap.local_costmap]: start
+[controller_server-1] [INFO] [1797209227.321385267] [controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1797209227.321438697] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797209227.427772069] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-7] [INFO] [1797209227.427820189] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-2] [INFO] [1797209227.428124281] [planner_server]: Activating
+[planner_server-2] [INFO] [1797209227.428169997] [global_costmap.global_costmap]: Activating
+[planner_server-2] [INFO] [1797209227.428179325] [global_costmap.global_costmap]: Checking transform
+[planner_server-2] [INFO] [1797209227.428286857] [global_costmap.global_costmap]: start
+[planner_server-2] [INFO] [1797209228.479410613] [planner_server]: Activating plugin GridBased of type SmacPlannerLattice
+[planner_server-2] [INFO] [1797209228.481290990] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797209228.586235699] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-7] [INFO] [1797209228.586383226] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-3] [INFO] [1797209228.587236832] [behavior_server]: Activating
+[behavior_server-3] [INFO] [1797209228.587319006] [behavior_server]: Activating spin
+[behavior_server-3] [INFO] [1797209228.587343683] [behavior_server]: Activating backup
+[behavior_server-3] [INFO] [1797209228.587360344] [behavior_server]: Activating drive_on_heading
+[behavior_server-3] [INFO] [1797209228.587370994] [behavior_server]: Activating wait
+[behavior_server-3] [INFO] [1797209228.587391463] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797209228.699906621] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-7] [INFO] [1797209228.700026747] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-4] [INFO] [1797209228.700681418] [bt_navigator]: Activating
+[bt_navigator-4] [INFO] [1797209228.891317442] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797209229.007027630] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-7] [INFO] [1797209229.007185136] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-5] [INFO] [1797209229.008176250] [velocity_smoother]: Activating
+[velocity_smoother-5] [INFO] [1797209229.008328126] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797209229.126282183] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-7] [INFO] [1797209229.126440301] [lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[collision_monitor-6] [INFO] [1797209229.128090374] [collision_monitor]: Activating
+[collision_monitor-6] [INFO] [1797209229.128526455] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797209229.254278209] [lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[lifecycle_manager-7] [INFO] [1797209229.254416238] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-7] [INFO] [1797209229.254435264] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[bt_navigator-4] [INFO] [1797209233.235245756] [bt_navigator]: Begin navigating from current location (13.18, 0.67) to (21.52, 1.67)
+[controller_server-1] [INFO] [1797209233.279295157] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN] [1797209233.279430572] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-1] [WARN] [1797209233.279451942] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[controller_server-1] [INFO] [1797209236.379673794] [controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1797209239.429646017] [controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1797209242.479747757] [controller_server]: Passing new path to controller.
+[collision_monitor-6] [INFO] [1797209243.582754145] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797209246.196053737] [collision_monitor]: Robot to continue normal operation
+[controller_server-1] [INFO] [1797209249.579834302] [controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1797209250.629675590] [controller_server]: Passing new path to controller.
+[planner_server-2] [WARN] [1797209252.561264445] [planner_server]: GridBased plugin failed to plan from (16.24, 0.08) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209252.562458891] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797209252.576524095] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[collision_monitor-6] [INFO] [1797209253.255936810] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[planner_server-2] [WARN] [1797209253.443485243] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.1585 Hz
+[controller_server-1] [INFO] [1797209253.479660270] [controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1797209254.529707876] [controller_server]: Passing new path to controller.
+[collision_monitor-6] [INFO] [1797209255.213417045] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-6] [INFO] [1797209256.105954996] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[controller_server-1] [INFO] [1797209256.629678988] [controller_server]: Passing new path to controller.
+[collision_monitor-6] [INFO] [1797209256.794229196] [collision_monitor]: Robot to stop due to StopZone polygon
+[collision_monitor-6] [INFO] [1797209256.848191074] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797209257.057196871] [collision_monitor]: Robot to stop due to StopZone polygon
+[collision_monitor-6] [INFO] [1797209257.171436686] [collision_monitor]: Robot to continue normal operation
+[controller_server-1] [INFO] [1797209257.679670393] [controller_server]: Passing new path to controller.
+[controller_server-1] [WARN] [1797209259.130314754] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797209259.380280102] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [INFO] [1797209259.679676125] [controller_server]: Passing new path to controller.
+[collision_monitor-6] [INFO] [1797209259.920868313] [collision_monitor]: Robot to stop due to StopZone polygon
+[collision_monitor-6] [INFO] [1797209261.210867930] [collision_monitor]: Robot to continue normal operation
+[controller_server-1] [INFO] [1797209263.729655669] [controller_server]: Passing new path to controller.
+[collision_monitor-6] [INFO] [1797209264.062129607] [collision_monitor]: Robot to stop due to StopZone polygon
+[collision_monitor-6] [INFO] [1797209264.164191054] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-6] [INFO] [1797209264.278004935] [collision_monitor]: Robot to stop due to StopZone polygon
+[planner_server-2] [WARN] [1797209265.660425652] [planner_server]: GridBased plugin failed to plan from (17.30, 1.37) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209265.660616771] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797209265.677850964] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[twist_to_duty-8] [WARN] [1797209266.791345864] [twist_to_duty]: no command received - sent zero duty
+[planner_server-2] [WARN] [1797209267.896337596] [planner_server]: GridBased plugin failed to plan from (17.30, 1.37) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209267.896545477] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797209267.929729215] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-1] [INFO] [1797209267.929931746] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-1] [INFO] [1797209267.932060129] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797209267.933093543] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797209267.937274436] [behavior_server]: Running backup
+[collision_monitor-6] [INFO] [1797209268.353221373] [collision_monitor]: Robot to continue normal operation
+[behavior_server-3] [INFO] [1797209271.938973281] [behavior_server]: backup completed successfully
+[planner_server-2] [WARN] [1797209273.025658197] [planner_server]: GridBased plugin failed to plan from (17.13, 1.12) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209273.025894030] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797209273.038683754] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[twist_to_duty-8] [WARN] [1797209273.543183780] [twist_to_duty]: no command received - sent zero duty
+[planner_server-2] [WARN] [1797209274.671224654] [planner_server]: GridBased plugin failed to plan from (17.12, 1.10) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209274.671479724] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797209274.688596695] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797209274.689943618] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797209274.692997231] [behavior_server]: Running backup
+[behavior_server-3] [INFO] [1797209278.293677237] [behavior_server]: backup completed successfully
+[planner_server-2] [WARN] [1797209279.402150317] [planner_server]: GridBased plugin failed to plan from (16.93, 0.86) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209279.402348650] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797209279.418726671] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [INFO] [1797209279.469681188] [controller_server]: Received a goal, begin computing control effort.
+[collision_monitor-6] [INFO] [1797209279.589689610] [collision_monitor]: Robot to stop due to StopZone polygon
+[controller_server-1] [INFO] [1797209280.570158785] [controller_server]: Passing new path to controller.
+[collision_monitor-6] [INFO] [1797209281.009228364] [collision_monitor]: Robot to continue normal operation
+[controller_server-1] [INFO] [1797209281.620138469] [controller_server]: Passing new path to controller.
+[collision_monitor-6] [INFO] [1797209281.783908389] [collision_monitor]: Robot to stop due to StopZone polygon
+[controller_server-1] [INFO] [1797209282.670119150] [controller_server]: Passing new path to controller.
+[collision_monitor-6] [INFO] [1797209283.201519413] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-6] [INFO] [1797209283.294889527] [collision_monitor]: Robot to stop due to StopZone polygon
+[collision_monitor-6] [INFO] [1797209283.356715337] [collision_monitor]: Robot to continue normal operation
+[controller_server-1] [INFO] [1797209283.772224392] [controller_server]: Passing new path to controller.
+[collision_monitor-6] [INFO] [1797209284.030258716] [collision_monitor]: Robot to stop due to StopZone polygon
+[collision_monitor-6] [INFO] [1797209284.193290346] [collision_monitor]: Robot to continue normal operation
+[controller_server-1] [ERROR] [1797209284.470506172] [controller_server]: Failed to make progress
+[controller_server-1] [WARN] [1797209284.471113114] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797209284.490822590] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[controller_server-1] [INFO] [1797209284.493491168] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN] [1797209284.674828163] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 5.5213 Hz.
+[controller_server-1] [INFO] [1797209287.825098264] [controller_server]: Passing new path to controller.
+[controller_server-1] [WARN] [1797209290.325578702] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797209290.376213616] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797209290.426074644] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797209290.478042554] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797209290.526523016] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797209290.575863665] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [ERROR] [1797209290.576047060] [controller_server]: Controller patience exceeded
+[controller_server-1] [WARN] [1797209290.576475416] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797209290.590570052] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797209290.593061928] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797209290.596616723] [behavior_server]: Running backup
+[behavior_server-3] [INFO] [1797209294.297455132] [behavior_server]: backup completed successfully
+[controller_server-1] [INFO] [1797209294.329088441] [controller_server]: Received a goal, begin computing control effort.
+[collision_monitor-6] [INFO] [1797209294.603535999] [collision_monitor]: Robot to stop due to StopZone polygon
+[planner_server-2] [WARN] [1797209296.201190223] [planner_server]: GridBased plugin failed to plan from (16.91, 0.71) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209296.201425605] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797209296.219119319] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[controller_server-1] [WARN] [1797209296.680277556] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797209296.729955458] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797209296.779962730] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797209296.829966064] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[twist_to_duty-8] [WARN] [1797209297.091340434] [twist_to_duty]: no command received - sent zero duty
+[planner_server-2] [WARN] [1797209298.095129125] [planner_server]: GridBased plugin failed to plan from (16.91, 0.71) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209298.095348477] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-4] [ERROR] [1797209298.129274527] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[controller_server-1] [INFO] [1797209298.129425942] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-1] [INFO] [1797209298.129521361] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-1] [INFO] [1797209298.130180631] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797209298.131505132] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797209298.134260503] [behavior_server]: Running backup
+[collision_monitor-6] [INFO] [1797209298.523725783] [collision_monitor]: Robot to continue normal operation
+[behavior_server-3] [INFO] [1797209302.135274479] [behavior_server]: backup completed successfully
+[planner_server-2] [WARN] [1797209302.948764144] [planner_server]: GridBased plugin failed to plan from (16.77, 0.43) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209302.948968258] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797209302.966354994] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[twist_to_duty-8] [WARN] [1797209303.691559303] [twist_to_duty]: no command received - sent zero duty
+[planner_server-2] [WARN] [1797209304.263098498] [planner_server]: GridBased plugin failed to plan from (16.76, 0.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209304.264118727] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797209304.277069221] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797209304.279201049] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797209304.282466731] [behavior_server]: Running backup
+[behavior_server-3] [WARN] [1797209305.883530037] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-3] [WARN] [1797209305.883659721] [behavior_server]: backup failed
+[behavior_server-3] [WARN] [1797209305.883685890] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[behavior_server-3] [INFO] [1797209305.901420330] [behavior_server]: Running drive_on_heading
+[collision_monitor-6] [INFO] [1797209306.209370356] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[behavior_server-3] [INFO] [1797209312.002713459] [behavior_server]: drive_on_heading completed successfully
+[controller_server-1] [INFO] [1797209312.036870881] [controller_server]: Received a goal, begin computing control effort.
+[collision_monitor-6] [INFO] [1797209313.086228228] [collision_monitor]: Robot to continue normal operation
+[controller_server-1] [INFO] [1797209316.137522239] [controller_server]: Passing new path to controller.
+[planner_server-2] [WARN] [1797209318.422245934] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 3.2829 Hz
+[controller_server-1] [INFO] [1797209318.437174366] [controller_server]: Passing new path to controller.
+[collision_monitor-6] [INFO] [1797209319.429430537] [collision_monitor]: Robot to stop due to StopZone polygon
+[controller_server-1] [INFO] [1797209319.487559005] [controller_server]: Passing new path to controller.
+[collision_monitor-6] [INFO] [1797209320.262434818] [collision_monitor]: Robot to continue normal operation
+[controller_server-1] [INFO] [1797209320.537299950] [controller_server]: Passing new path to controller.
+[controller_server-1] [WARN] [1797209320.687788777] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797209320.738341359] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797209320.787640935] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797209320.837898983] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[collision_monitor-6] [INFO] [1797209320.883418420] [collision_monitor]: Robot to stop due to StopZone polygon
+[collision_monitor-6] [INFO] [1797209321.143489752] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowdownZone polygon
+[collision_monitor-6] [INFO] [1797209321.402050053] [collision_monitor]: Robot to continue normal operation
+[controller_server-1] [INFO] [1797209321.537168556] [controller_server]: Passing new path to controller.
+[collision_monitor-6] [INFO] [1797209321.920168429] [collision_monitor]: Robot to stop due to StopZone polygon
+[collision_monitor-6] [INFO] [1797209322.023209052] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-6] [INFO] [1797209322.074633503] [collision_monitor]: Robot to stop due to StopZone polygon
+[planner_server-2] [WARN] [1797209322.549774080] [planner_server]: GridBased plugin failed to plan from (18.20, 1.36) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209322.550012629] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797209322.565785900] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797209323.432497554] [planner_server]: GridBased plugin failed to plan from (18.20, 1.36) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209323.432855727] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-4] [ERROR] [1797209323.466499362] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[controller_server-1] [INFO] [1797209323.467122123] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797209323.468005745] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797209323.470501658] [behavior_server]: Running backup
+[controller_server-1] [INFO] [1797209323.487162849] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-1] [INFO] [1797209323.487240535] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[collision_monitor-6] [INFO] [1797209323.893377553] [collision_monitor]: Robot to continue normal operation
+[behavior_server-3] [INFO] [1797209327.470885040] [behavior_server]: backup completed successfully
+[planner_server-2] [WARN] [1797209328.079419845] [planner_server]: GridBased plugin failed to plan from (17.89, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209328.079532076] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797209328.091824000] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797209328.964258135] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209328.964541698] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797209328.982141513] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797209328.983030384] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797209328.985124342] [behavior_server]: Running drive_on_heading
+[twist_to_duty-8] [WARN] [1797209329.040707742] [twist_to_duty]: no command received - sent zero duty
+[collision_monitor-6] [INFO] [1797209329.110255661] [collision_monitor]: Robot to stop due to StopZone polygon
+[twist_to_duty-8] [WARN] [1797209331.641157857] [twist_to_duty]: no command received - sent zero duty
+[behavior_server-3] [WARN] [1797209338.985507740] [behavior_server]: Exceeded time allowance before reaching the DriveOnHeading goal - Exiting DriveOnHeading
+[behavior_server-3] [WARN] [1797209338.985564566] [behavior_server]: drive_on_heading failed
+[behavior_server-3] [WARN] [1797209338.985577130] [behavior_server]: [drive_on_heading] [ActionServer] Aborting handle.
+[behavior_server-3] [INFO] [1797209339.001961709] [behavior_server]: Running wait
+[collision_monitor-6] [INFO] [1797209339.324372122] [collision_monitor]: Robot to continue normal operation
+[twist_to_duty-8] [WARN] [1797209340.591540745] [twist_to_duty]: no command received - sent zero duty
+[behavior_server-3] [INFO] [1797209344.002244475] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797209344.602439585] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209344.602698422] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797209344.621790051] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797209346.091479266] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209346.091607126] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797209346.111886699] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797209346.112409452] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797209346.114160915] [behavior_server]: Running drive_on_heading
+[collision_monitor-6] [INFO] [1797209346.260887222] [collision_monitor]: Robot to stop due to StopZone polygon
+[twist_to_duty-8] [WARN] [1797209348.790813745] [twist_to_duty]: no command received - sent zero duty
+[behavior_server-3] [WARN] [1797209356.114500542] [behavior_server]: Exceeded time allowance before reaching the DriveOnHeading goal - Exiting DriveOnHeading
+[behavior_server-3] [WARN] [1797209356.114612824] [behavior_server]: drive_on_heading failed
+[behavior_server-3] [WARN] [1797209356.114627852] [behavior_server]: [drive_on_heading] [ActionServer] Aborting handle.
+[behavior_server-3] [INFO] [1797209356.131842440] [behavior_server]: Running wait
+[collision_monitor-6] [INFO] [1797209356.503022784] [collision_monitor]: Robot to continue normal operation
+[behavior_server-3] [INFO] [1797209361.132208729] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797209361.979851151] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209361.980057469] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797209361.991935503] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797209363.061964572] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209363.062034263] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797209363.081899556] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797209363.082404405] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797209363.083702616] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797209368.083958460] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797209368.730729479] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209368.731015667] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797209368.741663568] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797209370.011442450] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209370.011521178] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797209370.032895357] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797209370.033849992] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797209370.036189150] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797209375.036502017] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797209375.741588765] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209375.741690346] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797209375.762199809] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797209376.993150150] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209376.993314178] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797209377.011874846] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797209377.012506614] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797209377.013894083] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797209382.014200184] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797209382.650276239] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209382.650369665] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797209382.661554074] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797209383.987391971] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209383.987461391] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797209384.001519013] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797209384.001765827] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797209384.002723036] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797209389.002979582] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797209389.697993024] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209389.698136153] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797209389.711978339] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797209391.046526988] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209391.046678834] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797209391.061543302] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797209391.061879724] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797209391.063360709] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797209396.063531763] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797209396.525119830] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209396.525184131] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797209396.541553178] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797209397.909192078] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209397.909358922] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797209397.921602893] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797209397.921995541] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797209397.923443233] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797209402.923628949] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797209403.389832543] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209403.389910459] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797209403.401569570] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797209403.904491759] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209403.904611825] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797209403.921702477] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797209403.922099774] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797209403.923111787] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797209408.923315949] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797209409.428923466] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209409.429034565] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797209409.441993319] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797209410.849590552] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209410.849780970] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797209410.861604339] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797209410.861934710] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797209410.862977972] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797209415.863197399] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797209416.323121335] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209416.323191827] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797209416.341701286] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797209416.869258648] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209416.869334010] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797209416.881699729] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797209416.882158251] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797209416.883683839] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797209421.883938726] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797209422.322745080] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209422.322864525] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797209422.341632780] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797209422.892967845] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209422.893068544] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797209422.911976993] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797209422.912890721] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797209422.914571281] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797209427.914873171] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797209428.428767394] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209428.428903530] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797209428.441872943] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797209429.910980964] [planner_server]: GridBased plugin failed to plan from (17.88, 1.42) to (21.52, 1.67): "no valid path found"
+[planner_server-2] [WARN] [1797209429.911060294] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797209429.921560955] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797209429.922073559] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797209429.923226406] [behavior_server]: Running wait
+[bt_navigator-4] [ERROR] [1797209433.262049648] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for wait in node halt!
+[bt_navigator-4] [INFO] [1797209433.262495667] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-4] [INFO] [1797209433.262894647] [bt_navigator]: Goal canceled
+[behavior_server-3] [INFO] [1797209433.323375122] [behavior_server]: Canceling wait
+[behavior_server-3] [INFO] [1797209433.323510196] [behavior_server]: [wait] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-1] [INFO] [1797209437.334942723] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-1] [INFO] [1797209437.335012645] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-1] [INFO] [1797209437.335088547] [controller_server]: Deactivating
+[controller_server-1] [INFO] [1797209437.335105549] [controller_server]: Deactivating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1797209437.335122591] [local_costmap.local_costmap]: Deactivating
+[planner_server-2] [INFO] [1797209437.338337425] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-2] [INFO] [1797209437.338420011] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-2] [INFO] [1797209437.338484672] [planner_server]: Deactivating
+[planner_server-2] [INFO] [1797209437.338510751] [global_costmap.global_costmap]: Deactivating
+[behavior_server-3] [INFO] [1797209437.341706189] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-3] [INFO] [1797209437.341886157] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-3] [INFO] [1797209437.342033213] [behavior_server]: Deactivating
+[behavior_server-3] [INFO] [1797209437.342109367] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[bt_navigator-4] [INFO] [1797209437.347049254] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-4] [INFO] [1797209437.347185329] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-4] [INFO] [1797209437.347305085] [bt_navigator]: Deactivating
+[bt_navigator-4] [INFO] [1797209437.347333268] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[velocity_smoother-5] [INFO] [1797209437.351877300] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-5] [INFO] [1797209437.352203684] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-5] [INFO] [1797209437.352353355] [velocity_smoother]: Deactivating
+[velocity_smoother-5] [INFO] [1797209437.352394052] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[behavior_server-3] [INFO] [1797209437.352685129] [behavior_server]: Cleaning up
+[collision_monitor-6] [INFO] [1797209437.357033113] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[collision_monitor-6] [INFO] [1797209437.357278625] [collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[collision_monitor-6] [INFO] [1797209437.357389814] [collision_monitor]: Deactivating
+[collision_monitor-6] [INFO] [1797209437.357412346] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[bt_navigator-4] [INFO] [1797209437.359286329] [bt_navigator]: Cleaning up
+[lifecycle_manager-7] [INFO] [1797209437.362643701] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-7] [INFO] [1797209437.362908679] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-7] [INFO] [1797209437.362978922] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[velocity_smoother-5] [INFO] [1797209437.364621790] [velocity_smoother]: Cleaning up
+[velocity_smoother-5] [INFO] [1797209437.364721127] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[collision_monitor-6] [INFO] [1797209437.367964404] [collision_monitor]: Cleaning up
+[collision_monitor-6] [INFO] [1797209437.368086454] [collision_monitor]: [SlowdownZone]: Destroying VelocityPolygon
+[collision_monitor-6] [INFO] [1797209437.368104858] [collision_monitor]: [SlowdownZone]: Destroying Polygon
+[collision_monitor-6] [INFO] [1797209437.368117142] [collision_monitor]: [StopZone]: Destroying VelocityPolygon
+[collision_monitor-6] [INFO] [1797209437.368131228] [collision_monitor]: [StopZone]: Destroying Polygon
+[collision_monitor-6] [INFO] [1797209437.368142459] [collision_monitor]: [scan]: Destroying Scan
+[behavior_server-3] [INFO] [1797209437.374539586] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[velocity_smoother-5] [INFO] [1797209437.379277513] [velocity_smoother]: Destroying
+[collision_monitor-6] [INFO] [1797209437.383059684] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[collision_monitor-6] [INFO] [1797209437.423356051] [collision_monitor]: Destroying
+[planner_server-2] [INFO] [1797209437.430379045] [planner_server]: Deactivating plugin GridBased of type SmacPlannerLattice
+[planner_server-2] [INFO] [1797209437.430537673] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-2] [INFO] [1797209437.441083128] [planner_server]: Cleaning up
+[behavior_server-3] [INFO] [1797209437.456825424] [behavior_server]: Destroying
+[controller_server-1] [INFO] [1797209437.471215948] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[planner_server-2] [INFO] [1797209437.478194558] [global_costmap.global_costmap]: Cleaning up
+[controller_server-1] [INFO] [1797209437.482988812] [controller_server]: Cleaning up
+[controller_server-1] [INFO] [1797209437.483095252] [controller_server]: Cleaning up controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1797209437.483305306] [local_costmap.local_costmap]: Cleaning up
+[planner_server-2] [INFO] [1797209437.499716610] [planner_server]: Cleaning up plugin GridBased of type SmacPlannerLattice
+[planner_server-2] [INFO] [1797209437.504488020] [planner_server]: Destroying plugin GridBased of type SmacPlannerLattice
+[lifecycle_manager-7] [INFO] [1797209437.520763308] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[INFO] [velocity_smoother-5]: process has finished cleanly [pid 137069]
+[planner_server-2] [INFO] [1797209437.560722692] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-2] [INFO] [1797209437.568066579] [global_costmap.global_costmap]: Destroying
+[twist_to_duty-8] Traceback (most recent call last):
+[twist_to_duty-8]   File "/home/roshan/vesc_ws/install/sabby_nav/lib/sabby_nav/twist_to_duty", line 33, in <module>
+[twist_to_duty-8]     sys.exit(load_entry_point('sabby-nav==0.1.0', 'console_scripts', 'twist_to_duty')())
+[twist_to_duty-8]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[twist_to_duty-8]   File "/home/roshan/vesc_ws/install/sabby_nav/lib/python3.12/site-packages/sabby_nav/twist_to_duty.py", line 230, in main
+[twist_to_duty-8]     rclpy.spin(node)
+[twist_to_duty-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[twist_to_duty-8]     executor.spin_once()
+[twist_to_duty-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+[twist_to_duty-8]     self._spin_once_impl(timeout_sec)
+[twist_to_duty-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 915, in _spin_once_impl
+[twist_to_duty-8]     handler, entity, node = self.wait_for_ready_callbacks(
+[twist_to_duty-8]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[twist_to_duty-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+[twist_to_duty-8]     return next(self._cb_iter)
+[twist_to_duty-8]            ^^^^^^^^^^^^^^^^^^^
+[twist_to_duty-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 793, in _wait_for_ready_callbacks
+[twist_to_duty-8]     raise ExternalShutdownException()
+[twist_to_duty-8] rclpy.executors.ExternalShutdownException
+[controller_server-1] [INFO] [1797209437.574564284] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [collision_monitor-6]: process has finished cleanly [pid 137070]
+[controller_server-1] [INFO] [1797209437.589130499] [local_costmap.local_costmap]: Destroying
+[planner_server-2] [INFO] [1797209437.594616503] [planner_server]: Destroying
+[controller_server-1] [INFO] [1797209437.608795469] [controller_server]: Destroying
+[INFO] [behavior_server-3]: process has finished cleanly [pid 137067]
+[bt_navigator-4] [INFO] [1797209437.626306601] [bt_navigator]: Completed Cleaning up
+[bt_navigator-4] [INFO] [1797209437.626436725] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-4] [INFO] [1797209437.660971311] [bt_navigator]: Destroying
+[INFO] [lifecycle_manager-7]: process has finished cleanly [pid 137071]
+[INFO] [planner_server-2]: process has finished cleanly [pid 137066]
+[INFO] [controller_server-1]: process has finished cleanly [pid 137065]
+[INFO] [bt_navigator-4]: process has finished cleanly [pid 137068]
+[ERROR] [twist_to_duty-8]: process has died [pid 137072, exit code 1, cmd '/home/roshan/vesc_ws/install/sabby_nav/lib/sabby_nav/twist_to_duty --ros-args -r __node:=twist_to_duty --params-file /home/roshan/vesc_ws/install/sabby_nav/share/sabby_nav/config/twist_to_duty.yaml'].

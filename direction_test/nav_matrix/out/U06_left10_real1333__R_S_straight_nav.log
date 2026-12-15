@@ -1,0 +1,618 @@
+[INFO] [launch]: All log files can be found below /home/roshan/.ros/log/2026-12-14-10-58-33-088173-Panchal-585672
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [controller_server-1]: process started with pid [585693]
+[INFO] [planner_server-2]: process started with pid [585694]
+[INFO] [behavior_server-3]: process started with pid [585695]
+[INFO] [bt_navigator-4]: process started with pid [585696]
+[INFO] [velocity_smoother-5]: process started with pid [585697]
+[INFO] [collision_monitor-6]: process started with pid [585698]
+[INFO] [lifecycle_manager-7]: process started with pid [585699]
+[INFO] [twist_to_duty-8]: process started with pid [585700]
+[velocity_smoother-5] [INFO] [1797242313.291718158] [velocity_smoother]: 
+[velocity_smoother-5] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-5] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-7] [INFO] [1797242313.305121773] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-7] [INFO] [1797242313.322727812] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[collision_monitor-6] [INFO] [1797242313.348502358] [collision_monitor]: 
+[collision_monitor-6] 	collision_monitor lifecycle node launched. 
+[collision_monitor-6] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1797242313.350661740] [planner_server]: 
+[planner_server-2] 	planner_server lifecycle node launched. 
+[planner_server-2] 	Waiting on external lifecycle transitions to activate
+[planner_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1797242313.354353134] [planner_server]: Creating
+[bt_navigator-4] [INFO] [1797242313.362220574] [bt_navigator]: 
+[bt_navigator-4] 	bt_navigator lifecycle node launched. 
+[bt_navigator-4] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-4] [INFO] [1797242313.365921416] [bt_navigator]: Creating
+[controller_server-1] [INFO] [1797242313.369514404] [controller_server]: 
+[controller_server-1] 	controller_server lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1797242313.377202096] [controller_server]: Creating controller server
+[behavior_server-3] [INFO] [1797242313.378852651] [behavior_server]: 
+[behavior_server-3] 	behavior_server lifecycle node launched. 
+[behavior_server-3] 	Waiting on external lifecycle transitions to activate
+[behavior_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1797242313.403560390] [global_costmap.global_costmap]: 
+[planner_server-2] 	global_costmap lifecycle node launched. 
+[planner_server-2] 	Waiting on external lifecycle transitions to activate
+[planner_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1797242313.404616526] [global_costmap.global_costmap]: Creating Costmap
+[controller_server-1] [INFO] [1797242313.412191516] [local_costmap.local_costmap]: 
+[controller_server-1] 	local_costmap lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1797242313.413106067] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-7] [INFO] [1797242313.509432050] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-7] [INFO] [1797242313.509486522] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-1] [INFO] [1797242313.509906703] [controller_server]: Configuring controller interface
+[controller_server-1] [INFO] [1797242313.509940025] [controller_server]: getting progress checker plugins..
+[controller_server-1] [INFO] [1797242313.510116778] [controller_server]: getting goal checker plugins..
+[controller_server-1] [INFO] [1797242313.510257012] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-1] [INFO] [1797242313.510315582] [local_costmap.local_costmap]: Configuring
+[controller_server-1] [INFO] [1797242313.519295534] [local_costmap.local_costmap]: Using plugin "static_layer"
+[controller_server-1] [INFO] [1797242313.523204358] [local_costmap.local_costmap]: Subscribing to the map topic (/clean_map) with transient local durability
+[controller_server-1] [INFO] [1797242313.525539550] [local_costmap.local_costmap]: Initialized plugin "static_layer"
+[controller_server-1] [INFO] [1797242313.525573624] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-1] [INFO] [1797242313.526001469] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-1] [INFO] [1797242313.530253668] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-1] [INFO] [1797242313.530300005] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-1] [INFO] [1797242313.530836665] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-1] [INFO] [1797242313.569249846] [local_costmap.local_costmap]: StaticLayer: Resizing static layer to 799 X 309 at 0.050000 m/pix
+[controller_server-1] [INFO] [1797242313.569658284] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::PoseProgressChecker
+[controller_server-1] [INFO] [1797242313.570038590] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-1] [INFO] [1797242313.570653376] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-1] [INFO] [1797242313.571041777] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-1] [INFO] [1797242313.572087353] [controller_server]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1797242313.578582392] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-7] [INFO] [1797242313.590991425] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-2] [INFO] [1797242313.591244661] [planner_server]: Configuring
+[planner_server-2] [INFO] [1797242313.591281480] [global_costmap.global_costmap]: Configuring
+[planner_server-2] [INFO] [1797242313.600020931] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-2] [INFO] [1797242313.604176257] [global_costmap.global_costmap]: Subscribing to the map topic (/clean_map) with transient local durability
+[planner_server-2] [INFO] [1797242313.606713610] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-2] [INFO] [1797242313.606805583] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-2] [INFO] [1797242313.607261251] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-2] [INFO] [1797242313.612084704] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-2] [INFO] [1797242313.612151169] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-2] [INFO] [1797242313.612713036] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-2] [INFO] [1797242313.640903326] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 799 X 309 at 0.050000 m/pix
+[planner_server-2] [INFO] [1797242313.645707183] [planner_server]: Created global planner plugin GridBased of type nav2_smac_planner::SmacPlannerLattice
+[planner_server-2] [INFO] [1797242313.645767176] [planner_server]: Configuring GridBased of type SmacPlannerLattice
+[planner_server-2] [INFO] [1797242313.648251850] [planner_server]: Even sized heuristic lookup table size set 400.000000, increasing size by 1 to make odd
+[twist_to_duty-8] [INFO] [1797242313.794149314] [twist_to_duty]: twist_to_duty: /cmd_vel_phys (m/s, rad/s) -> /cmd_vel (duty fractions), speed_per_duty=6.5, kick_duty=0.04, min_moving_speed=0.0
+[planner_server-2] [INFO] [1797242314.019565064] [planner_server]: Configured plugin GridBased of type SmacPlannerLattice with maximum iterations 1000000, max on approach iterations 1000, and not allowing unknown traversal. Tolerance 0.25. Using motion model: State Lattice. State lattice file: /opt/ros/jazzy/share/nav2_smac_planner/sample_primitives/5cm_resolution/1m_turning_radius/diff/output.json.
+[planner_server-2] [INFO] [1797242314.019641668] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-7] [INFO] [1797242314.034198812] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-3] [INFO] [1797242314.034461306] [behavior_server]: Configuring
+[behavior_server-3] [INFO] [1797242314.039123396] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-3] [INFO] [1797242314.040114230] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-3] [INFO] [1797242314.040863149] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-3] [INFO] [1797242314.041895230] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-3] [INFO] [1797242314.050880994] [behavior_server]: Configuring spin
+[behavior_server-3] [INFO] [1797242314.058770665] [behavior_server]: Configuring backup
+[behavior_server-3] [INFO] [1797242314.064439640] [behavior_server]: Configuring drive_on_heading
+[behavior_server-3] [INFO] [1797242314.072164571] [behavior_server]: Configuring wait
+[lifecycle_manager-7] [INFO] [1797242314.083284820] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-4] [INFO] [1797242314.083647502] [bt_navigator]: Configuring
+[bt_navigator-4] [INFO] [1797242314.091758711] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-4] [WARN] [1797242314.095881506] [bt_navigator]: Error_code parameters were not set. Using default values of: follow_path_error_code compute_path_error_code
+[bt_navigator-4] Make sure these match your BT and there are not other sources of error codes youreported to your application
+[bt_navigator-4] [INFO] [1797242314.163881464] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[lifecycle_manager-7] [INFO] [1797242314.186033305] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-5] [INFO] [1797242314.186243240] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-7] [INFO] [1797242314.189983045] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[collision_monitor-6] [INFO] [1797242314.190175717] [collision_monitor]: Configuring
+[collision_monitor-6] [INFO] [1797242314.195528036] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-6] [INFO] [1797242314.197881573] [collision_monitor]: [SlowdownZone]: Creating Polygon
+[collision_monitor-6] [INFO] [1797242314.197970020] [collision_monitor]: [SlowdownZone]: Creating VelocityPolygon
+[collision_monitor-6] [INFO] [1797242314.202155002] [collision_monitor]: [StopZone]: Creating Polygon
+[collision_monitor-6] [INFO] [1797242314.202216197] [collision_monitor]: [StopZone]: Creating VelocityPolygon
+[lifecycle_manager-7] [INFO] [1797242314.219618814] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-1] [INFO] [1797242314.220436853] [controller_server]: Activating
+[controller_server-1] [INFO] [1797242314.220487288] [local_costmap.local_costmap]: Activating
+[controller_server-1] [INFO] [1797242314.220498018] [local_costmap.local_costmap]: Checking transform
+[controller_server-1] [INFO] [1797242314.220650755] [local_costmap.local_costmap]: start
+[controller_server-1] [INFO] [1797242314.421822839] [controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1797242314.421891639] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797242314.529509343] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-7] [INFO] [1797242314.529555740] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-2] [INFO] [1797242314.529853741] [planner_server]: Activating
+[planner_server-2] [INFO] [1797242314.529894468] [global_costmap.global_costmap]: Activating
+[planner_server-2] [INFO] [1797242314.529902082] [global_costmap.global_costmap]: Checking transform
+[planner_server-2] [INFO] [1797242314.530050942] [global_costmap.global_costmap]: start
+[planner_server-2] [INFO] [1797242315.581139422] [planner_server]: Activating plugin GridBased of type SmacPlannerLattice
+[planner_server-2] [INFO] [1797242315.582637901] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797242315.687681714] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-7] [INFO] [1797242315.687753569] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-3] [INFO] [1797242315.688127022] [behavior_server]: Activating
+[behavior_server-3] [INFO] [1797242315.688163791] [behavior_server]: Activating spin
+[behavior_server-3] [INFO] [1797242315.688174842] [behavior_server]: Activating backup
+[behavior_server-3] [INFO] [1797242315.688182917] [behavior_server]: Activating drive_on_heading
+[behavior_server-3] [INFO] [1797242315.688190361] [behavior_server]: Activating wait
+[behavior_server-3] [INFO] [1797242315.688202654] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797242315.795199971] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-7] [INFO] [1797242315.795244515] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-4] [INFO] [1797242315.795562534] [bt_navigator]: Activating
+[bt_navigator-4] [INFO] [1797242315.890130951] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797242315.995160456] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-7] [INFO] [1797242315.995196544] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-5] [INFO] [1797242315.995466452] [velocity_smoother]: Activating
+[velocity_smoother-5] [INFO] [1797242315.995516676] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797242316.105341513] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-7] [INFO] [1797242316.105414230] [lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[collision_monitor-6] [INFO] [1797242316.105818630] [collision_monitor]: Activating
+[collision_monitor-6] [INFO] [1797242316.105945579] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797242316.212592418] [lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[lifecycle_manager-7] [INFO] [1797242316.212685943] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-7] [INFO] [1797242316.212700210] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[bt_navigator-4] [INFO] [1797242320.364197457] [bt_navigator]: Begin navigating from current location (19.51, 0.97) to (10.91, 0.54)
+[controller_server-1] [INFO] [1797242320.395178838] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN] [1797242320.395222430] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-1] [WARN] [1797242320.395232418] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[controller_server-1] [WARN] [1797242321.595777001] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242321.645911050] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242321.695584123] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242321.745568571] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242321.795583296] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242322.895564244] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242322.945587335] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242322.995619383] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242323.045544128] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242323.095850673] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242324.045724137] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242324.095565085] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242324.145646035] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242324.195835228] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242324.245692597] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242325.195589886] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242325.245727893] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242325.296498711] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242325.345667695] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [ERROR] [1797242325.395444884] [controller_server]: Failed to make progress
+[controller_server-1] [WARN] [1797242325.395552606] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242325.414723700] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[controller_server-1] [INFO] [1797242325.415327977] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN] [1797242325.425812169] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242325.465943262] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242326.365694539] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242326.415737407] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242326.465879502] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242326.515680295] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242327.465680569] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242327.515873119] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242327.565681386] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242327.615701541] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242327.665682393] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN] [1797242327.715885612] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [ERROR] [1797242327.715937129] [controller_server]: Controller patience exceeded
+[controller_server-1] [WARN] [1797242327.716020095] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242327.734825161] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242327.735273224] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242327.737665414] [behavior_server]: Running backup
+[behavior_server-3] [INFO] [1797242331.338364516] [behavior_server]: backup completed successfully
+[planner_server-2] [WARN] [1797242331.356116521] [planner_server]: GridBased plugin failed to plan from (19.22, 1.05) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242331.356186672] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242331.374856563] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242331.537630897] [planner_server]: GridBased plugin failed to plan from (19.21, 1.05) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242331.537768385] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242331.554801026] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242331.555336584] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242331.556945340] [behavior_server]: Running backup
+[behavior_server-3] [WARN] [1797242331.557055407] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-3] [WARN] [1797242331.557064805] [behavior_server]: backup failed
+[behavior_server-3] [WARN] [1797242331.557069474] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[behavior_server-3] [INFO] [1797242331.575068573] [behavior_server]: Running drive_on_heading
+[behavior_server-3] [WARN] [1797242331.575344652] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-3] [WARN] [1797242331.575384497] [behavior_server]: drive_on_heading failed
+[behavior_server-3] [WARN] [1797242331.575399245] [behavior_server]: [drive_on_heading] [ActionServer] Aborting handle.
+[behavior_server-3] [INFO] [1797242331.594774232] [behavior_server]: Running wait
+[twist_to_duty-8] [WARN] [1797242333.180277838] [twist_to_duty]: no command received - sent zero duty
+[behavior_server-3] [INFO] [1797242336.594928403] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242336.616096593] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242336.616176143] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242336.634752288] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242337.536435734] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242337.536514843] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242337.554820078] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242337.555211074] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242337.556936309] [behavior_server]: Running backup
+[behavior_server-3] [WARN] [1797242337.557064661] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-3] [WARN] [1797242337.557073377] [behavior_server]: backup failed
+[behavior_server-3] [WARN] [1797242337.557079378] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[behavior_server-3] [INFO] [1797242337.575114024] [behavior_server]: Running drive_on_heading
+[behavior_server-3] [WARN] [1797242337.575274586] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-3] [WARN] [1797242337.575286539] [behavior_server]: drive_on_heading failed
+[behavior_server-3] [WARN] [1797242337.575291107] [behavior_server]: [drive_on_heading] [ActionServer] Aborting handle.
+[behavior_server-3] [INFO] [1797242337.575589258] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242342.575778799] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242342.595435947] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242342.595529282] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242342.614720905] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242343.536681679] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242343.536802426] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242343.555016149] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242343.555676982] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242343.556720665] [behavior_server]: Running backup
+[behavior_server-3] [WARN] [1797242343.556840451] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-3] [WARN] [1797242343.556850480] [behavior_server]: backup failed
+[behavior_server-3] [WARN] [1797242343.556855188] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[behavior_server-3] [INFO] [1797242343.575103006] [behavior_server]: Running drive_on_heading
+[behavior_server-3] [WARN] [1797242343.575368475] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-3] [WARN] [1797242343.575432976] [behavior_server]: drive_on_heading failed
+[behavior_server-3] [WARN] [1797242343.575446602] [behavior_server]: [drive_on_heading] [ActionServer] Aborting handle.
+[behavior_server-3] [INFO] [1797242343.594633455] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242348.594827838] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242348.615424824] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242348.615489666] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242348.634923514] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242349.537489827] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242349.537581970] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242349.554993865] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242349.555368309] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242349.556638027] [behavior_server]: Running backup
+[behavior_server-3] [WARN] [1797242349.556809921] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-3] [WARN] [1797242349.556825951] [behavior_server]: backup failed
+[behavior_server-3] [WARN] [1797242349.556832273] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[behavior_server-3] [INFO] [1797242349.574997274] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242354.575160100] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242354.595511314] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242354.595619087] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242354.615168903] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242355.537235421] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242355.537298840] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242355.554839707] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242355.555287370] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242355.556806608] [behavior_server]: Running backup
+[behavior_server-3] [WARN] [1797242355.556948174] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-3] [WARN] [1797242355.556958263] [behavior_server]: backup failed
+[behavior_server-3] [WARN] [1797242355.556963002] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[behavior_server-3] [INFO] [1797242355.557381689] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242360.557564546] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242360.576538108] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242360.576633107] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242360.594646082] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242361.536569987] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242361.536663153] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242361.555012330] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242361.555671591] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242361.557316325] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242366.557508291] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242366.575599874] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242366.575708759] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242366.594790084] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242367.536840680] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242367.536914238] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242367.554803832] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242367.555192803] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242367.556954397] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242372.557202912] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242372.576309916] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242372.576384947] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242372.594648804] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242373.536969020] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242373.537053589] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242373.554978048] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242373.555463731] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242373.556508807] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242378.556704114] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242378.576416096] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242378.576503851] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242378.594664324] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242379.536860538] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242379.536931842] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242379.554716629] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242379.555120268] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242379.556215298] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242384.556443499] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242384.576656173] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242384.576744359] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242384.594647247] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242385.537191599] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242385.537282630] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242385.554891606] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242385.555668848] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242385.557591855] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242390.558126645] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242390.576645953] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242390.576813278] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242390.594949466] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242391.537544434] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242391.537622471] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242391.554969153] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242391.555456370] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242391.556782144] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242396.556970474] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242396.576111201] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242396.576189118] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242396.594607626] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242397.536941136] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242397.537029051] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242397.554800112] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242397.555166561] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242397.556849978] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242402.557008173] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242402.576254970] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242402.576324430] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242402.594650044] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242403.536608600] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242403.536719840] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242403.554874552] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242403.555439916] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242403.557039986] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242408.557253627] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242408.575800026] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242408.575877061] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242408.594720940] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242409.536654922] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242409.536747315] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242409.554798293] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242409.555244392] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242409.556584353] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242414.556767889] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242414.576776448] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242414.576895202] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242414.594681441] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242415.536645632] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242415.536705575] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242415.554826283] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242415.555154471] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242415.556196251] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242420.556354771] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242420.576104584] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242420.576255298] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242420.594782911] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242421.536585020] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242421.536679197] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242421.554839179] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242421.555409272] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242421.557016816] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242426.557202468] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242426.576016822] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242426.576091632] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242426.594657128] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242427.536472723] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242427.536534429] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242427.554754525] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242427.555096218] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242427.556119864] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242432.556291701] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242432.575890801] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242432.575960221] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242432.594692019] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242433.536621241] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242433.536697525] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242433.554747771] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242433.555061821] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242433.555978215] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242438.556244281] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242438.576225389] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242438.576282657] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242438.594679896] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242439.536419813] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242439.536481009] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242439.554825178] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242439.555254465] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242439.557177383] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242444.557379769] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242444.575585378] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242444.575647144] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242444.594729822] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242445.537276059] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242445.537367681] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242445.554922255] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242445.555521452] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242445.556654533] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242450.557946551] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242450.585997821] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242450.587002431] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242450.597268533] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242451.533399323] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242451.533451481] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242451.544692267] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242451.545077552] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242451.546069047] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242456.546276815] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242456.565486783] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242456.565555683] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242456.584989231] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242457.537899468] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242457.537992874] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242457.555171120] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242457.555635553] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242457.556663257] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242462.556844155] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242462.576158399] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242462.576306778] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242462.594768819] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242463.537276258] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242463.537389832] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242463.554888150] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242463.555399712] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242463.557209567] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242468.557389013] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242468.575608197] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242468.575687366] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242468.594726722] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242469.536553423] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242469.536627352] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242469.554873848] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242469.555333442] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242469.556505828] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242474.556679944] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242474.575897055] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242474.576010789] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242474.594702081] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242475.536774226] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242475.536853244] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242475.554744942] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242475.555221529] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242475.556342297] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242480.556510011] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242480.575503201] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242480.575601627] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242480.594794262] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242481.537011230] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242481.537124884] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242481.554808531] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242481.555222450] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242481.556329592] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242486.556510691] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242486.575582610] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242486.575658182] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242486.594639750] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242487.536624344] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242487.536704835] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242487.554883844] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242487.555305727] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242487.556290309] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242492.556486347] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242492.575545300] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242492.575631192] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242492.594748075] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242493.536451130] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242493.536513187] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242493.554806521] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242493.555300290] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242493.556365143] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242498.556554507] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242498.576657946] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242498.576747975] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242498.594758818] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242499.536986582] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242499.537050302] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242499.555533784] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242499.556141757] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242499.557245734] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242504.557759248] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242504.576316839] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242504.576390046] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242504.594828523] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242505.537456572] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242505.537535230] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242505.555313585] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242505.556011418] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242505.557493607] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242510.557668693] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242510.575806294] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242510.575870464] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242510.594688235] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242511.537157828] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242511.537248188] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242511.554714656] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242511.555116622] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242511.556991800] [behavior_server]: Running wait
+[behavior_server-3] [INFO] [1797242516.557184599] [behavior_server]: wait completed successfully
+[planner_server-2] [WARN] [1797242516.575510133] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242516.575583632] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-2] [INFO] [1797242516.594817134] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[planner_server-2] [WARN] [1797242517.536688975] [planner_server]: GridBased plugin failed to plan from (19.20, 1.06) to (10.91, 0.54): "Start occupied"
+[planner_server-2] [WARN] [1797242517.536765589] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1797242517.554746845] [local_costmap.local_costmap]: Received request to clear except a region the local_costmap
+[planner_server-2] [INFO] [1797242517.555171695] [global_costmap.global_costmap]: Received request to clear except a region the global_costmap
+[behavior_server-3] [INFO] [1797242517.556852707] [behavior_server]: Running wait
+[bt_navigator-4] [ERROR] [1797242520.395225979] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for wait in node halt!
+[bt_navigator-4] [INFO] [1797242520.395522878] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-4] [INFO] [1797242520.395764122] [bt_navigator]: Goal canceled
+[behavior_server-3] [INFO] [1797242520.456976476] [behavior_server]: Canceling wait
+[behavior_server-3] [INFO] [1797242520.457074791] [behavior_server]: [wait] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-1] [INFO] [1797242522.389763721] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-1] [INFO] [1797242522.389933100] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-1] [INFO] [1797242522.390060439] [controller_server]: Deactivating
+[controller_server-1] [INFO] [1797242522.390098611] [controller_server]: Deactivating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1797242522.390139027] [local_costmap.local_costmap]: Deactivating
+[planner_server-2] [INFO] [1797242522.398786775] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-2] [INFO] [1797242522.398988094] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-2] [INFO] [1797242522.399094564] [planner_server]: Deactivating
+[planner_server-2] [INFO] [1797242522.399139829] [global_costmap.global_costmap]: Deactivating
+[behavior_server-3] [INFO] [1797242522.407826721] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-3] [INFO] [1797242522.407971574] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-3] [INFO] [1797242522.408067254] [behavior_server]: Deactivating
+[behavior_server-3] [INFO] [1797242522.408115004] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1797242522.413213555] [lifecycle_manager_navigation]: [34m[1mHave not received a heartbeat from behavior_server.[0m[0m
+[lifecycle_manager-7] [ERROR] [1797242522.413353298] [lifecycle_manager_navigation]: CRITICAL FAILURE: SERVER behavior_server IS DOWN after not receiving a heartbeat for 4000 ms. Shutting down related nodes.
+[lifecycle_manager-7] [INFO] [1797242522.413444510] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[lifecycle_manager-7] [INFO] [1797242522.413455731] [lifecycle_manager_navigation]: [34m[1mResetting managed nodes...[0m[0m
+[lifecycle_manager-7] [INFO] [1797242522.413462283] [lifecycle_manager_navigation]: [34m[1mDeactivating collision_monitor[0m[0m
+[collision_monitor-6] [INFO] [1797242522.414458808] [collision_monitor]: Deactivating
+[collision_monitor-6] [INFO] [1797242522.414586789] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[bt_navigator-4] [INFO] [1797242522.414517458] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-4] [INFO] [1797242522.414629740] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-4] [INFO] [1797242522.414707856] [bt_navigator]: Deactivating
+[bt_navigator-4] [INFO] [1797242522.414752601] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[velocity_smoother-5] [INFO] [1797242522.419859057] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-5] [INFO] [1797242522.420063451] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-5] [INFO] [1797242522.420166285] [velocity_smoother]: Deactivating
+[velocity_smoother-5] [INFO] [1797242522.420205649] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[behavior_server-3] [INFO] [1797242522.420135337] [behavior_server]: Cleaning up
+[controller_server-1] [INFO] [1797242522.421980578] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[behavior_server-3] [INFO] [1797242522.423703780] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[bt_navigator-4] [INFO] [1797242522.425107280] [bt_navigator]: Cleaning up
+[collision_monitor-6] [INFO] [1797242522.426138049] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[collision_monitor-6] [INFO] [1797242522.426319290] [collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[collision_monitor-6] [INFO] [1797242522.426367931] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[collision_monitor-6] [ERROR] [1797242522.429049877] [collision_monitor]: Failed to finish transition 4. Current state is now: inactive (Could not publish transition: publisher's context is invalid, at ./src/rcl/publisher.c:423, at ./src/rcl_lifecycle.c:368)
+[collision_monitor-6] [INFO] [1797242522.429441404] [collision_monitor]: [SlowdownZone]: Destroying VelocityPolygon
+[collision_monitor-6] [INFO] [1797242522.429463675] [collision_monitor]: [SlowdownZone]: Destroying Polygon
+[velocity_smoother-5] [INFO] [1797242522.430704600] [velocity_smoother]: Cleaning up
+[velocity_smoother-5] [INFO] [1797242522.430777016] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[collision_monitor-6] [INFO] [1797242522.430746409] [collision_monitor]: [StopZone]: Destroying VelocityPolygon
+[collision_monitor-6] [INFO] [1797242522.430763791] [collision_monitor]: [StopZone]: Destroying Polygon
+[lifecycle_manager-7] [INFO] [1797242522.431563686] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[collision_monitor-6] [INFO] [1797242522.431743635] [collision_monitor]: [scan]: Destroying Scan
+[lifecycle_manager-7] [INFO] [1797242522.431767149] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[controller_server-1] [INFO] [1797242522.432407744] [controller_server]: Cleaning up
+[controller_server-1] [INFO] [1797242522.432467687] [controller_server]: Cleaning up controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1797242522.432587913] [local_costmap.local_costmap]: Cleaning up
+[velocity_smoother-5] [INFO] [1797242522.437008920] [velocity_smoother]: Destroying
+[collision_monitor-6] [INFO] [1797242522.439447577] [collision_monitor]: Destroying
+[behavior_server-3] [INFO] [1797242522.457506079] [behavior_server]: Destroying
+[controller_server-1] [INFO] [1797242522.484824882] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-1] [INFO] [1797242522.495275863] [local_costmap.local_costmap]: Destroying
+[controller_server-1] [INFO] [1797242522.504478896] [controller_server]: Destroying
+[planner_server-2] [INFO] [1797242522.530426369] [planner_server]: Deactivating plugin GridBased of type SmacPlannerLattice
+[planner_server-2] [INFO] [1797242522.530546545] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-2] [INFO] [1797242522.541217700] [planner_server]: Cleaning up
+[twist_to_duty-8] Traceback (most recent call last):
+[twist_to_duty-8]   File "/home/roshan/vesc_ws/install/sabby_nav/lib/sabby_nav/twist_to_duty", line 33, in <module>
+[twist_to_duty-8]     sys.exit(load_entry_point('sabby-nav==0.1.0', 'console_scripts', 'twist_to_duty')())
+[twist_to_duty-8]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[twist_to_duty-8]   File "/home/roshan/vesc_ws/install/sabby_nav/lib/python3.12/site-packages/sabby_nav/twist_to_duty.py", line 230, in main
+[twist_to_duty-8]     rclpy.spin(node)
+[twist_to_duty-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[twist_to_duty-8]     executor.spin_once()
+[twist_to_duty-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+[twist_to_duty-8]     self._spin_once_impl(timeout_sec)
+[twist_to_duty-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 915, in _spin_once_impl
+[twist_to_duty-8]     handler, entity, node = self.wait_for_ready_callbacks(
+[twist_to_duty-8]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[twist_to_duty-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+[twist_to_duty-8]     return next(self._cb_iter)
+[twist_to_duty-8]            ^^^^^^^^^^^^^^^^^^^
+[twist_to_duty-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 793, in _wait_for_ready_callbacks
+[twist_to_duty-8]     raise ExternalShutdownException()
+[twist_to_duty-8] rclpy.executors.ExternalShutdownException
+[planner_server-2] [INFO] [1797242522.553051001] [global_costmap.global_costmap]: Cleaning up
+[bt_navigator-4] [INFO] [1797242522.555587603] [bt_navigator]: Completed Cleaning up
+[bt_navigator-4] [INFO] [1797242522.555674716] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[planner_server-2] [INFO] [1797242522.559805828] [planner_server]: Cleaning up plugin GridBased of type SmacPlannerLattice
+[planner_server-2] [INFO] [1797242522.559962132] [planner_server]: Destroying plugin GridBased of type SmacPlannerLattice
+[bt_navigator-4] [INFO] [1797242522.568260473] [bt_navigator]: Destroying
+[planner_server-2] [INFO] [1797242522.576921096] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[INFO] [velocity_smoother-5]: process has finished cleanly [pid 585697]
+[planner_server-2] [INFO] [1797242522.583120348] [global_costmap.global_costmap]: Destroying
+[INFO] [collision_monitor-6]: process has finished cleanly [pid 585698]
+[planner_server-2] [INFO] [1797242522.592882823] [planner_server]: Destroying
+[INFO] [behavior_server-3]: process has finished cleanly [pid 585695]
+[INFO] [controller_server-1]: process has finished cleanly [pid 585693]
+[INFO] [bt_navigator-4]: process has finished cleanly [pid 585696]
+[INFO] [planner_server-2]: process has finished cleanly [pid 585694]
+[ERROR] [twist_to_duty-8]: process has died [pid 585700, exit code 1, cmd '/home/roshan/vesc_ws/install/sabby_nav/lib/sabby_nav/twist_to_duty --ros-args -r __node:=twist_to_duty --params-file /home/roshan/vesc_ws/install/sabby_nav/share/sabby_nav/config/twist_to_duty.yaml'].
+[lifecycle_manager-7] [ERROR] [1797242524.430213965] [lifecycle_manager_navigation]: Failed to change state for node: collision_monitor. Exception: collision_monitor/get_state service client: async_send_request failed.
+[lifecycle_manager-7] [INFO] [1797242524.430304546] [lifecycle_manager_navigation]: [34m[1mManaged nodes have been reset[0m[0m
+[lifecycle_manager-7] [INFO] [1797242524.494900585] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[INFO] [lifecycle_manager-7]: process has finished cleanly [pid 585699]

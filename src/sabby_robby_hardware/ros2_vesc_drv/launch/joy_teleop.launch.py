@@ -24,7 +24,7 @@ def generate_launch_description():
                     # does not flood /cmd_vel with zeros while Nav2 is driving
                     {"require_enable_button": True},
                     {"enable_button": 6},            # TODO: set to the real button index (ros2 topic echo /joy --field buttons)
-                    {"scale_linear": {"x": 0.05}},   # ← was 0 (robot would not move)
+                    {"scale_linear": {"x": 0.062}},  # 2026-12-15 (was 0.05 = 0.33 m/s): full stick = duty 0.062 = 0.40 m/s, same as Nav2 cruise (speed_per_duty 6.50)
                     {"scale_angular": {"yaw": 0.15}},  # + = turn left (ROS convention)
                 ],
             ),

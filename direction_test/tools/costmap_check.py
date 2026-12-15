@@ -1,6 +1,7 @@
 """LISTEN-ONLY: fake obstacle marks in Nav2's maps, once per second.
   GLOBAL: lethal cells inside the corridor (>= 35 cm from saved-map walls) within 6 m of the robot
   LOCAL : lethal cells in the driving lane 0.2-2.0 m ahead of the robot, +-0.6 m sideways
+          (2026-12-13: only lane cells >= 35 cm from saved-map walls; before, a wall beside the robot counted)
   plus /scan_costmap rate (scan_cleaner running?)
 usage: costmap_check.py SECONDS        (run with tools/rosenv.sh so it uses the robot's network settings)"""
 import math, os, sys, time
@@ -51,12 +52,18 @@ while time.monotonic() - t0 < SECS:
         if C.shape == IMG.shape:
             rr, cc = np.nonzero((C == 100) & INTERIOR)
             d = np.hypot(OX + (cc + .5) * RES - p[0], OY + (rr + .5) * RES - p[1]); g = int((d <= 6.0).sum())
-    if st['l'] is not None and (p := robot(st['l'].header.frame_id)):
+    if st['l'] is not None and (p := robot(st['l'].header.frame_id)) and (pm := robot('map')):
         C, ci = grid(st['l']); x, y, yw = p
         f = np.arange(0.2 + 0.162, 2.0 + 0.162, RES); lt = np.arange(-0.6, 0.61, RES); F, Lt = np.meshgrid(f, lt)
         X = x + F * math.cos(yw) - Lt * math.sin(yw); Y = y + F * math.sin(yw) + Lt * math.cos(yw)
         c = ((X - ci.origin.position.x) / ci.resolution).astype(int); r = ((Y - ci.origin.position.y) / ci.resolution).astype(int)
-        ok = (c >= 0) & (c < ci.width) & (r >= 0) & (r < ci.height); l = int((C[r[ok], c[ok]] == 100).sum())
+        # 2026-12-13: the same lane points in the MAP frame; skip cells within 0.35 m of a saved-map wall (= real wall, not fake)
+        mx, my, myw = pm
+        XM = mx + F * math.cos(myw) - Lt * math.sin(myw); YM = my + F * math.sin(myw) + Lt * math.cos(myw)
+        cm = ((XM - OX) / RES).astype(int); rm = ((YM - OY) / RES).astype(int)
+        inmap = (cm >= 0) & (cm < W) & (rm >= 0) & (rm < H)
+        interior = np.zeros(F.shape, bool); interior[inmap] = INTERIOR[rm[inmap], cm[inmap]]
+        ok = (c >= 0) & (c < ci.width) & (r >= 0) & (r < ci.height) & interior; l = int((C[r[ok], c[ok]] == 100).sum())
     G.append(g); L.append(l)
     print(f'  {time.strftime("%H:%M:%S")} | {"-" if g is None else g:>6}                  | {"-" if l is None else l:>6}                      | '
           f'{st["nscan"]:3d}/s, {st["nfin"] / max(st["nscan"], 1):6.0f}', flush=True)

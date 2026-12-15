@@ -1,0 +1,6 @@
+2026-12-13 ~20:25 backup before the raytrace_min_range change (record N18/N19).
+nav2_params.yaml = src/sabby_robby_hardware/sabby_nav/config/nav2_params.yaml as it was (identical on laptop + NUC,
+src + install, md5 7e6805e6c6ae3d4614ad6542ebf73de0).
+Change: local + global costmap obstacle_layer scan raytrace_min_range 0.0 -> 0.6 (lines 105 and 144):
+the camera cannot see < 0.40 m, its empty beams (inf) erased the cupboard mark -> robot hit it (N18).
+Restore: cp nav2_params.yaml ~/vesc_ws/src/sabby_robby_hardware/sabby_nav/config/ && colcon build --packages-select sabby_nav

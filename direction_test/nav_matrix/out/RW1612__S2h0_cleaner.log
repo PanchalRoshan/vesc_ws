@@ -1,0 +1,24 @@
+[INFO] [1797175592.049869752] [scan_cleaner]: scan_cleaner: seen in 2 of last 3 frames, min_cluster=8, angles -21.0..+180.0 deg, tol=0.1+0.02*r nan_to_inf=True
+[INFO] [1797175621.939317357] [scan_cleaner]: last 30 s: 198 scans, readings in 80415, confirmed 75505 (94 %), scans without odom pose 3
+[INFO] [1797175651.936803865] [scan_cleaner]: last 30 s: 227 scans, readings in 127679, confirmed 123884 (97 %), scans without odom pose 0
+[INFO] [1797175681.962219553] [scan_cleaner]: last 30 s: 225 scans, readings in 74262, confirmed 67949 (91 %), scans without odom pose 0
+[INFO] [1797175711.979850855] [scan_cleaner]: last 30 s: 225 scans, readings in 135184, confirmed 130924 (97 %), scans without odom pose 0
+[INFO] [1797175742.018581994] [scan_cleaner]: last 30 s: 221 scans, readings in 132727, confirmed 127443 (96 %), scans without odom pose 0
+Traceback (most recent call last):
+  File "/home/roshan/vesc_ws/direction_test/scan_cleaner/scan_cleaner.py", line 183, in <module>
+    main()
+  File "/home/roshan/vesc_ws/direction_test/scan_cleaner/scan_cleaner.py", line 174, in main
+    rclpy.spin(node)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+    executor.spin_once()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 915, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 793, in _wait_for_ready_callbacks
+    raise ExternalShutdownException()
+rclpy.executors.ExternalShutdownException

@@ -1,0 +1,25 @@
+[INFO] [1797214287.699271546] [scan_cleaner]: scan_cleaner: seen in 2 of last 3 frames, min_cluster=8, angles -21.0..+180.0 deg, tol=0.1+0.02*r nan_to_inf=True
+[INFO] [1797214317.680520365] [scan_cleaner]: last 30 s: 223 scans, readings in 71861, confirmed 65090 (91 %), scans without odom pose 0
+[INFO] [1797214347.681846023] [scan_cleaner]: last 30 s: 225 scans, readings in 119547, confirmed 113303 (95 %), scans without odom pose 0
+[INFO] [1797214377.705543976] [scan_cleaner]: last 30 s: 225 scans, readings in 128613, confirmed 122249 (95 %), scans without odom pose 0
+[INFO] [1797214407.703015713] [scan_cleaner]: last 30 s: 225 scans, readings in 134016, confirmed 126637 (94 %), scans without odom pose 0
+[INFO] [1797214437.687155485] [scan_cleaner]: last 30 s: 225 scans, readings in 133754, confirmed 126686 (95 %), scans without odom pose 0
+[INFO] [1797214467.685994882] [scan_cleaner]: last 30 s: 225 scans, readings in 133508, confirmed 125940 (94 %), scans without odom pose 0
+Traceback (most recent call last):
+  File "/home/roshan/vesc_ws/direction_test/scan_cleaner/scan_cleaner.py", line 183, in <module>
+    main()
+  File "/home/roshan/vesc_ws/direction_test/scan_cleaner/scan_cleaner.py", line 174, in main
+    rclpy.spin(node)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+    executor.spin_once()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 915, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 793, in _wait_for_ready_callbacks
+    raise ExternalShutdownException()
+rclpy.executors.ExternalShutdownException
